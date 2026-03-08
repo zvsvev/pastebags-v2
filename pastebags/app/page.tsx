@@ -45,7 +45,7 @@ export default function LandingPage() {
             color: "var(--text-primary)",
           }}
         >
-          Paste onchain.
+          Paste Anything.
           <br />
           <span style={{ color: "var(--accent)" }}>Share anything.</span>
         </h1>
@@ -72,13 +72,18 @@ export default function LandingPage() {
             Connect Wallet →
           </button>
 
-          <button
-            className="btn-ghost"
-            onClick={() => router.push("/guest")}
-            style={{ fontSize: 15, padding: "0 24px", height: 48, fontWeight: 700 }}
-          >
-            Guest Mode, paste directly without connecting wallet
-          </button>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+            <button
+              className="btn-ghost"
+              onClick={() => router.push("/guest")}
+              style={{ fontSize: 16, padding: "0 32px", height: 48, fontWeight: 700 }}
+            >
+              Guest Mode
+            </button>
+            <p style={{ fontSize: 13, color: "var(--text-muted)", fontWeight: 500, margin: 0 }}>
+              paste directly without connecting any wallet
+            </p>
+          </div>
         </div>
 
         <p style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", marginTop: 24 }}>
