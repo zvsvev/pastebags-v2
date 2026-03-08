@@ -112,7 +112,7 @@ export default function EditPastePage() {
       return;
     }
 
-    router.push(`/paste/${data.slug}`);
+    router.push(`/${data.slug}`);
   };
 
   if (!ready || userLoading || pageLoading) {

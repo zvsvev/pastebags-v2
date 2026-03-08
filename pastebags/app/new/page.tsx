@@ -70,7 +70,7 @@ export default function NewPastePage() {
       return;
     }
 
-    router.push(`/paste/${data.slug}`);
+    router.push(`/${data.slug}`);
   };
 
   if (!ready || loading) {

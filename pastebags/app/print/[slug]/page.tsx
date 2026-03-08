@@ -3,6 +3,8 @@ import { getPasteBySlug, isPasteExpired } from "@/lib/supabase";
 import { shortenAddress } from "@/lib/solana";
 import PrintPageClient from "./PrintPageClient";
 
+export const dynamic = "force-dynamic";
+
 interface Props {
   params: { slug: string };
 }

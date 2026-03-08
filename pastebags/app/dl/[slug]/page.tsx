@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { getPasteBySlug, isPasteExpired } from "@/lib/supabase";
 import DownloadPageClient from "./DownloadPageClient";
 
+export const dynamic = "force-dynamic";
+
 interface Props {
   params: { slug: string };
 }

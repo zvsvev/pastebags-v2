@@ -3,6 +3,8 @@ import { getPasteBySlug, isPasteExpired, getExpiryLabel } from "@/lib/supabase";
 import { shortenAddress } from "@/lib/solana";
 import PasteViewClient from "./PasteViewClient";
 
+export const dynamic = "force-dynamic";
+
 interface Props {
   params: { slug: string };
 }

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useIsPasteHolder } from "@/hooks/useIsPasteHolder";
-import { getPastesByWallet, type Paste, supabase } from "@/lib/supabase";
+import { getPastesByWallet, type Paste } from "@/lib/supabase";
 import PasteCard from "@/components/PasteCard";
 import HolderBadge from "@/components/HolderBadge";
 import BuyPasteWidget from "@/components/BuyPasteWidget";
@@ -35,8 +35,12 @@ export default function DashboardPage() {
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this paste? This cannot be undone.")) return;
-    const { error } = await supabase.from("pastes").delete().eq("id", id);
-    if (!error) {
+    const res = await fetch("/api/paste/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pasteId: id, walletAddress }),
+    });
+    if (res.ok) {
       setPastes((prev) => prev.filter((p) => p.id !== id));
     }
   };

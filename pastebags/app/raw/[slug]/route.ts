@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPasteBySlug, isPasteExpired } from "@/lib/supabase";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(_req: NextRequest, { params }: { params: { slug: string } }) {
   const paste = await getPasteBySlug(params.slug);
 

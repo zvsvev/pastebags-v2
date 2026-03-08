@@ -3,7 +3,7 @@
 import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
 import { useRouter } from "next/navigation";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { supabase, type Paste } from "@/lib/supabase";
+import { type Paste } from "@/lib/supabase";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import TipButton from "@/components/TipButton";
 import Link from "next/link";
@@ -18,16 +18,21 @@ interface Props {
 }
 
 export default function PasteViewClient({ paste, expired, expiryLabel, creatorWallet, shortenedCreator }: Props) {
-  const { authenticated } = usePrivy();
-  const { walletAddress } = useCurrentUser();
+  const { authenticated, ready } = usePrivy();
+  const { walletAddress, loading: userLoading } = useCurrentUser();
   const router = useRouter();
 
   const isOwner = authenticated && walletAddress && creatorWallet === walletAddress;
+  const authLoading = !ready || userLoading;
 
   const handleDelete = async () => {
     if (!confirm("Delete this paste? This cannot be undone.")) return;
-    const { error } = await supabase.from("pastes").delete().eq("id", paste.id);
-    if (!error) router.push("/dashboard");
+    const res = await fetch("/api/paste/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pasteId: paste.id, walletAddress }),
+    });
+    if (res.ok) router.push("/dashboard");
   };
 
   const downloadAs = (ext: "md" | "txt") => {
@@ -44,6 +49,30 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
 
   const formatDate = (d: string) =>
     new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+  // Private paste: wait for auth to resolve, then gate
+  if (!paste.is_public) {
+    if (authLoading) {
+      return (
+        <div style={{ maxWidth: 800, margin: "60px auto", padding: "0 24px" }}>
+          <div className="card pulse" style={{ height: 200 }} />
+        </div>
+      );
+    }
+    if (!isOwner) {
+      return (
+        <div style={{ maxWidth: 800, margin: "60px auto", padding: "0 24px", textAlign: "center" }}>
+          <div className="card" style={{ padding: "48px 32px", display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+            <span style={{ fontSize: 40 }}>🔒</span>
+            <h1 style={{ fontSize: 20, fontWeight: 700 }}>Private Paste</h1>
+            <p style={{ fontSize: 14, color: "var(--text-muted)" }}>
+              This paste is private. Only the creator can view it.
+            </p>
+          </div>
+        </div>
+      );
+    }
+  }
 
   return (
     <div style={{ maxWidth: 800, margin: "0 auto", padding: "40px 24px" }}>
