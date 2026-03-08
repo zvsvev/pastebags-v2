@@ -49,14 +49,14 @@ export default function LandingPage() {
             color: "var(--text-primary)",
           }}
         >
-          The Solana-native
+          Paste onchain.
           <br />
-          <span style={{ color: "var(--accent)" }}>Pastebin</span>
+          <span style={{ color: "var(--accent)" }}>Share anything.</span>
         </h1>
 
         <p style={{ fontSize: 17, color: "var(--text-secondary)", maxWidth: 520, margin: "0 auto 36px", lineHeight: 1.65 }}>
-          Create and share code snippets, notes, and markdown — connected to your wallet.
-          Hold <strong style={{ color: "var(--accent)" }}>$PASTE</strong> to unlock premium features.
+          Code snippets, notes, markdown. All tied to your wallet.
+          Hold <strong style={{ color: "var(--accent)" }}>$PASTE</strong> for the good stuff.
         </p>
 
         <button
@@ -122,7 +122,7 @@ export default function LandingPage() {
                   ★ Premium
                 </span>
               </div>
-              <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>Hold any $PASTE to unlock</p>
+              <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>Hold 5M $PASTE to unlock</p>
             </div>
             <ul style={{ display: "flex", flexDirection: "column", gap: 10, listStyle: "none", padding: 0 }}>
               {FEATURES_HOLDER.map((f) => (
