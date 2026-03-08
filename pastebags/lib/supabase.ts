@@ -86,6 +86,17 @@ export async function getPastesByWallet(walletAddress: string): Promise<Paste[]>
   return data ?? [];
 }
 
+export async function getAllPublicPastes(limit = 50): Promise<Paste[]> {
+  const { data } = await supabase
+    .from("pastes")
+    .select("*, users(wallet_address)")
+    .eq("is_public", true)
+    .order("created_at", { ascending: false })
+    .limit(limit);
+
+  return data ?? [];
+}
+
 export async function getPublicPastesByWallet(walletAddress: string): Promise<Paste[]> {
   const { data: user } = await supabase
     .from("users")

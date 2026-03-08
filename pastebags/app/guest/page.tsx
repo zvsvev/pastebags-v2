@@ -64,7 +64,7 @@ export default async function GuestFeedPage() {
                         </span>
                     </div>
                     <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500, margin: 0 }}>
-                        Pastes created by guests — no wallet needed.
+                        Pastes created by guests | no wallet needed.
                     </p>
                 </div>
                 <Link

@@ -48,7 +48,7 @@ export default function GuestNewPastePage() {
                 <div>
                     <h1 style={{ fontSize: 32, fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.02em", margin: 0 }}>Guest Paste</h1>
                     <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500, marginTop: 8 }}>
-                        No wallet needed — paste instantly. Always public.
+                        No wallet needed | paste instantly. Always public.
                     </p>
                 </div>
                 <Link href="/guest" className="btn-ghost" style={{ fontSize: 15, padding: "0 20px", height: 48 }}>

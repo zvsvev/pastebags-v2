@@ -8,7 +8,7 @@ import MarkdownRenderer from "@/components/MarkdownRenderer";
 import Link from "next/link";
 import { useState } from "react";
 import { saveAs } from "file-saver";
-import { Copy, Check, Clock, Lock, Download, Share2, Link as LinkIcon } from "lucide-react";
+import { Copy, Check, Clock, Lock, Download, Share2, Link as LinkIcon, Wallet } from "lucide-react";
 
 interface Props {
   paste: Paste;
@@ -23,6 +23,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
   const { walletAddress } = useCurrentUser();
   const [copied, setCopied] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedAddress, setCopiedAddress] = useState(false);
   const router = useRouter();
 
   const isOwner = authenticated && walletAddress && creatorWallet === walletAddress;
@@ -94,22 +95,48 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
         {/* Meta metadata pill-bar */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           {creatorWallet && (
-            <Link
-              href={`/profile/${creatorWallet}`}
-              style={{
-                fontFamily: "JetBrains Mono, monospace",
-                fontSize: 14,
-                fontWeight: 600,
-                color: "var(--accent)",
-                textDecoration: "none",
-                background: "var(--accent-muted)",
-                padding: "4px 12px",
-                border: "1px solid rgba(97, 186, 101, 0.3)",
-                borderRadius: 3,
-              }}
-            >
-              {shortenedCreator}
-            </Link>
+            <>
+              <Link
+                href={`/profile/${creatorWallet}`}
+                style={{
+                  fontFamily: "JetBrains Mono, monospace",
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: "var(--accent)",
+                  textDecoration: "none",
+                  background: "var(--accent-muted)",
+                  padding: "4px 12px",
+                  border: "1px solid rgba(97, 186, 101, 0.3)",
+                  borderRadius: 3,
+                }}
+              >
+                {shortenedCreator}
+              </Link>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(creatorWallet);
+                  setCopiedAddress(true);
+                  setTimeout(() => setCopiedAddress(false), 2000);
+                }}
+                title={copiedAddress ? "Copied!" : "Copy creator address to send a donation"}
+                style={{
+                  background: "transparent",
+                  border: "1px solid var(--border)",
+                  borderRadius: 3,
+                  cursor: "pointer",
+                  padding: "4px 10px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
+                  color: copiedAddress ? "var(--positive)" : "var(--text-secondary)",
+                  fontSize: 12,
+                  fontWeight: 600,
+                  transition: "all 0.2s",
+                }}
+              >
+                {copiedAddress ? <><Check size={12} /> Copied</> : <><Wallet size={12} /> Copy Address</>}
+              </button>
+            </>
           )}
           <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)" }}>·</span>
           <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-secondary)" }}>{formatDate(paste.created_at)}</span>

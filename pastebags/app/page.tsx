@@ -96,6 +96,14 @@ export default function LandingPage() {
               Paste directly without connecting any wallet
             </p>
           </div>
+
+          <button
+            className="btn-ghost"
+            onClick={() => router.push("/feed")}
+            style={{ fontSize: 14, padding: "0 28px", height: 40, fontWeight: 600, marginTop: 8 }}
+          >
+            Browse Public Feed →
+          </button>
         </div>
       </section>
 
