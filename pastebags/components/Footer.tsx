@@ -51,7 +51,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               style={{ color: "var(--text-secondary)", textDecoration: "none", transition: "color 0.2s" }}
             >
-              𝕏 / Twitter
+              X
             </a>
             <a
               href="https://docs.pastebags.com"
