@@ -22,7 +22,7 @@ export default function RootLayout({
       <body style={{ display: "flex", flexDirection: "column", minHeight: "100vh", backgroundColor: "var(--bg-primary)" }}>
         <Providers>
           <Navbar />
-          <main style={{ flex: 1, position: "relative" }}>
+          <main style={{ flex: 1, position: "relative", paddingTop: 80 }}>
             {children}
           </main>
           <Footer />
