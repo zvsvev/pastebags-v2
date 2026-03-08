@@ -132,7 +132,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
             gap: 16,
             alignItems: "center",
             background: "var(--negative-muted)",
-            borderRadius: 32,
+            borderRadius: 8,
             border: "1px solid var(--negative)",
           }}
         >
@@ -142,7 +142,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
             The content is no longer available to the public.
           </p>
           {isOwner && (
-            <button className="btn-danger" onClick={handleDelete} style={{ marginTop: 12 }}>
+            <button className="btn-danger" onClick={handleDelete} style={{ marginTop: 12, borderRadius: 4 }}>
               Delete Paste
             </button>
           )}
@@ -151,10 +151,12 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
         <div
           style={{
             background: "var(--bg-surface)",
-            padding: "48px 40px",
+            padding: "32px",
             minHeight: 200,
-            borderRadius: 32,
-            boxShadow: "var(--shadow-elevated)"
+            borderRadius: 4, /* Utilitarian Sharp Pastebin Style */
+            border: "1px solid var(--border)",
+            borderTop: "4px solid var(--accent)", /* Nice top colorful accent */
+            boxShadow: "none" /* Remove elevating shadow */
           }}
         >
           <MarkdownRenderer content={paste.content} />

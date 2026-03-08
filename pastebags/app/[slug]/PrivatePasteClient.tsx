@@ -74,7 +74,7 @@ export default function PrivatePasteClient({ slug }: Props) {
             alignItems: "center",
             gap: 16,
             background: "var(--bg-elevated)",
-            borderRadius: 32
+            borderRadius: 8 /* Pastebin sharp style */
           }}
         >
           <span style={{ fontSize: 64 }}>🔒</span>

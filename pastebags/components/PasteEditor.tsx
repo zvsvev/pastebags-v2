@@ -76,10 +76,11 @@ export default function PasteEditor({
         {preview ? (
           <div
             style={{
-              padding: "32px 40px",
+              padding: "24px",
               minHeight: 400,
-              background: "var(--bg-elevated)",
-              borderRadius: 24
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border)", /* Sharp border */
+              borderRadius: 4 /* Hard Pastebin Corners */
             }}
           >
             {content ? <MarkdownRenderer content={content} /> : (
@@ -94,6 +95,12 @@ export default function PasteEditor({
             onChange={(e) => onContentChange(e.target.value)}
             required
             rows={16}
+            style={{
+              borderRadius: 4, /* Utilitarian */
+              border: "1px solid var(--border)",
+              background: "var(--bg-surface)",
+              padding: 16
+            }}
           />
         )}
       </div>
