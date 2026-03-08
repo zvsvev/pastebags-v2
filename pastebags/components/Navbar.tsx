@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import WalletButton from "./WalletButton";
 import ThemeToggle from "./ThemeToggle";
 import { useWallet } from "@solana/wallet-adapter-react";
@@ -64,19 +65,14 @@ export default function Navbar() {
             flexShrink: 0,
           }}
         >
-          <span style={{
-            color: "white",
-            background: "var(--accent)",
-            borderRadius: "50%",
-            width: 32,
-            height: 32,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 16
-          }}>
-            📋
-          </span>
+          <Image
+            src="/logo.png"
+            alt="PasteBags Logo"
+            width={32}
+            height={32}
+            style={{ borderRadius: "50%" }}
+            priority
+          />
           <span className="flex-hide-mobile">PasteBags</span>
         </Link>
 
