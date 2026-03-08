@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import Providers from "./providers";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "PasteBags — Solana-native Pastebin",
+  description: "Create and share code snippets, notes, and markdown pastes. Connect your wallet, hold $PASTE to unlock premium features.",
+  icons: { icon: "/favicon.ico" },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" data-theme="dark">
+      <body style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+        <Providers>
+          <Navbar />
+          <main style={{ flex: 1 }}>
+            {children}
+          </main>
+          <Footer />
+        </Providers>
+      </body>
+    </html>
+  );
+}
