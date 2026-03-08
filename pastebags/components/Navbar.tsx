@@ -61,23 +61,31 @@ export default function Navbar() {
         <div style={{ flex: 1 }} />
 
         {/* Nav links */}
-        {authenticated && (
-          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-            <Link
-              href="/dashboard"
-              style={{ fontSize: 14, color: "var(--text-secondary)", textDecoration: "none", padding: "6px 10px", borderRadius: 6, transition: "color 0.15s" }}
-            >
-              Dashboard
-            </Link>
-            <Link
-              href="/new"
-              className="btn-primary"
-              style={{ fontSize: 13, padding: "6px 14px" }}
-            >
-              + New Paste
-            </Link>
-          </div>
-        )}
+        <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+          <Link
+            href="/guest"
+            style={{ fontSize: 14, color: "var(--text-secondary)", textDecoration: "none", padding: "6px 10px", borderRadius: 6, transition: "color 0.15s" }}
+          >
+            Guest
+          </Link>
+          {authenticated && (
+            <>
+              <Link
+                href="/dashboard"
+                style={{ fontSize: 14, color: "var(--text-secondary)", textDecoration: "none", padding: "6px 10px", borderRadius: 6, transition: "color 0.15s" }}
+              >
+                Dashboard
+              </Link>
+              <Link
+                href="/new"
+                className="btn-primary"
+                style={{ fontSize: 13, padding: "6px 14px" }}
+              >
+                + New Paste
+              </Link>
+            </>
+          )}
+        </div>
 
         <ThemeToggle />
         <WalletButton />
