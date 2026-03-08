@@ -63,15 +63,25 @@ export default function LandingPage() {
           Everything you need instantly, no setup required.
         </p>
 
-        <button
-          className="btn-primary"
-          onClick={login}
-          style={{ fontSize: 18, height: 64, padding: "0 48px" }} /* Massive CTA button */
-        >
-          Connect Wallet →
-        </button>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+          <button
+            className="btn-primary"
+            onClick={login}
+            style={{ fontSize: 18, height: 64, padding: "0 48px" }} /* Massive CTA button */
+          >
+            Connect Wallet →
+          </button>
 
-        <p style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", marginTop: 20 }}>
+          <button
+            className="btn-ghost"
+            onClick={() => router.push("/guest")}
+            style={{ fontSize: 15, padding: "0 24px", height: 48, fontWeight: 700 }}
+          >
+            Guest Mode, paste directly without connecting wallet
+          </button>
+        </div>
+
+        <p style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", marginTop: 24 }}>
           Supports Phantom, Backpack, Solflare & more
         </p>
       </section>

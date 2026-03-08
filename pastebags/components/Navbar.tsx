@@ -79,13 +79,6 @@ export default function Navbar() {
 
         {/* Nav links */}
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <Link
-            href="/guest"
-            className="btn-ghost"
-            style={{ fontSize: 15, padding: "0 16px", height: 40 }}
-          >
-            Guest
-          </Link>
           {authenticated && (
             <>
               <Link
@@ -97,7 +90,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/new"
-                className="btn-primary"
+                className="btn-primary flex-hide-mobile"
                 style={{ fontSize: 15, padding: "0 20px", height: 40 }}
               >
                 + Create
