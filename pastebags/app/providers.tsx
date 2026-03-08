@@ -2,10 +2,10 @@
 
 import { PrivyProvider } from "@privy-io/react-auth";
 
-// Privy app IDs are UUIDs (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
+// Privy app IDs are CUIDs (e.g. cm..., cl...)
 function isValidPrivyAppId(id: string | undefined): boolean {
   if (!id) return false;
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+  return id.length >= 10;
 }
 
 function SetupBanner() {
