@@ -44,22 +44,22 @@ export default function Footer() {
 
           <BuiltOnBags />
 
-          <p style={{ fontSize: 15, color: "var(--text-muted)", maxWidth: 480, lineHeight: 1.6 }}>
-            PasteBags is built on{" "}
-            <a href="https://bags.fm" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>
-              Bags.fm
-            </a>{" "}
-            — the Solana creator platform.
-          </p>
-
           <div style={{ display: "flex", gap: 24, fontSize: 15, fontWeight: 600, marginTop: 16 }}>
             <a
-              href="https://bags.fm"
+              href="https://x.com/PasteBags"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: "var(--text-secondary)", textDecoration: "none", transition: "color 0.2s" }}
             >
-              Bags.fm
+              𝕏 / Twitter
+            </a>
+            <a
+              href="https://docs.pastebags.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--text-secondary)", textDecoration: "none", transition: "color 0.2s" }}
+            >
+              Docs
             </a>
             {TOKEN_MINT && (
               <a

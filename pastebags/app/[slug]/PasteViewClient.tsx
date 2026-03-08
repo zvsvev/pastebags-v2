@@ -7,6 +7,7 @@ import { type Paste } from "@/lib/supabase";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import TipButton from "@/components/TipButton";
 import Link from "next/link";
+import { useState } from "react";
 import { saveAs } from "file-saver";
 
 interface Props {
@@ -20,6 +21,7 @@ interface Props {
 export default function PasteViewClient({ paste, expired, expiryLabel, creatorWallet, shortenedCreator }: Props) {
   const { authenticated } = usePrivy();
   const { walletAddress } = useCurrentUser();
+  const [copied, setCopied] = useState(false);
   const router = useRouter();
 
   const isOwner = authenticated && walletAddress && creatorWallet === walletAddress;
@@ -42,6 +44,12 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
     const fname = paste.title.replace(/[^a-z0-9]/gi, "-").toLowerCase();
     const blob = new Blob([paste.content], { type: "text/plain;charset=utf-8" });
     saveAs(blob, `${fname}.${ext}`);
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(paste.content);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const shareUrl = typeof window !== "undefined"
@@ -182,6 +190,9 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
           <Link href={`/print/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
             Print
           </Link>
+          <button className="btn-ghost" onClick={handleCopy} style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
+            {copied ? "✓ Copied" : "Copy"}
+          </button>
           <button className="btn-ghost" onClick={() => downloadAs("md")} style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
             ↓ MD
           </button>
