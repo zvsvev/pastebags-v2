@@ -63,14 +63,23 @@ export default function LandingPage() {
           Everything you need instantly, no setup required.
         </p>
 
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
-          <button
-            className="btn-primary"
-            onClick={login}
-            style={{ fontSize: 18, height: 64, padding: "0 48px" }} /* Massive CTA button */
-          >
-            Connect Wallet →
-          </button>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+            <button
+              className="btn-primary"
+              onClick={login}
+              style={{ fontSize: 18, height: 64, padding: "0 48px" }} /* Massive CTA button */
+            >
+              Connect Wallet →
+            </button>
+            <p style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", margin: 0 }}>
+              Supports Phantom, Backpack, Solflare & more
+            </p>
+          </div>
+
+          <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text-secondary)", margin: "8px 0" }}>
+            or
+          </div>
 
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
             <button
@@ -81,14 +90,10 @@ export default function LandingPage() {
               Guest Mode
             </button>
             <p style={{ fontSize: 13, color: "var(--text-muted)", fontWeight: 500, margin: 0 }}>
-              paste directly without connecting any wallet
+              Paste directly without connecting any wallet
             </p>
           </div>
         </div>
-
-        <p style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", marginTop: 24 }}>
-          Supports Phantom, Backpack, Solflare & more
-        </p>
       </section>
 
       {/* Feature comparison - Soft Floating Layout */}
