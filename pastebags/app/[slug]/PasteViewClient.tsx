@@ -94,7 +94,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
 
         {/* Meta metadata pill-bar */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          {creatorWallet ? (
+          {creatorWallet && creatorWallet !== "guest" ? (
             <>
               <Link
                 href={`/profile/${creatorWallet}`}
