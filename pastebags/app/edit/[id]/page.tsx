@@ -80,7 +80,7 @@ export default function EditPastePage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!paste) return;
+    if (!paste || !walletAddress) return;
 
     setSubmitting(true);
     setError(null);
@@ -88,31 +88,34 @@ export default function EditPastePage() {
     const finalSlug = isHolder && slug.trim() ? slug.trim() : paste.slug;
     const expiresAt = expiryToTimestamp(expiry);
 
-    const { data, error: dbError } = await supabase
-      .from("pastes")
-      .update({
-        title: title.trim(),
-        content,
-        slug: finalSlug,
-        is_public: isPublic,
-        expires_at: expiresAt,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", paste.id)
-      .select()
-      .single();
+    try {
+      const res = await fetch("/api/paste/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pasteId: paste.id,
+          walletAddress,
+          title: title.trim(),
+          content,
+          slug: finalSlug,
+          isPublic,
+          expiresAt,
+        }),
+      });
 
-    if (dbError) {
-      if (dbError.code === "23505") {
-        setError("That slug is already taken. Try a different one.");
-      } else {
-        setError(dbError.message);
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.error || "Failed to update paste");
+        setSubmitting(false);
+        return;
       }
-      setSubmitting(false);
-      return;
-    }
 
-    router.push(`/${data.slug}`);
+      router.push(`/${data.slug}`);
+    } catch {
+      setError("Network error. Please try again.");
+      setSubmitting(false);
+    }
   };
 
   if (!ready || userLoading || pageLoading) {

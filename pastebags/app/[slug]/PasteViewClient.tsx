@@ -18,12 +18,11 @@ interface Props {
 }
 
 export default function PasteViewClient({ paste, expired, expiryLabel, creatorWallet, shortenedCreator }: Props) {
-  const { authenticated, ready } = usePrivy();
-  const { walletAddress, loading: userLoading } = useCurrentUser();
+  const { authenticated } = usePrivy();
+  const { walletAddress } = useCurrentUser();
   const router = useRouter();
 
   const isOwner = authenticated && walletAddress && creatorWallet === walletAddress;
-  const authLoading = !ready || userLoading;
 
   const handleDelete = async () => {
     if (!confirm("Delete this paste? This cannot be undone.")) return;
@@ -32,7 +31,11 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pasteId: paste.id, walletAddress }),
     });
-    if (res.ok) router.push("/dashboard");
+    if (res.ok) {
+      router.push("/dashboard");
+    } else {
+      alert("Failed to delete paste. Please try again.");
+    }
   };
 
   const downloadAs = (ext: "md" | "txt") => {
@@ -49,30 +52,6 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
 
   const formatDate = (d: string) =>
     new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-
-  // Private paste: wait for auth to resolve, then gate
-  if (!paste.is_public) {
-    if (authLoading) {
-      return (
-        <div style={{ maxWidth: 800, margin: "60px auto", padding: "0 24px" }}>
-          <div className="card pulse" style={{ height: 200 }} />
-        </div>
-      );
-    }
-    if (!isOwner) {
-      return (
-        <div style={{ maxWidth: 800, margin: "60px auto", padding: "0 24px", textAlign: "center" }}>
-          <div className="card" style={{ padding: "48px 32px", display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
-            <span style={{ fontSize: 40 }}>🔒</span>
-            <h1 style={{ fontSize: 20, fontWeight: 700 }}>Private Paste</h1>
-            <p style={{ fontSize: 14, color: "var(--text-muted)" }}>
-              This paste is private. Only the creator can view it.
-            </p>
-          </div>
-        </div>
-      );
-    }
-  }
 
   return (
     <div style={{ maxWidth: 800, margin: "0 auto", padding: "40px 24px" }}>
@@ -168,74 +147,33 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
           )}
         </div>
       ) : (
-        <div
-          className="card"
-          style={{ padding: "28px 32px", minHeight: 200 }}
-        >
+        <div className="card" style={{ padding: "28px 32px", minHeight: 200 }}>
           <MarkdownRenderer content={paste.content} />
         </div>
       )}
 
       {/* Toolbar */}
       {!expired && (
-        <div
-          style={{
-            marginTop: 12,
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-            flexWrap: "wrap",
-          }}
-        >
-          <Link
-            href={`/raw/${paste.slug}`}
-            target="_blank"
-            className="btn-ghost"
-            style={{ fontSize: 12, padding: "5px 10px" }}
-          >
+        <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          <Link href={`/raw/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 12, padding: "5px 10px" }}>
             Raw
           </Link>
-          <Link
-            href={`/print/${paste.slug}`}
-            target="_blank"
-            className="btn-ghost"
-            style={{ fontSize: 12, padding: "5px 10px" }}
-          >
+          <Link href={`/print/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 12, padding: "5px 10px" }}>
             Print
           </Link>
-          <button
-            className="btn-ghost"
-            onClick={() => downloadAs("md")}
-            style={{ fontSize: 12, padding: "5px 10px" }}
-          >
+          <button className="btn-ghost" onClick={() => downloadAs("md")} style={{ fontSize: 12, padding: "5px 10px" }}>
             ↓ .md
           </button>
-          <button
-            className="btn-ghost"
-            onClick={() => downloadAs("txt")}
-            style={{ fontSize: 12, padding: "5px 10px" }}
-          >
+          <button className="btn-ghost" onClick={() => downloadAs("txt")} style={{ fontSize: 12, padding: "5px 10px" }}>
             ↓ .txt
           </button>
-          <a
-            href={xShareHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost"
-            style={{ fontSize: 12, padding: "5px 10px" }}
-          >
+          <a href={xShareHref} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ fontSize: 12, padding: "5px 10px" }}>
             𝕏 Share
           </a>
 
           <div style={{ flex: 1 }} />
 
-          <span
-            style={{
-              fontFamily: "JetBrains Mono, monospace",
-              fontSize: 12,
-              color: "var(--text-muted)",
-            }}
-          >
+          <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 12, color: "var(--text-muted)" }}>
             pastebags.vercel.app/{paste.slug}
           </span>
         </div>

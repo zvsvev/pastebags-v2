@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { createClient } from "@supabase/supabase-js";
 import { verifyTipTransaction } from "@/lib/solana";
+
+function getAdmin() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!
+  );
+}
 
 const MIN_TIP_SOL = 0.01;
 const TREASURY_WALLET = process.env.NEXT_PUBLIC_PLATFORM_TREASURY_WALLET!;
@@ -19,8 +26,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: `Minimum tip is ${MIN_TIP_SOL} SOL` }, { status: 400 });
     }
 
+    const supabaseAdmin = getAdmin();
+
     // Reject duplicate transactions
-    const { data: existing } = await supabase
+    const { data: existing } = await supabaseAdmin
       .from("tips")
       .select("id")
       .eq("tx_signature", tx_signature)
@@ -43,7 +52,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: `Invalid transaction: ${verification.reason}` }, { status: 400 });
     }
 
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from("tips")
       .insert({ paste_id, tipper_wallet, creator_wallet, amount_sol, platform_fee_sol, tx_signature })
       .select()

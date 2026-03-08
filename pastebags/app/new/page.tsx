@@ -5,9 +5,7 @@ import { useRouter } from "next/navigation";
 import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useIsPasteHolder } from "@/hooks/useIsPasteHolder";
-import { supabase } from "@/lib/supabase";
 import PasteEditor from "@/components/PasteEditor";
-import { nanoid } from "nanoid";
 
 function expiryToTimestamp(expiry: string): string | null {
   if (expiry === "never") return null;
@@ -21,7 +19,7 @@ function expiryToTimestamp(expiry: string): string | null {
 export default function NewPastePage() {
   const router = useRouter();
   const { ready, authenticated } = usePrivy();
-  const { user, walletAddress, loading } = useCurrentUser();
+  const { walletAddress, loading } = useCurrentUser();
   const { isHolder } = useIsPasteHolder(walletAddress);
 
   const [title, setTitle] = useState("");
@@ -38,39 +36,40 @@ export default function NewPastePage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
+    if (!walletAddress) return;
 
     setSubmitting(true);
     setError(null);
 
-    const finalSlug = isHolder && slug.trim() ? slug.trim() : nanoid(5);
     const expiresAt = expiryToTimestamp(expiry);
 
-    const { data, error: dbError } = await supabase
-      .from("pastes")
-      .insert({
-        user_id: user.id,
-        title: title.trim(),
-        content,
-        slug: finalSlug,
-        is_public: isPublic,
-        expires_at: expiresAt,
-      })
-      .select()
-      .single();
+    try {
+      const res = await fetch("/api/paste/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          walletAddress,
+          title: title.trim(),
+          content,
+          slug: isHolder && slug.trim() ? slug.trim() : undefined,
+          isPublic,
+          expiresAt,
+        }),
+      });
 
-    if (dbError) {
-      // Slug collision: retry with a new one
-      if (dbError.code === "23505") {
-        setError("That slug is already taken. Try a different one.");
-      } else {
-        setError(dbError.message);
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.error || "Failed to create paste");
+        setSubmitting(false);
+        return;
       }
-      setSubmitting(false);
-      return;
-    }
 
-    router.push(`/${data.slug}`);
+      router.push(`/${data.slug}`);
+    } catch {
+      setError("Network error. Please try again.");
+      setSubmitting(false);
+    }
   };
 
   if (!ready || loading) {
