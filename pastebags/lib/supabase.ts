@@ -26,16 +26,8 @@ export interface Paste {
   users?: User;
 }
 
-export interface Tip {
-  id: string;
-  paste_id: string;
-  tipper_wallet: string;
-  creator_wallet: string;
-  amount_sol: number;
-  platform_fee_sol: number;
-  tx_signature: string;
-  created_at: string;
-}
+
+
 
 // ─── User helpers ─────────────────────────────────────────────────
 export async function getOrCreateUser(walletAddress: string): Promise<User> {

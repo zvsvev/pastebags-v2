@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { supabase, type Paste } from "@/lib/supabase";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
-import TipButton from "@/components/TipButton";
 import Link from "next/link";
 import { saveAs } from "file-saver";
 
@@ -53,9 +52,6 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
             <button className="btn-ghost" onClick={handleExport} style={{ fontSize: 13 }}>
               ↓ Export .md
             </button>
-            {!isOwner && creatorWallet && (
-              <TipButton pasteId={paste.id} creatorWallet={creatorWallet} isOwner={!!isOwner} />
-            )}
             {isOwner && (
               <>
                 <Link href={`/edit/${paste.id}`} className="btn-ghost" style={{ fontSize: 13 }}>

@@ -3,14 +3,13 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
-import { ClipboardList, Sparkles, Check, FileText, Link as LinkIcon, Coins } from "lucide-react";
+import { ClipboardList, Sparkles, Check, FileText, Link as LinkIcon } from "lucide-react";
 
 const FEATURES_FREE = [
   "Unlimited public pastes",
   "Markdown rendering",
   "Auto-generated short slugs",
   ".md export",
-  "Tip creators with SOL",
   "7-day expiry max",
 ];
 
@@ -180,7 +179,6 @@ export default function LandingPage() {
         {[
           { icon: <FileText size={32} color="var(--text-secondary)" />, title: "Markdown-first", desc: "Full GFM markdown with live preview and clean beautiful typography." },
           { icon: <LinkIcon size={32} color="var(--text-secondary)" />, title: "Custom URLs", desc: "Create memorable slugs for your pastes. Available exclusively for $PASTE holders." },
-          { icon: <Coins size={32} color="var(--text-secondary)" />, title: "Tip Creators", desc: "Send SOL tips directly to paste authors natively. 90% goes straight to the creator." },
         ].map((item, index) => (
           <div key={item.title} className={`reveal-up delay-${(index + 2) * 100}`} style={{ padding: "16px 8px" }}>
             <div style={{

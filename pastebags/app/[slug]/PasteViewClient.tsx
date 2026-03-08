@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { type Paste } from "@/lib/supabase";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
-import TipButton from "@/components/TipButton";
 import Link from "next/link";
 import { useState } from "react";
 import { saveAs } from "file-saver";
@@ -79,9 +78,6 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
           </h1>
 
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexShrink: 0, flexWrap: "wrap" }}>
-            {!isOwner && creatorWallet && (
-              <TipButton pasteId={paste.id} creatorWallet={creatorWallet} isOwner={!!isOwner} />
-            )}
             {isOwner && (
               <>
                 <Link href={`/edit/${paste.id}`} className="btn-ghost" style={{ padding: "0 16px", height: 36 }}>

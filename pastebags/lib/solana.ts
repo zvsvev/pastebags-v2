@@ -1,4 +1,4 @@
-import { Connection, PublicKey, SystemProgram, Transaction, LAMPORTS_PER_SOL } from "@solana/web3.js";
+import { Connection, PublicKey, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { getAssociatedTokenAddress, getAccount } from "@solana/spl-token";
 
 const RPC_URL = process.env.NEXT_PUBLIC_HELIUS_RPC_URL!;
@@ -75,33 +75,4 @@ export async function verifyTipTransaction(
   }
 }
 
-export async function buildTipTransaction(
-  fromWallet: string,
-  toWallet: string,
-  treasuryWallet: string,
-  totalSol: number
-): Promise<Transaction> {
-  const connection = getConnection();
-  const from = new PublicKey(fromWallet);
-  const to = new PublicKey(toWallet);
-  const treasury = new PublicKey(treasuryWallet);
 
-  const totalLamports = Math.round(totalSol * LAMPORTS_PER_SOL);
-  const platformFee = Math.round(totalLamports * 0.1);
-  const creatorAmount = totalLamports - platformFee;
-
-  const { blockhash, lastValidBlockHeight } = await connection.getLatestBlockhash();
-
-  const tx = new Transaction({
-    blockhash,
-    lastValidBlockHeight,
-    feePayer: from,
-  });
-
-  tx.add(
-    SystemProgram.transfer({ fromPubkey: from, toPubkey: to, lamports: creatorAmount }),
-    SystemProgram.transfer({ fromPubkey: from, toPubkey: treasury, lamports: platformFee })
-  );
-
-  return tx;
-}
