@@ -114,11 +114,15 @@ h6 {
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 3px;
-  /* Sharp UI box */
-  box-shadow: var(--shadow);
-  padding: 24px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  padding: 32px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
 }
 
 .btn-primary {
@@ -132,8 +136,7 @@ h6 {
   background: var(--accent);
   color: #fff;
   border: none;
-  border-radius: 3px;
-  /* Sharp 3px corners */
+  border-radius: 12px;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
@@ -168,8 +171,7 @@ h6 {
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
-  border-radius: 3px;
-  /* Sharp 3px corners */
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -199,8 +201,7 @@ h6 {
   background: var(--negative-muted);
   color: var(--negative);
   border: none;
-  border-radius: 3px;
-  /* Sharp */
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -221,10 +222,8 @@ h6 {
   background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border);
-  border-radius: 3px;
-  /* 3px radius */
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
-  /* Pastebin inset */
+  border-radius: 10px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
   font-size: 14px;
   font-weight: 400;
   font-family: inherit;
@@ -234,7 +233,7 @@ h6 {
 
 .input:focus {
   border-color: var(--accent);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 4px rgba(97, 186, 101, 0.5);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(97, 186, 101, 0.2);
 }
 
 .input::placeholder {
@@ -253,12 +252,10 @@ h6 {
   background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border);
-  border-radius: 3px;
-  /* 3px Pastebin standard */
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
-  font-size: 13px;
-  /* Pastebin monospace is small */
-  font-family: "JetBrains Mono", monospace;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+  font-size: 14px;
+  font-family: inherit;
   outline: none;
   resize: vertical;
   min-height: 400px;
@@ -268,7 +265,7 @@ h6 {
 
 .textarea:focus {
   border-color: var(--accent);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 4px rgba(97, 186, 101, 0.5);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(97, 186, 101, 0.2);
 }
 
 .textarea::placeholder {
@@ -283,8 +280,8 @@ h6 {
   background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border);
-  border-radius: 3px;
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+  border-radius: 10px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
   font-size: 14px;
   font-weight: 500;
   font-family: inherit;
@@ -300,7 +297,7 @@ h6 {
 
 .select:focus {
   border-color: var(--accent);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 4px rgba(97, 186, 101, 0.5);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02), 0 0 0 2px rgba(97, 186, 101, 0.2);
 }
 
 .pill {
@@ -308,8 +305,8 @@ h6 {
   align-items: center;
   gap: 6px;
   padding: 2px 8px;
-  border-radius: 3px;
-  border: 1px solid var(--border);
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   font-size: 12px;
   font-weight: 600;
@@ -431,8 +428,8 @@ h6 {
   width: 100%;
   border-collapse: collapse;
   margin: 2em 0;
-  border: 1px solid var(--border);
-  border-radius: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -468,6 +465,43 @@ h6 {
 
 .fade-in {
   animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  opacity: 0;
+  animation: revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
 }
 
 @keyframes spin {

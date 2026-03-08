@@ -35,6 +35,7 @@ export default function LandingPage() {
       {/* Hero Section - Pivy Inspired (Center Aligned, Massive Bold Text) */}
       <section style={{ textAlign: "center", marginBottom: 120 }}>
         <h1
+          className="reveal-up"
           style={{
             fontSize: "clamp(3.5rem, 8vw, 6rem)", /* Huge oversized typography */
             fontFamily: "Nunito, sans-serif",
@@ -50,20 +51,22 @@ export default function LandingPage() {
           <span style={{ color: "var(--accent)" }}>Share Anything.</span>
         </h1>
 
-        <p style={{
-          fontSize: "clamp(1.1rem, 2vw, 1.4rem)",
-          fontFamily: "Nunito, sans-serif",
-          fontWeight: 600,
-          color: "var(--text-secondary)",
-          maxWidth: 600,
-          margin: "0 auto 48px",
-          lineHeight: 1.5
-        }}>
+        <p
+          className="reveal-up delay-100"
+          style={{
+            fontSize: "clamp(1.1rem, 2vw, 1.4rem)",
+            fontFamily: "Nunito, sans-serif",
+            fontWeight: 600,
+            color: "var(--text-secondary)",
+            maxWidth: 600,
+            margin: "0 auto 48px",
+            lineHeight: 1.5
+          }}>
           Code snippets, notes, markdown. All tied to your wallet.
           Everything you need instantly, no setup required.
         </p>
 
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
+        <div className="reveal-up delay-200" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
             <button
               className="btn-primary"
@@ -98,11 +101,11 @@ export default function LandingPage() {
 
       {/* Feature comparison - Soft Floating Layout */}
       <section style={{ marginBottom: 160 }}>
-        <div style={{ textAlign: "center", marginBottom: 48 }}>
-          <h2 style={{ fontSize: "clamp(2rem, 4vw, 2.5rem)", letterSpacing: "-0.02em" }}>
+        <div style={{ textAlign: "center", marginBottom: 64 }}>
+          <h2 className="reveal-up" style={{ fontSize: "clamp(2rem, 4vw, 2.5rem)", letterSpacing: "-0.02em" }}>
             The good stuff.
           </h2>
-          <p style={{ fontSize: 18, fontWeight: 600, color: "var(--text-secondary)" }}>
+          <p className="reveal-up delay-100" style={{ fontSize: 18, fontWeight: 600, color: "var(--text-secondary)" }}>
             And even better stuff if you hold <span style={{ color: "var(--accent)" }}>$PASTE</span>.
           </p>
         </div>
@@ -110,11 +113,11 @@ export default function LandingPage() {
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-          gap: 24,
+          gap: 32,
           alignItems: "stretch"
         }}>
           {/* Free */}
-          <div className="card" style={{ padding: "48px 40px" }}>
+          <div className="card reveal-up delay-200" style={{ padding: "48px 40px" }}>
             <div style={{ marginBottom: 32 }}>
               <div style={{ fontSize: 40, marginBottom: 16 }}>📋</div>
               <h3 style={{ fontSize: 24, marginBottom: 8 }}>Free</h3>
@@ -125,7 +128,7 @@ export default function LandingPage() {
                 <li key={f} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 16, fontWeight: 600, color: "var(--text-secondary)" }}>
                   <span style={{
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    width: 24, height: 24, borderRadius: 3,
+                    width: 24, height: 24, borderRadius: 12,
                     background: "var(--positive-muted)", color: "var(--positive)",
                     flexShrink: 0, fontSize: 13
                   }}>✓</span>
@@ -137,7 +140,7 @@ export default function LandingPage() {
 
           {/* Holder */}
           <div
-            className="card"
+            className="card reveal-up delay-300"
             style={{
               padding: "48px 40px",
               background: "var(--accent-muted)",
@@ -155,7 +158,7 @@ export default function LandingPage() {
                 <li key={f} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 16, fontWeight: 600, color: "var(--text-primary)" }}>
                   <span style={{
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    width: 24, height: 24, borderRadius: 3,
+                    width: 24, height: 24, borderRadius: 12,
                     background: "var(--accent)", color: "white",
                     flexShrink: 0, fontSize: 13
                   }}>✓</span>
@@ -177,15 +180,15 @@ export default function LandingPage() {
           { icon: "📝", title: "Markdown-first", desc: "Full GFM markdown with live preview and clean beautiful typography." },
           { icon: "🔗", title: "Custom URLs", desc: "Create memorable slugs for your pastes. Available exclusively for $PASTE holders." },
           { icon: "💰", title: "Tip Creators", desc: "Send SOL tips directly to paste authors natively. 90% goes straight to the creator." },
-        ].map((item) => (
-          <div key={item.title} style={{ padding: "16px 8px" }}>
+        ].map((item, index) => (
+          <div key={item.title} className={`reveal-up delay-${(index + 2) * 100}`} style={{ padding: "16px 8px" }}>
             <div style={{
               fontSize: 32,
               marginBottom: 20,
               width: 64, height: 64,
               background: "var(--bg-elevated)",
               display: "flex", alignItems: "center", justifyContent: "center",
-              borderRadius: 3
+              borderRadius: 16
             }}>{item.icon}</div>
             <h3 style={{ fontSize: 20, marginBottom: 12 }}>{item.title}</h3>
             <p style={{ fontSize: 15, fontWeight: 500, color: "var(--text-secondary)", lineHeight: 1.7 }}>{item.desc}</p>

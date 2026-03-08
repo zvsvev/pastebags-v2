@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import WalletButton from "./WalletButton";
 import ThemeToggle from "./ThemeToggle";
@@ -7,22 +8,31 @@ import { useWallet } from "@solana/wallet-adapter-react";
 
 export default function Navbar() {
   const { connected: authenticated } = useWallet();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <nav
       style={{
-        position: "sticky",
+        position: "fixed",
         top: 0,
+        width: "100%",
         zIndex: 100,
-        background: "var(--navbar-bg)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-        borderBottom: "1px solid var(--border-subtle)",
-        minHeight: 60, /* Utilitarian height */
+        background: scrolled ? "var(--navbar-bg)" : "transparent",
+        backdropFilter: scrolled ? "blur(12px)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
+        borderBottom: scrolled ? "1px solid var(--border-subtle)" : "1px solid transparent",
+        minHeight: 80, /* More spacious */
         display: "flex",
         alignItems: "center",
-        transition: "background-color 0.2s ease",
-        padding: "10px 0" /* Tighter padding */
+        transition: "all 0.3s ease",
       }}
     >
       <div
