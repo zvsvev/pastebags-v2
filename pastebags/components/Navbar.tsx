@@ -15,6 +15,8 @@ export default function Navbar() {
         top: 0,
         zIndex: 100,
         background: "var(--navbar-bg)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
         borderBottom: "1px solid var(--border-subtle)",
         minHeight: 60, /* Utilitarian height */
         display: "flex",

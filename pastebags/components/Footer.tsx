@@ -9,8 +9,8 @@ export default function Footer() {
     <div style={{ padding: "0 24px 24px 24px", marginTop: "auto" }}>
       <footer
         style={{
-          background: "var(--bg-elevated)", /* Enclosed massive card look */
-          borderRadius: 32, /* Super rounded */
+          background: "var(--bg-elevated)", /* Clean structural look */
+          borderRadius: 3, /* Utilitarian Box */
           padding: "56px 32px",
           maxWidth: 1200,
           margin: "80px auto 0",

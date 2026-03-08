@@ -17,51 +17,42 @@
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
 
-  --accent: #61BA65;
-  /* Pastebin Green */
-  --accent-hover: #4ca350;
-  --accent-muted: rgba(97, 186, 101, 0.15);
+  --accent: #22c55e;
+  --accent-hover: #16a34a;
+  --accent-muted: rgba(34, 197, 94, 0.15);
 
-  --positive: #61BA65;
-  --positive-muted: rgba(97, 186, 101, 0.15);
+  --positive: #22c55e;
+  --positive-muted: rgba(34, 197, 94, 0.15);
   --negative: #ef4444;
   --negative-muted: rgba(239, 68, 68, 0.15);
 
-  --navbar-bg: #023859;
-  /* Deep Blue from Pastebin */
+  --navbar-bg: rgba(10, 10, 10, 0.7);
   --shadow: 0 1px 1px rgba(0, 0, 0, .15);
   --shadow-elevated: 0 2px 4px rgba(0, 0, 0, .2);
 }
 
 /* ─── Light mode ─── */
 :root[data-theme="light"] {
-  --bg-primary: #F7F7F7;
-  /* Pastebin Canvas */
-  --bg-surface: #FFFFFF;
-  /* Pure white boxes */
-  --bg-elevated: #F9F9F9;
-  --border: #DDDDDD;
-  /* Light gray borders */
-  --border-subtle: #EEEEEE;
+  --bg-primary: #fcfcfc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --border: #e4e4e7;
+  --border-subtle: transparent;
 
-  --text-primary: #181818;
-  /* Nearly black */
+  --text-primary: #171717;
   --text-secondary: #52525b;
-  --text-muted: #999999;
-  /* Grey metadata text */
+  --text-muted: #a1a1aa;
 
-  --accent: #61BA65;
-  /* Bright Green */
-  --accent-hover: #4ca350;
-  --accent-muted: rgba(97, 186, 101, 0.15);
+  --accent: #22c55e;
+  --accent-hover: #16a34a;
+  --accent-muted: rgba(34, 197, 94, 0.15);
 
-  --positive: #61BA65;
-  --positive-muted: rgba(97, 186, 101, 0.1);
+  --positive: #16a34a;
+  --positive-muted: rgba(22, 163, 74, 0.1);
   --negative: #dc2626;
   --negative-muted: rgba(220, 38, 38, 0.1);
 
-  --navbar-bg: #023859;
-  /* Deep Blue from Pastebin */
+  --navbar-bg: rgba(252, 252, 252, 0.85);
   --shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
   /* Faint flat shadow */
   --shadow-elevated: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -123,8 +114,8 @@ h6 {
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 28px;
-  /* Massive pill-like rounding */
+  border-radius: 3px;
+  /* Sharp UI box */
   box-shadow: var(--shadow);
   padding: 24px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;

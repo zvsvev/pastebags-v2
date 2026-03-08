@@ -47,7 +47,7 @@ export default function LandingPage() {
         >
           Paste Anything.
           <br />
-          <span style={{ color: "var(--accent)" }}>Share anything.</span>
+          <span style={{ color: "var(--accent)" }}>Share Anything.</span>
         </h1>
 
         <p style={{
@@ -120,9 +120,9 @@ export default function LandingPage() {
                 <li key={f} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 16, fontWeight: 600, color: "var(--text-secondary)" }}>
                   <span style={{
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    width: 24, height: 24, borderRadius: "50%",
+                    width: 24, height: 24, borderRadius: 3,
                     background: "var(--positive-muted)", color: "var(--positive)",
-                    flexShrink: 0, fontSize: 14
+                    flexShrink: 0, fontSize: 13
                   }}>✓</span>
                   {f}
                 </li>
@@ -136,8 +136,6 @@ export default function LandingPage() {
             style={{
               padding: "48px 40px",
               background: "var(--accent-muted)",
-              border: "none",
-              boxShadow: "none"
             }}
           >
             <div style={{ marginBottom: 32 }}>
@@ -152,9 +150,9 @@ export default function LandingPage() {
                 <li key={f} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 16, fontWeight: 600, color: "var(--text-primary)" }}>
                   <span style={{
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    width: 24, height: 24, borderRadius: "50%",
+                    width: 24, height: 24, borderRadius: 3,
                     background: "var(--accent)", color: "white",
-                    flexShrink: 0, fontSize: 14
+                    flexShrink: 0, fontSize: 13
                   }}>✓</span>
                   {f}
                 </li>
@@ -182,7 +180,7 @@ export default function LandingPage() {
               width: 64, height: 64,
               background: "var(--bg-elevated)",
               display: "flex", alignItems: "center", justifyContent: "center",
-              borderRadius: 24
+              borderRadius: 3
             }}>{item.icon}</div>
             <h3 style={{ fontSize: 20, marginBottom: 12 }}>{item.title}</h3>
             <p style={{ fontSize: 15, fontWeight: 500, color: "var(--text-secondary)", lineHeight: 1.7 }}>{item.desc}</p>
