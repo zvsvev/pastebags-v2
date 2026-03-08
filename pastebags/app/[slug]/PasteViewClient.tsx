@@ -161,51 +161,10 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
         </div>
       </div>
 
-      {/* Content Area */}
-      {expired ? (
-        <div
-          style={{
-            padding: "64px 32px",
-            textAlign: "center",
-            display: "flex",
-            flexDirection: "column",
-            gap: 16,
-            alignItems: "center",
-            background: "var(--negative-muted)",
-            borderRadius: 8,
-            border: "1px solid var(--negative)",
-          }}
-        >
-          <Clock size={48} color="var(--negative)" />
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: "var(--negative)" }}>This paste has expired</h2>
-          <p style={{ fontSize: 16, fontWeight: 500, color: "var(--text-secondary)" }}>
-            The content is no longer available to the public.
-          </p>
-          {isOwner && (
-            <button className="btn-danger" onClick={handleDelete} style={{ marginTop: 12, borderRadius: 4 }}>
-              Delete Paste
-            </button>
-          )}
-        </div>
-      ) : (
-        <div
-          style={{
-            background: "var(--bg-surface)",
-            padding: "24px",
-            minHeight: 200,
-            borderRadius: 3, /* Utilitarian Sharp Pastebin Style */
-            border: "1px solid var(--border)",
-            borderTop: "3px solid var(--accent)" /* Nice top colorful accent */
-          }}
-        >
-          <MarkdownRenderer content={paste.content} />
-        </div>
-      )}
-
-      {/* Floating Toolbar (actions) */}
+      {/* Action Toolbar */}
       {!expired && (
         <div style={{
-          marginTop: 24,
+          marginBottom: 24,
           display: "flex",
           alignItems: "center",
           gap: 12,
@@ -261,6 +220,47 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
               {copiedLink ? <Check size={14} /> : <LinkIcon size={14} />}
             </button>
           </div>
+        </div>
+      )}
+
+      {/* Content Area */}
+      {expired ? (
+        <div
+          style={{
+            padding: "64px 32px",
+            textAlign: "center",
+            display: "flex",
+            flexDirection: "column",
+            gap: 16,
+            alignItems: "center",
+            background: "var(--negative-muted)",
+            borderRadius: 8,
+            border: "1px solid var(--negative)",
+          }}
+        >
+          <Clock size={48} color="var(--negative)" />
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: "var(--negative)" }}>This paste has expired</h2>
+          <p style={{ fontSize: 16, fontWeight: 500, color: "var(--text-secondary)" }}>
+            The content is no longer available to the public.
+          </p>
+          {isOwner && (
+            <button className="btn-danger" onClick={handleDelete} style={{ marginTop: 12, borderRadius: 4 }}>
+              Delete Paste
+            </button>
+          )}
+        </div>
+      ) : (
+        <div
+          style={{
+            background: "var(--bg-surface)",
+            padding: "24px",
+            minHeight: 200,
+            borderRadius: 3, /* Utilitarian Sharp Pastebin Style */
+            border: "1px solid var(--border)",
+            borderTop: "3px solid var(--accent)" /* Nice top colorful accent */
+          }}
+        >
+          <MarkdownRenderer content={paste.content} />
         </div>
       )}
     </div>

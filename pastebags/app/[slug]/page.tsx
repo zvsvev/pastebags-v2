@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPasteBySlug, isPasteExpired, getExpiryLabel } from "@/lib/supabase";
 import { shortenAddress } from "@/lib/solana";
@@ -8,6 +9,19 @@ export const dynamic = "force-dynamic";
 
 interface Props {
   params: { slug: string };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const paste = await getPasteBySlug(params.slug);
+
+  if (!paste) {
+    return { title: `Not Found | PasteBags` };
+  }
+
+  return {
+    title: `${paste.title} | PasteBags`,
+    description: `View ${paste.title} on PasteBags - the decentralized clipboard.`,
+  };
 }
 
 export default async function PastePage({ params }: Props) {
