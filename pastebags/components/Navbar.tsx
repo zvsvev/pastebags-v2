@@ -4,10 +4,10 @@ import Link from "next/link";
 import WalletButton from "./WalletButton";
 import PasteTicker from "./PasteTicker";
 import ThemeToggle from "./ThemeToggle";
-import { usePrivySafe } from "@/hooks/usePrivySafe";
+import { useWallet } from "@solana/wallet-adapter-react";
 
 export default function Navbar() {
-  const { authenticated } = usePrivySafe();
+  const { connected: authenticated } = useWallet();
 
   return (
     <nav

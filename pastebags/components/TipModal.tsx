@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
+import { useWallet } from "@solana/wallet-adapter-react";
 import { buildTipTransaction, getConnection } from "@/lib/solana";
 import { Transaction } from "@solana/web3.js";
 
@@ -15,14 +15,14 @@ interface TipModalProps {
 }
 
 export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalProps) {
-  const { user, sendTransaction } = usePrivy();
+  const { publicKey, sendTransaction } = useWallet();
   const [amount, setAmount] = useState<number>(0.05);
   const [custom, setCustom] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const walletAddress = user?.linkedAccounts?.find((a) => a.type === "wallet")?.address;
+  const walletAddress = publicKey?.toString();
 
   const tipAmount = custom ? parseFloat(custom) : amount;
   const platformFee = +(tipAmount * 0.1).toFixed(6);
@@ -37,10 +37,7 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
       const tx = await buildTipTransaction(walletAddress, creatorWallet, TREASURY, tipAmount);
       const connection = getConnection();
 
-      // @ts-expect-error Privy sendTransaction accepts Transaction
-      const result = await sendTransaction(tx as Transaction, connection);
-      // Privy returns signature string for Solana
-      const sig: string = typeof result === "string" ? result : (result as { hash: string }).hash;
+      const sig = await sendTransaction(tx as Transaction, connection);
 
       // Save tip record
       await fetch("/api/tip", {

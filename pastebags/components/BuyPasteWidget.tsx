@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
+import { useWallet } from "@solana/wallet-adapter-react";
 import { getConnection } from "@/lib/solana";
 import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 
@@ -14,7 +14,7 @@ interface BuyPasteWidgetProps {
 }
 
 export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
-  const { user, sendTransaction } = usePrivy();
+  const { publicKey, sendTransaction } = useWallet();
   const [solAmount, setSolAmount] = useState("0.1");
   const [quote, setQuote] = useState<{ outputAmount: number; priceImpact: number } | null>(null);
   const [quoteLoading, setQuoteLoading] = useState(false);
@@ -22,7 +22,7 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
-  const walletAddress = user?.linkedAccounts?.find((a) => a.type === "wallet")?.address;
+  const walletAddress = publicKey?.toString();
 
   const fetchQuote = async () => {
     const sol = parseFloat(solAmount);
@@ -72,7 +72,6 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
       const tx = Transaction.from(txBuffer);
       const connection = getConnection();
 
-      // @ts-expect-error Privy sendTransaction
       await sendTransaction(tx, connection);
 
       setSuccess(true);
