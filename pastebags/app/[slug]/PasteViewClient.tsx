@@ -54,8 +54,8 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
     new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
   return (
-    <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
-      {/* Header - Pivy Minimalist Style */}
+    <div style={{ maxWidth: 860, margin: "0 auto", padding: "40px 16px" }}>
+      {/* Header */}
       <div style={{ marginBottom: 48 }}>
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 24, marginBottom: 16, flexWrap: "wrap" }}>
           <h1 style={{ fontSize: 40, fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.03em", flex: 1, minWidth: 0, margin: 0, lineHeight: 1.1 }}>
@@ -68,10 +68,10 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
             )}
             {isOwner && (
               <>
-                <Link href={`/edit/${paste.id}`} className="btn-ghost" style={{ padding: "0 20px", height: 44 }}>
+                <Link href={`/edit/${paste.id}`} className="btn-ghost" style={{ padding: "0 16px", height: 36 }}>
                   Edit
                 </Link>
-                <button className="btn-danger" onClick={handleDelete} style={{ padding: "0 20px", height: 44 }}>
+                <button className="btn-danger" onClick={handleDelete} style={{ padding: "0 16px", height: 36 }}>
                   Delete
                 </button>
               </>
@@ -91,8 +91,9 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
                 color: "var(--accent)",
                 textDecoration: "none",
                 background: "var(--accent-muted)",
-                padding: "6px 16px",
-                borderRadius: 9999,
+                padding: "4px 12px",
+                border: "1px solid rgba(97, 186, 101, 0.3)",
+                borderRadius: 3,
               }}
             >
               {shortenedCreator}
@@ -113,7 +114,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
           {!paste.is_public && (
             <>
               <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)" }}>·</span>
-              <span className="pill" style={{ background: "var(--bg-elevated)", color: "var(--text-muted)", fontSize: 13, padding: "4px 12px" }}>
+              <span className="pill" style={{ background: "var(--bg-elevated)", color: "var(--text-muted)", fontSize: 13, padding: "2px 8px", borderRadius: 3, border: "1px solid var(--border)" }}>
                 🔒 Private
               </span>
             </>
@@ -151,12 +152,11 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
         <div
           style={{
             background: "var(--bg-surface)",
-            padding: "32px",
+            padding: "24px",
             minHeight: 200,
-            borderRadius: 4, /* Utilitarian Sharp Pastebin Style */
+            borderRadius: 3, /* Utilitarian Sharp Pastebin Style */
             border: "1px solid var(--border)",
-            borderTop: "4px solid var(--accent)", /* Nice top colorful accent */
-            boxShadow: "none" /* Remove elevating shadow */
+            borderTop: "3px solid var(--accent)" /* Nice top colorful accent */
           }}
         >
           <MarkdownRenderer content={paste.content} />
@@ -166,28 +166,29 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
       {/* Floating Toolbar (actions) */}
       {!expired && (
         <div style={{
-          marginTop: 32,
+          marginTop: 24,
           display: "flex",
           alignItems: "center",
           gap: 12,
           flexWrap: "wrap",
           background: "var(--bg-elevated)",
-          padding: "16px 24px",
-          borderRadius: 9999, /* Pill toolbar */
+          border: "1px solid var(--border)",
+          padding: "12px 16px",
+          borderRadius: 3, /* Utilitarian toolbar */
         }}>
-          <Link href={`/raw/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 14, padding: "0 16px", height: 40, background: "transparent" }}>
+          <Link href={`/raw/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
             Raw
           </Link>
-          <Link href={`/print/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 14, padding: "0 16px", height: 40, background: "transparent" }}>
+          <Link href={`/print/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
             Print
           </Link>
-          <button className="btn-ghost" onClick={() => downloadAs("md")} style={{ fontSize: 14, padding: "0 16px", height: 40, background: "transparent" }}>
+          <button className="btn-ghost" onClick={() => downloadAs("md")} style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
             ↓ MD
           </button>
-          <button className="btn-ghost" onClick={() => downloadAs("txt")} style={{ fontSize: 14, padding: "0 16px", height: 40, background: "transparent" }}>
+          <button className="btn-ghost" onClick={() => downloadAs("txt")} style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
             ↓ TXT
           </button>
-          <a href={xShareHref} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ fontSize: 14, padding: "0 16px", height: 40, background: "transparent" }}>
+          <a href={xShareHref} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
             𝕏 Share
           </a>
 

@@ -84,9 +84,9 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
           maxWidth: 440,
           padding: 40,
           background: "var(--bg-surface)",
-          borderRadius: 36,
-          boxShadow: "0 20px 60px -10px rgba(0,0,0,0.3)",
-          border: "none"
+          borderRadius: 3,
+          border: "1px solid var(--border)",
+          boxShadow: "0 4px 16px rgba(0,0,0,0.15)"
         }}
       >
         {success ? (
@@ -113,7 +113,7 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
               <h3 style={{ fontSize: 22, fontWeight: 900, fontFamily: "Nunito, sans-serif", margin: 0 }}>Tip the Creator</h3>
               <button
                 onClick={onClose}
-                style={{ background: "var(--bg-elevated)", border: "none", cursor: "pointer", color: "var(--text-secondary)", width: 40, height: 40, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, transition: "background 0.2s" }}
+                style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", cursor: "pointer", color: "var(--text-secondary)", width: 36, height: 36, borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, transition: "background 0.2s" }}
               >
                 ✕
               </button>
@@ -153,8 +153,8 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
             <div
               style={{
                 background: "var(--bg-elevated)",
-                border: "none",
-                borderRadius: 20,
+                border: "1px solid var(--border)",
+                borderRadius: 3,
                 padding: "16px 20px",
                 marginBottom: 24,
                 display: "flex",
@@ -175,7 +175,7 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
             </div>
 
             {error && (
-              <p style={{ fontSize: 14, color: "var(--negative)", marginBottom: 24, padding: "12px 16px", background: "var(--negative-muted)", borderRadius: 12, fontWeight: 600 }}>
+              <p style={{ fontSize: 14, color: "var(--negative)", marginBottom: 24, padding: "12px 16px", background: "var(--negative-muted)", border: "1px solid var(--negative)", borderRadius: 3, fontWeight: 600 }}>
                 {error}
               </p>
             )}

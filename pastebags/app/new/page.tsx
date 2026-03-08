@@ -81,8 +81,8 @@ export default function NewPastePage() {
   }
 
   return (
-    <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
-      <div style={{ background: "var(--bg-surface)", borderRadius: 32, padding: 48, boxShadow: "var(--shadow-elevated)" }}>
+    <div style={{ maxWidth: 860, margin: "0 auto", padding: "40px 16px" }}>
+      <div style={{ background: "var(--bg-surface)", borderRadius: 3, border: "1px solid var(--border)", padding: "32px 24px", boxShadow: "var(--shadow-elevated)" }}>
         <div style={{ marginBottom: 40 }}>
           <h1 style={{ fontSize: 32, fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.02em", margin: 0 }}>Create a new paste</h1>
           <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500, marginTop: 8 }}>Write your content snippet below.</p>
@@ -91,12 +91,13 @@ export default function NewPastePage() {
         {error && (
           <div
             style={{
-              marginBottom: 32,
+              marginBottom: 24,
               padding: "16px 20px",
               background: "var(--negative-muted)",
-              borderRadius: 16,
+              borderRadius: 3,
+              border: "1px solid var(--negative)",
               color: "var(--negative)",
-              fontSize: 15,
+              fontSize: 14,
               fontWeight: 600
             }}
           >

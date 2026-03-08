@@ -8,68 +8,63 @@
 :root,
 :root[data-theme="dark"] {
   --bg-primary: #0a0a0a;
-  /* True deep black/charcoal */
   --bg-surface: #141414;
-  /* Slightly lighter for cards */
   --bg-elevated: #1f1f1f;
-  /* Focus states and inputs */
-  --border: #262626;
-  /* Minimal contrast border */
-  --border-subtle: transparent;
-  /* No borders where possible */
+  --border: #2b2b2b;
+  --border-subtle: #1f1f1f;
 
   --text-primary: #fafafa;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
 
-  --accent: #22c55e;
-  /* Vibrant mint green, like Pivy */
-  --accent-hover: #16a34a;
-  --accent-muted: rgba(34, 197, 94, 0.15);
+  --accent: #61BA65;
+  /* Pastebin Green */
+  --accent-hover: #4ca350;
+  --accent-muted: rgba(97, 186, 101, 0.15);
 
-  --positive: #22c55e;
-  --positive-muted: rgba(34, 197, 94, 0.15);
+  --positive: #61BA65;
+  --positive-muted: rgba(97, 186, 101, 0.15);
   --negative: #ef4444;
   --negative-muted: rgba(239, 68, 68, 0.15);
 
-  --navbar-bg: rgba(10, 10, 10, 0.7);
-  --shadow: none;
-  /* No dropshadows in brutalist/minimal mode, rely on bg color */
-  --shadow-elevated: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+  --navbar-bg: #023859;
+  /* Deep Blue from Pastebin */
+  --shadow: 0 1px 1px rgba(0, 0, 0, .15);
+  --shadow-elevated: 0 2px 4px rgba(0, 0, 0, .2);
 }
 
 /* ─── Light mode ─── */
 :root[data-theme="light"] {
-  --bg-primary: #fcfcfc;
-  /* Off-white / paper, not pure white */
-  --bg-surface: #ffffff;
-  /* Pure white floating cards */
-  --bg-elevated: #f4f4f5;
-  /* Inputs */
-  --border: #e4e4e7;
-  --border-subtle: transparent;
+  --bg-primary: #F7F7F7;
+  /* Pastebin Canvas */
+  --bg-surface: #FFFFFF;
+  /* Pure white boxes */
+  --bg-elevated: #F9F9F9;
+  --border: #DDDDDD;
+  /* Light gray borders */
+  --border-subtle: #EEEEEE;
 
-  --text-primary: #171717;
-  /* Off-black */
+  --text-primary: #181818;
+  /* Nearly black */
   --text-secondary: #52525b;
-  /* Medium gray */
-  --text-muted: #a1a1aa;
-  /* Light gray */
+  --text-muted: #999999;
+  /* Grey metadata text */
 
-  --accent: #22c55e;
-  /* Vibrant mint green */
-  --accent-hover: #16a34a;
-  --accent-muted: rgba(34, 197, 94, 0.15);
+  --accent: #61BA65;
+  /* Bright Green */
+  --accent-hover: #4ca350;
+  --accent-muted: rgba(97, 186, 101, 0.15);
 
-  --positive: #16a34a;
-  --positive-muted: rgba(22, 163, 74, 0.1);
+  --positive: #61BA65;
+  --positive-muted: rgba(97, 186, 101, 0.1);
   --negative: #dc2626;
   --negative-muted: rgba(220, 38, 38, 0.1);
 
-  --navbar-bg: rgba(252, 252, 252, 0.85);
-  --shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
-  /* Very soft shadow */
-  --shadow-elevated: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+  --navbar-bg: #023859;
+  /* Deep Blue from Pastebin */
+  --shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+  /* Faint flat shadow */
+  --shadow-elevated: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 /* ─── Base ─── */
@@ -131,8 +126,7 @@ h6 {
   border-radius: 28px;
   /* Massive pill-like rounding */
   box-shadow: var(--shadow);
-  padding: 32px;
-  /* Super generous padding */
+  padding: 24px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -141,16 +135,15 @@ h6 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 32px;
-  /* Lots of horizontal space */
-  height: 56px;
-  /* Tall button */
+  padding: 0 20px;
+  height: 40px;
+  /* Slimmer, utilitarian */
   background: var(--accent);
   color: #fff;
   border: none;
-  border-radius: 9999px;
-  /* Perfect pill */
-  font-size: 16px;
+  border-radius: 3px;
+  /* Sharp 3px corners */
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -161,7 +154,6 @@ h6 {
 
 .btn-primary:hover {
   background: var(--accent-hover);
-  transform: translateY(-1px);
 }
 
 .btn-primary:active {
@@ -179,16 +171,15 @@ h6 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 24px;
-  height: 48px;
+  padding: 0 16px;
+  height: 36px;
   background: transparent;
   color: var(--text-primary);
-  border: none;
-  /* No border for ghost in minimal look */
-  background-color: var(--bg-elevated);
-  /* Soft background directly */
-  border-radius: 9999px;
-  font-size: 15px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  border-radius: 3px;
+  /* Sharp 3px corners */
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -198,7 +189,8 @@ h6 {
 }
 
 .btn-ghost:hover {
-  background-color: var(--border);
+  background-color: var(--bg-elevated);
+  border-color: var(--border);
 }
 
 .btn-ghost:disabled {
@@ -211,13 +203,14 @@ h6 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 24px;
-  height: 48px;
+  padding: 0 16px;
+  height: 36px;
   background: var(--negative-muted);
   color: var(--negative);
   border: none;
-  border-radius: 9999px;
-  font-size: 15px;
+  border-radius: 3px;
+  /* Sharp */
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -231,25 +224,26 @@ h6 {
 
 .input {
   width: 100%;
-  height: 56px;
-  /* Tall input */
-  padding: 0 20px;
-  background: var(--bg-elevated);
+  height: 40px;
+  /* Standard utilitarian height */
+  padding: 0 12px;
+  background: var(--bg-surface);
   color: var(--text-primary);
-  border: 2px solid transparent;
-  /* No border until active */
-  border-radius: 20px;
-  /* Highly rounded */
-  font-size: 16px;
-  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  /* 3px radius */
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+  /* Pastebin inset */
+  font-size: 14px;
+  font-weight: 400;
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input:focus {
   border-color: var(--accent);
-  background: var(--bg-surface);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 4px rgba(97, 186, 101, 0.5);
 }
 
 .input::placeholder {
@@ -264,24 +258,26 @@ h6 {
 
 .textarea {
   width: 100%;
-  padding: 16px;
+  padding: 12px;
   background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  /* Sharper edges */
-  font-size: 15px;
+  border-radius: 3px;
+  /* 3px Pastebin standard */
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+  font-size: 13px;
+  /* Pastebin monospace is small */
   font-family: "JetBrains Mono", monospace;
   outline: none;
   resize: vertical;
   min-height: 400px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 4px rgba(97, 186, 101, 0.5);
 }
 
 .textarea::placeholder {
@@ -291,13 +287,14 @@ h6 {
 
 .select {
   width: 100%;
-  height: 56px;
-  padding: 0 20px;
-  background: var(--bg-elevated);
+  height: 40px;
+  padding: 0 12px;
+  background: var(--bg-surface);
   color: var(--text-primary);
-  border: 2px solid transparent;
-  border-radius: 20px;
-  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+  font-size: 14px;
   font-weight: 500;
   font-family: inherit;
   outline: none;
@@ -306,24 +303,26 @@ h6 {
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 20px center;
-  padding-right: 48px;
+  background-position: right 12px center;
+  padding-right: 36px;
 }
 
 .select:focus {
   border-color: var(--accent);
-  background: var(--bg-surface);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 4px rgba(97, 186, 101, 0.5);
 }
 
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 12px;
   font-weight: 600;
-  font-family: "Nunito", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .label {
@@ -433,17 +432,16 @@ h6 {
 
 .markdown-content hr {
   border: none;
-  border-top: 2px dashed var(--border);
-  margin: 3em 0;
+  border-top: 1px solid var(--border);
+  margin: 2em 0;
 }
 
 .markdown-content table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
+  border-collapse: collapse;
   margin: 2em 0;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 3px;
   overflow: hidden;
 }
 

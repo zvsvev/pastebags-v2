@@ -21,8 +21,8 @@ export default async function ProfilePage({ params }: Props) {
   const displayName = user?.username ?? shortenAddress(wallet);
 
   return (
-    <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
-      {/* Profile header - Pivy style oversized and minimal */}
+    <div style={{ maxWidth: 860, margin: "0 auto", padding: "40px 16px" }}>
+      {/* Profile header */}
       <div style={{ marginBottom: 48, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div
           style={{
@@ -50,8 +50,8 @@ export default async function ProfilePage({ params }: Props) {
               fontSize: 14,
               color: "var(--text-secondary)",
               background: "var(--bg-elevated)",
-              padding: "4px 16px",
-              borderRadius: 9999,
+              padding: "4px 12px",
+              borderRadius: 3,
               border: "1px solid var(--border-subtle)",
             }}
           >
@@ -64,14 +64,15 @@ export default async function ProfilePage({ params }: Props) {
       </div>
 
       {/* Pastes */}
-      <div style={{ background: "var(--bg-surface)", borderRadius: 32, padding: 32 }}>
+      <div style={{ background: "var(--bg-surface)", borderRadius: 3, border: "1px solid var(--border)", padding: "24px 16px", boxShadow: "var(--shadow-elevated)" }}>
         {pastes.length === 0 ? (
           <div
             style={{
-              padding: "64px 24px",
+              padding: "48px 24px",
               textAlign: "center",
               background: "var(--bg-elevated)",
-              borderRadius: 24
+              borderRadius: 3,
+              border: "1px solid var(--border)"
             }}
           >
             <p style={{ fontSize: 18, fontWeight: 600, color: "var(--text-secondary)" }}>No public pastes yet.</p>

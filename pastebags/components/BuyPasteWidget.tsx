@@ -89,7 +89,8 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
         style={{
           padding: "32px 24px",
           background: "var(--positive-muted)",
-          borderRadius: 24,
+          border: "1px solid var(--positive)",
+          borderRadius: 3,
           display: "flex",
           flexDirection: "column",
           gap: 12,
@@ -112,7 +113,8 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
         flexDirection: "column",
         gap: 20,
         background: "var(--accent-muted)",
-        borderRadius: 24,
+        border: "1px solid rgba(97, 186, 101, 0.3)",
+        borderRadius: 3,
       }}
     >
       <div style={{ textAlign: "center", marginBottom: 8 }}>
@@ -144,7 +146,8 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
         <div
           style={{
             background: "var(--bg-surface)",
-            borderRadius: 16,
+            border: "1px solid var(--border)",
+            borderRadius: 3,
             padding: "16px 20px",
             fontSize: 14,
             fontWeight: 500,
@@ -169,7 +172,7 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
       )}
 
       {error && (
-        <p style={{ fontSize: 13, color: "var(--negative)", background: "var(--negative-muted)", padding: "12px 16px", borderRadius: 12, fontWeight: 600, margin: 0, textAlign: "center" }}>
+        <p style={{ fontSize: 13, color: "var(--negative)", background: "var(--negative-muted)", border: "1px solid var(--negative)", padding: "12px 16px", borderRadius: 3, fontWeight: 600, margin: 0, textAlign: "center" }}>
           {error}
         </p>
       )}

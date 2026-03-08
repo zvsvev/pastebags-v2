@@ -50,7 +50,7 @@ export default function DashboardPage() {
       <div style={{ maxWidth: 860, margin: "80px auto", padding: "0 32px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           {[1, 2, 3].map((i) => (
-            <div key={i} className="card pulse" style={{ height: 120, borderRadius: 24, border: "none", background: "var(--bg-elevated)" }} />
+            <div key={i} className="card pulse" style={{ height: 120, borderRadius: 3, border: "1px solid var(--border)", background: "var(--bg-elevated)", boxShadow: "none" }} />
           ))}
         </div>
       </div>
@@ -77,7 +77,7 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <Link href="/new" className="btn-primary" style={{ height: 48, padding: "0 24px", fontSize: 15 }}>
+        <Link href="/new" className="btn-primary" style={{ height: 40, padding: "0 20px", fontSize: 14 }}>
           + Create Paste
         </Link>
       </div>
@@ -90,27 +90,28 @@ export default function DashboardPage() {
       )}
 
       {/* Pastes list */}
-      <div style={{ background: "var(--bg-surface)", borderRadius: 32, padding: 32, boxShadow: "var(--shadow)" }}>
-        <h2 style={{ fontSize: 20, marginBottom: 24, paddingBottom: 16, borderBottom: "1px solid var(--border)", letterSpacing: "-0.01em" }}>
+      <div style={{ background: "var(--bg-surface)", borderRadius: 3, border: "1px solid var(--border)", padding: "24px 16px", boxShadow: "var(--shadow-elevated)" }}>
+        <h2 style={{ fontSize: 18, marginBottom: 20, paddingBottom: 12, borderBottom: "1px solid var(--border)", letterSpacing: "-0.01em" }}>
           Your Pastes
         </h2>
 
         {pastesLoading ? (
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {[1, 2].map((i) => (
-              <div key={i} className="card pulse" style={{ height: 100, border: "none", background: "var(--bg-elevated)" }} />
+              <div key={i} className="card pulse" style={{ height: 100, borderRadius: 3, border: "1px solid var(--border)", background: "var(--bg-elevated)", boxShadow: "none" }} />
             ))}
           </div>
         ) : pastes.length === 0 ? (
           <div style={{
-            padding: "64px 24px",
+            padding: "48px 24px",
             textAlign: "center",
             display: "flex",
             flexDirection: "column",
             gap: 16,
             alignItems: "center",
             background: "var(--bg-elevated)",
-            borderRadius: 24
+            borderRadius: 3,
+            border: "1px solid var(--border)"
           }}>
             <span style={{
               fontSize: 48,
@@ -121,13 +122,13 @@ export default function DashboardPage() {
               marginBottom: 8
             }}>📋</span>
             <p style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>It&apos;s quiet here</p>
-            <p style={{ fontSize: 15, color: "var(--text-secondary)", margin: 0 }}>You haven&apos;t created any pastes yet.</p>
-            <Link href="/new" className="btn-primary" style={{ marginTop: 16, height: 48 }}>
+            <p style={{ fontSize: 14, color: "var(--text-secondary)", margin: 0 }}>You haven&apos;t created any pastes yet.</p>
+            <Link href="/new" className="btn-primary" style={{ marginTop: 12, height: 40 }}>
               Create your first paste
             </Link>
           </div>
         ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {pastes.map((paste) => (
               <PasteCard key={paste.id} paste={paste} showActions onDelete={handleDelete} />
             ))}

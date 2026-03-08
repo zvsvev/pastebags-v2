@@ -24,8 +24,8 @@ export default function ThemeToggle() {
       onClick={toggle}
       style={{
         background: "var(--bg-elevated)",
-        border: "none",
-        borderRadius: "50%", /* Perfect circle to match pills */
+        border: "1px solid var(--border)",
+        borderRadius: 3, /* Strict Pastebin box */
         width: 40,
         height: 40,
         cursor: "pointer",

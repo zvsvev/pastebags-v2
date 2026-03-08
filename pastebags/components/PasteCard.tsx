@@ -20,13 +20,14 @@ export default function PasteCard({ paste, showActions = false, onDelete }: Past
     <div
       className="card fade-in"
       style={{
-        padding: "24px 32px",
+        padding: "16px 20px",
         display: "flex",
         flexDirection: "column",
-        gap: 16,
+        gap: 12,
         opacity: expired ? 0.6 : 1,
-        background: "var(--bg-elevated)", /* Float above the surface card */
-        border: "none",
+        background: "var(--bg-surface)",
+        border: "1px solid var(--border)",
+        borderRadius: 3,
         boxShadow: "none"
       }}
     >
@@ -56,9 +57,10 @@ export default function PasteCard({ paste, showActions = false, onDelete }: Past
                 fontSize: 13,
                 color: "var(--text-secondary)",
                 fontFamily: "JetBrains Mono, monospace",
-                background: "var(--bg-surface)",
+                background: "var(--bg-elevated)",
                 padding: "2px 8px",
-                borderRadius: 8
+                border: "1px solid var(--border)",
+                borderRadius: 2
               }}
             >
               /{paste.slug}
@@ -89,10 +91,10 @@ export default function PasteCard({ paste, showActions = false, onDelete }: Past
 
         {showActions && (
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
-            <Link href={`/${paste.slug}`} className="btn-ghost" style={{ fontSize: 13, padding: "0 14px", height: 36, background: "var(--bg-surface)" }}>
+            <Link href={`/${paste.slug}`} className="btn-ghost" style={{ fontSize: 13, padding: "0 14px", height: 32, background: "var(--bg-elevated)" }}>
               View
             </Link>
-            <Link href={`/edit/${paste.id}`} className="btn-ghost" style={{ fontSize: 13, padding: "0 14px", height: 36, background: "var(--bg-surface)" }}>
+            <Link href={`/edit/${paste.id}`} className="btn-ghost" style={{ fontSize: 13, padding: "0 14px", height: 32, background: "var(--bg-elevated)" }}>
               Edit
             </Link>
             {onDelete && (

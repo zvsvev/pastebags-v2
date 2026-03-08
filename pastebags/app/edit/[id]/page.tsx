@@ -128,8 +128,8 @@ export default function EditPastePage() {
 
   if (unauthorized || !paste) {
     return (
-      <div style={{ maxWidth: 860, margin: "60px auto", padding: "0 32px", textAlign: "center" }}>
-        <div style={{ background: "var(--bg-surface)", padding: "64px 32px", borderRadius: 32 }}>
+      <div style={{ maxWidth: 860, margin: "60px auto", padding: "0 16px", textAlign: "center" }}>
+        <div style={{ background: "var(--bg-surface)", padding: "40px 24px", borderRadius: 3, border: "1px solid var(--border)" }}>
           <h1 style={{ fontSize: 24, fontWeight: 900, marginBottom: 12, fontFamily: "Nunito, sans-serif" }}>Not Authorized</h1>
           <p style={{ color: "var(--text-secondary)", fontSize: 16 }}>You do not have permission to edit this paste.</p>
         </div>
@@ -138,15 +138,15 @@ export default function EditPastePage() {
   }
 
   return (
-    <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
-      <div style={{ background: "var(--bg-surface)", borderRadius: 32, padding: 48, boxShadow: "var(--shadow-elevated)" }}>
+    <div style={{ maxWidth: 860, margin: "0 auto", padding: "40px 16px" }}>
+      <div style={{ background: "var(--bg-surface)", borderRadius: 3, padding: "32px 24px", border: "1px solid var(--border)", boxShadow: "var(--shadow-elevated)" }}>
         <div style={{ marginBottom: 40 }}>
           <h1 style={{ fontSize: 32, fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.02em", margin: 0 }}>Edit Paste</h1>
           <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500, marginTop: 8 }}>Update your snippet details.</p>
         </div>
 
         {error && (
-          <div style={{ marginBottom: 32, padding: "16px 20px", background: "var(--negative-muted)", borderRadius: 16, color: "var(--negative)", fontSize: 15, fontWeight: 600 }}>
+          <div style={{ marginBottom: 24, padding: "12px 16px", background: "var(--negative-muted)", border: "1px solid var(--negative)", borderRadius: 3, color: "var(--negative)", fontSize: 14, fontWeight: 600 }}>
             {error}
           </div>
         )}

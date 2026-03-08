@@ -42,7 +42,7 @@ export default function GuestNewPastePage() {
     };
 
     return (
-        <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
+        <div style={{ maxWidth: 860, margin: "0 auto", padding: "40px 16px" }}>
             {/* Header */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 32, flexWrap: "wrap", gap: 16 }}>
                 <div>
@@ -56,18 +56,19 @@ export default function GuestNewPastePage() {
                 </Link>
             </div>
 
-            <div style={{ background: "var(--bg-surface)", borderRadius: 32, padding: 48, boxShadow: "var(--shadow-elevated)" }}>
+            <div style={{ background: "var(--bg-surface)", borderRadius: 3, border: "1px solid var(--border)", padding: "32px 24px", boxShadow: "var(--shadow-elevated)" }}>
                 {/* Info banner */}
                 <div
                     style={{
-                        padding: "20px 24px",
+                        padding: "16px 20px",
                         marginBottom: 32,
                         background: "var(--accent-muted)",
-                        borderRadius: 20,
+                        border: "1px solid rgba(97, 186, 101, 0.3)",
+                        borderRadius: 3,
                         display: "flex",
                         alignItems: "center",
                         gap: 16,
-                        fontSize: 15,
+                        fontSize: 14,
                         color: "var(--text-primary)",
                         fontWeight: 500
                     }}
@@ -85,20 +86,20 @@ export default function GuestNewPastePage() {
                 {error && (
                     <div
                         style={{
-                            marginBottom: 32,
-                            padding: "16px 20px",
+                            marginBottom: 24,
+                            padding: "12px 16px",
                             background: "var(--negative-muted)",
-                            borderRadius: 16,
+                            border: "1px solid var(--negative)",
+                            borderRadius: 3,
                             color: "var(--negative)",
-                            fontSize: 15,
+                            fontSize: 14,
                             fontWeight: 600
                         }}
                     >
                         {error}
                     </div>
                 )}
-
-                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
                     {/* Title */}
                     <div>
                         <label className="label">Title *</label>
@@ -129,13 +130,14 @@ export default function GuestNewPastePage() {
                         {preview ? (
                             <div
                                 style={{
-                                    padding: "32px 40px",
+                                    padding: "24px",
                                     minHeight: 400,
-                                    background: "var(--bg-elevated)",
-                                    borderRadius: 24
+                                    background: "var(--bg-surface)",
+                                    border: "1px solid var(--border)",
+                                    borderRadius: 3
                                 }}>
                                 {content ? <MarkdownRenderer content={content} /> : (
-                                    <p style={{ color: "var(--text-muted)", fontStyle: "italic", fontSize: 15 }}>Nothing to preview yet.</p>
+                                    <p style={{ color: "var(--text-muted)", fontStyle: "italic", fontSize: 14 }}>Nothing to preview yet.</p>
                                 )}
                             </div>
                         ) : (
@@ -155,11 +157,11 @@ export default function GuestNewPastePage() {
                         className="btn-primary"
                         type="submit"
                         disabled={submitting}
-                        style={{ alignSelf: "flex-start", fontSize: 16, padding: "0 32px", height: 56, marginTop: 8 }}
+                        style={{ alignSelf: "flex-start", fontSize: 14, padding: "0 24px", height: 40, marginTop: 12 }}
                     >
                         {submitting ? (
                             <>
-                                <svg className="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                                <svg className="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                     <circle cx="12" cy="12" r="10" strokeOpacity="0.3" />
                                     <path d="M12 2a10 10 0 0 1 10 10" />
                                 </svg>

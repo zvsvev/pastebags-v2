@@ -65,16 +65,17 @@ export default function PrivatePasteClient({ slug }: Props) {
   // Not owner (403) or not logged in
   if (!pasteData) {
     return (
-      <div style={{ maxWidth: 860, margin: "80px auto", padding: "0 32px", textAlign: "center" }}>
+      <div style={{ maxWidth: 860, margin: "80px auto", padding: "0 16px", textAlign: "center" }}>
         <div
           style={{
-            padding: "80px 40px",
+            padding: "64px 32px",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             gap: 16,
-            background: "var(--bg-elevated)",
-            borderRadius: 8 /* Pastebin sharp style */
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border)",
+            borderRadius: 3 /* Pastebin sharp style */
           }}
         >
           <span style={{ fontSize: 64 }}>🔒</span>

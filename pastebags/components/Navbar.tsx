@@ -15,14 +15,12 @@ export default function Navbar() {
         top: 0,
         zIndex: 100,
         background: "var(--navbar-bg)",
-        backdropFilter: "blur(20px)",
-        WebkitBackdropFilter: "blur(20px)",
         borderBottom: "1px solid var(--border-subtle)",
-        minHeight: 80, /* Change to minHeight for wrapping */
+        minHeight: 60, /* Utilitarian height */
         display: "flex",
         alignItems: "center",
         transition: "background-color 0.2s ease",
-        padding: "16px 0" /* Padding for wrapped rows */
+        padding: "10px 0" /* Tighter padding */
       }}
     >
       <div

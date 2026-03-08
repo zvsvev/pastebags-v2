@@ -45,7 +45,7 @@ export default function PasteEditor({
   };
 
   return (
-    <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+    <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {/* Title */}
       <div>
         <label className="label">Title *</label>
@@ -80,11 +80,11 @@ export default function PasteEditor({
               minHeight: 400,
               background: "var(--bg-surface)",
               border: "1px solid var(--border)", /* Sharp border */
-              borderRadius: 4 /* Hard Pastebin Corners */
+              borderRadius: 3 /* Pastebin style */
             }}
           >
             {content ? <MarkdownRenderer content={content} /> : (
-              <p style={{ color: "var(--text-muted)", fontStyle: "italic", fontSize: 15 }}>Nothing to preview yet.</p>
+              <p style={{ color: "var(--text-muted)", fontStyle: "italic", fontSize: 14 }}>Nothing to preview yet.</p>
             )}
           </div>
         ) : (
@@ -96,10 +96,10 @@ export default function PasteEditor({
             required
             rows={16}
             style={{
-              borderRadius: 4, /* Utilitarian */
+              borderRadius: 3, /* Utilitarian */
               border: "1px solid var(--border)",
               background: "var(--bg-surface)",
-              padding: 16
+              padding: 12
             }}
           />
         )}
@@ -108,7 +108,7 @@ export default function PasteEditor({
       <div style={{ height: 1, background: "var(--border)", margin: "8px 0" }} />
 
       {/* Row: Expiry + Visibility */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 32 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
         <div>
           <label className="label">Expiry</label>
           <select className="select" value={expiry} onChange={(e) => onExpiryChange(e.target.value)}>
@@ -120,11 +120,11 @@ export default function PasteEditor({
         </div>
         <div>
           <label className="label">Visibility</label>
-          <div style={{ display: "flex", gap: 8, height: 56, alignItems: "center", background: "var(--bg-elevated)", padding: 6, borderRadius: 24 }}>
+          <div style={{ display: "flex", gap: 4, height: 40, alignItems: "center", background: "var(--bg-elevated)", padding: 4, borderRadius: 3, border: "1px solid var(--border-subtle)" }}>
             <button
               type="button"
               className={isPublic ? "btn-primary" : "btn-ghost"}
-              style={{ flex: 1, fontSize: 14, height: 44, background: isPublic ? "var(--accent)" : "transparent" }}
+              style={{ flex: 1, fontSize: 13, height: 32, padding: 0, background: isPublic ? "var(--accent)" : "transparent", color: isPublic ? "#fff" : "var(--text-secondary)", border: "none" }}
               onClick={() => onPublicChange(true)}
             >
               Public
@@ -132,7 +132,7 @@ export default function PasteEditor({
             <button
               type="button"
               className={!isPublic ? "btn-primary" : "btn-ghost"}
-              style={{ flex: 1, fontSize: 14, height: 44, background: !isPublic ? "var(--accent)" : "transparent" }}
+              style={{ flex: 1, fontSize: 13, height: 32, padding: 0, background: !isPublic ? "var(--accent)" : "transparent", color: !isPublic ? "#fff" : "var(--text-secondary)", border: "none" }}
               onClick={() => onPublicChange(false)}
             >
               Private
@@ -182,11 +182,11 @@ export default function PasteEditor({
         className="btn-primary"
         type="submit"
         disabled={isLoading}
-        style={{ alignSelf: "flex-start", fontSize: 16, padding: "0 32px", height: 56 }}
+        style={{ alignSelf: "flex-start", fontSize: 14, padding: "0 24px", height: 40, marginTop: 12 }}
       >
         {isLoading ? (
           <>
-            <svg className="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg className="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <circle cx="12" cy="12" r="10" strokeOpacity="0.3" />
               <path d="M12 2a10 10 0 0 1 10 10" />
             </svg>
