@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "PasteBags | Paste Anything, Share Anything",
   description: "Create and share code snippets, notes, and markdown pastes. Connect your wallet, hold $PASTE to unlock premium features.",
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: "/icon.png" },
 };
 
 export default function RootLayout({

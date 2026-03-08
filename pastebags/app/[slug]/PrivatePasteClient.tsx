@@ -6,6 +6,7 @@ import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { isPasteExpired, getExpiryLabel, type Paste } from "@/lib/supabase";
 import { shortenAddress } from "@/lib/solana";
 import PasteViewClient from "./PasteViewClient";
+import { Lock } from "lucide-react";
 
 interface Props {
   slug: string;
@@ -78,7 +79,7 @@ export default function PrivatePasteClient({ slug }: Props) {
             borderRadius: 3 /* Pastebin sharp style */
           }}
         >
-          <span style={{ fontSize: 64 }}>🔒</span>
+          <Lock size={64} color="var(--text-muted)" />
           <h1 style={{ fontSize: 24, fontWeight: 800, fontFamily: "Nunito, sans-serif" }}>Private Paste</h1>
           <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500 }}>
             This paste is private. Only the creator can view it.

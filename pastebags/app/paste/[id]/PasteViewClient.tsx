@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
 import { useRouter } from "next/navigation";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { supabase, type Paste } from "@/lib/supabase";
+import { Clock, Download, Wallet, Check } from "lucide-react";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import Link from "next/link";
 import { saveAs } from "file-saver";
@@ -17,6 +19,7 @@ interface Props {
 }
 
 export default function PasteViewClient({ paste, expired, expiryLabel, creatorWallet, shortenedCreator }: Props) {
+  const [copiedAddress, setCopiedAddress] = useState(false);
   const { authenticated } = usePrivy();
   const { walletAddress } = useCurrentUser();
   const router = useRouter();
@@ -49,8 +52,8 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
           </h1>
 
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexShrink: 0, flexWrap: "wrap" }}>
-            <button className="btn-ghost" onClick={handleExport} style={{ fontSize: 13 }}>
-              ↓ Export .md
+            <button className="btn-ghost" onClick={handleExport} style={{ fontSize: 13, display: "flex", alignItems: "center", gap: 6 }}>
+              <Download size={14} /> Export .md
             </button>
             {isOwner && (
               <>
@@ -68,20 +71,46 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
         {/* Meta */}
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           {creatorWallet && (
-            <Link
-              href={`/profile/${creatorWallet}`}
-              style={{
-                fontFamily: "JetBrains Mono, monospace",
-                fontSize: 12,
-                color: "var(--accent)",
-                textDecoration: "none",
-                background: "var(--accent-muted)",
-                padding: "2px 8px",
-                borderRadius: 999,
-              }}
-            >
-              {shortenedCreator}
-            </Link>
+            <>
+              <Link
+                href={`/profile/${creatorWallet}`}
+                style={{
+                  fontFamily: "JetBrains Mono, monospace",
+                  fontSize: 12,
+                  color: "var(--accent)",
+                  textDecoration: "none",
+                  background: "var(--accent-muted)",
+                  padding: "2px 8px",
+                  borderRadius: 999,
+                }}
+              >
+                {shortenedCreator}
+              </Link>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(creatorWallet);
+                  setCopiedAddress(true);
+                  setTimeout(() => setCopiedAddress(false), 2000);
+                }}
+                title={copiedAddress ? "Copied!" : "Copy creator address"}
+                style={{
+                  background: "transparent",
+                  border: "1px solid var(--border)",
+                  borderRadius: 3,
+                  cursor: "pointer",
+                  padding: "2px 8px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
+                  color: copiedAddress ? "var(--positive)" : "var(--text-secondary)",
+                  fontSize: 11,
+                  fontWeight: 600,
+                  transition: "all 0.2s",
+                }}
+              >
+                {copiedAddress ? <><Check size={11} /> Copied</> : <><Wallet size={11} /> Copy Address</>}
+              </button>
+            </>
           )}
           <span style={{ fontSize: 13, color: "var(--text-muted)" }}>·</span>
           <span style={{ fontSize: 13, color: "var(--text-muted)" }}>{formatDate(paste.created_at)}</span>
@@ -121,7 +150,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
             border: "1px solid var(--negative)",
           }}
         >
-          <span style={{ fontSize: 36 }}>⏱</span>
+          <Clock size={48} color="var(--negative)" />
           <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--negative)" }}>This paste has expired</h2>
           <p style={{ fontSize: 14, color: "var(--text-secondary)" }}>
             The content is no longer available.

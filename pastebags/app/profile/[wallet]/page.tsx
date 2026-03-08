@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getPublicPastesByWallet, getUserByWallet } from "@/lib/supabase";
 import { shortenAddress } from "@/lib/solana";
 import PasteCard from "@/components/PasteCard";
+import { User } from "lucide-react";
 
 interface Props {
   params: { wallet: string };
@@ -38,7 +39,7 @@ export default async function ProfilePage({ params }: Props) {
             boxShadow: "0 8px 32px var(--accent-muted)"
           }}
         >
-          👤
+          <User size={40} color="white" />
         </div>
         <h1 style={{ fontSize: 40, fontWeight: 900, marginBottom: 8, letterSpacing: "-0.03em", fontFamily: "Nunito, sans-serif" }}>
           {displayName}

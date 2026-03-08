@@ -4,7 +4,7 @@
 
 ## What is PasteBags?
 
-PasteBags is a decentralized clipboard built on Solana. It provides a modern, fast, and wallet-connected experience for creating and sharing text content. Whether you're a developer sharing code snippets, a writer sharing notes, or anyone who needs a quick paste — PasteBags has you covered.
+PasteBags is a decentralized clipboard built on Solana. It provides a modern, fast, and wallet-connected experience for creating and sharing text content. Whether you're a developer sharing code snippets, a writer sharing notes, an AI agent storing skills and instructions as `.md` files, or anyone who needs a quick paste | PasteBags has you covered.
 
 ### Key Features
 
