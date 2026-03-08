@@ -222,7 +222,7 @@ body {
 }
 
 /* ─── Markdown content styles ─── */
-.markdown-content { color: var(--text-primary); line-height: 1.75; }
+.markdown-content { color: var(--text-primary); line-height: 1.75; overflow-wrap: break-word; word-break: break-word; }
 .markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4 {
   color: var(--text-primary); margin: 1.5em 0 0.5em; font-weight: 600;
 }

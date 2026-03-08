@@ -30,7 +30,7 @@ export default function PasteCard({ paste, showActions = false, onDelete }: Past
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <Link
-            href={`/paste/${paste.slug}`}
+            href={`/${paste.slug}`}
             style={{
               fontSize: 15,
               fontWeight: 600,
@@ -80,7 +80,7 @@ export default function PasteCard({ paste, showActions = false, onDelete }: Past
 
         {showActions && (
           <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
-            <Link href={`/paste/${paste.slug}`} className="btn-ghost" style={{ fontSize: 12, padding: "5px 10px" }}>
+            <Link href={`/${paste.slug}`} className="btn-ghost" style={{ fontSize: 12, padding: "5px 10px" }}>
               View
             </Link>
             <Link href={`/edit/${paste.id}`} className="btn-ghost" style={{ fontSize: 12, padding: "5px 10px" }}>
