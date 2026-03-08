@@ -28,12 +28,16 @@ export default function WalletButton() {
             color: "var(--accent)",
             fontFamily: "JetBrains Mono, monospace",
             fontSize: 13,
-            padding: "6px 14px",
+            padding: "4px 10px",
           }}
         >
           {shortenAddress(walletAddress)}
         </span>
-        <button className="btn-ghost" onClick={disconnect} style={{ fontSize: 13, padding: "0 16px", height: 36 }}>
+        <button
+          className="btn-ghost"
+          onClick={disconnect}
+          style={{ fontSize: 12, padding: "0 8px", height: 32 }}
+        >
           Disconnect
         </button>
       </div>

@@ -535,4 +535,20 @@ h6 {
   .flex-hide-mobile {
     display: none !important;
   }
+
+  .mobile-only-flex {
+    display: inline-flex !important;
+  }
+
+  .mobile-only-block {
+    display: block !important;
+  }
+}
+
+@media (min-width: 641px) {
+
+  .mobile-only-flex,
+  .mobile-only-block {
+    display: none !important;
+  }
 }

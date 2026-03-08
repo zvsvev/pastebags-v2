@@ -45,8 +45,7 @@ export default function Navbar() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between", /* Use space-between for main items */
-          flexWrap: "wrap", /* Enable wrapping on small screens */
-          gap: 16,
+          gap: 8,
         }}
       >
         {/* Logo */}
@@ -78,11 +77,11 @@ export default function Navbar() {
           }}>
             📋
           </span>
-          PasteBags
+          <span className="flex-hide-mobile">PasteBags</span>
         </Link>
 
         {/* Action Area (Right side) */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
 
           {/* Nav links */}
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -91,7 +90,7 @@ export default function Navbar() {
                 <Link
                   href="/dashboard"
                   className="btn-ghost"
-                  style={{ fontSize: 15, padding: "0 16px", height: 40 }}
+                  style={{ fontSize: 14, padding: "0 10px", height: 36 }}
                 >
                   Dashboard
                 </Link>
@@ -107,7 +106,7 @@ export default function Navbar() {
           </div>
 
           {/* Theme & Wallet */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <ThemeToggle />
             <div style={{ transform: "scale(0.95)", transformOrigin: "right center" }}>
               <WalletButton />
