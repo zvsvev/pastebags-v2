@@ -9,6 +9,7 @@ import TipButton from "@/components/TipButton";
 import Link from "next/link";
 import { useState } from "react";
 import { saveAs } from "file-saver";
+import { Copy, Check, Clock, Lock, Download, Share2, Link as LinkIcon } from "lucide-react";
 
 interface Props {
   paste: Paste;
@@ -130,7 +131,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
             <>
               <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)" }}>·</span>
               <span className="pill" style={{ background: "var(--bg-elevated)", color: "var(--text-muted)", fontSize: 13, padding: "2px 8px", borderRadius: 3, border: "1px solid var(--border)" }}>
-                🔒 Private
+                <Lock size={12} /> Private
               </span>
             </>
           )}
@@ -152,7 +153,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
             border: "1px solid var(--negative)",
           }}
         >
-          <span style={{ fontSize: 48 }}>⏱</span>
+          <Clock size={48} color="var(--negative)" />
           <h2 style={{ fontSize: 24, fontWeight: 800, color: "var(--negative)" }}>This paste has expired</h2>
           <p style={{ fontSize: 16, fontWeight: 500, color: "var(--text-secondary)" }}>
             The content is no longer available to the public.
@@ -198,16 +199,16 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
             Print
           </Link>
           <button className="btn-ghost" onClick={handleCopy} style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
-            {copied ? "✓ Copied" : "Copy"}
+            {copied ? <><Check size={14} /> Copied</> : <><Copy size={14} /> Copy</>}
           </button>
           <button className="btn-ghost" onClick={() => downloadAs("md")} style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
-            ↓ MD
+            <Download size={14} /> MD
           </button>
           <button className="btn-ghost" onClick={() => downloadAs("txt")} style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
-            ↓ TXT
+            <Download size={14} /> TXT
           </button>
           <a href={xShareHref} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
-            𝕏 Share
+            <Share2 size={14} /> Share
           </a>
 
           <div style={{ flex: 1 }} />
@@ -234,7 +235,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
               onMouseEnter={(e) => (e.currentTarget.style.background = "var(--border)")}
               onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
             >
-              {copiedLink ? "✓" : "📋"}
+              {copiedLink ? <Check size={14} /> : <LinkIcon size={14} />}
             </button>
           </div>
         </div>

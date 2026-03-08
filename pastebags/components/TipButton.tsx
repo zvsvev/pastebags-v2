@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import TipModal from "./TipModal";
+import { Coins } from "lucide-react";
 
 interface TipButtonProps {
   pasteId: string;
@@ -21,7 +22,7 @@ export default function TipButton({ pasteId, creatorWallet, isOwner }: TipButton
         onClick={() => setOpen(true)}
         style={{ gap: 8, fontSize: 13, padding: "0 16px", height: 36, background: "var(--bg-elevated)", color: "var(--text-primary)", fontWeight: 700 }}
       >
-        <span style={{ fontSize: 14 }}>💰</span> Tip Creator
+        <span style={{ display: "flex", alignItems: "center" }}><Coins size={14} /></span> Tip Creator
       </button>
       {open && (
         <TipModal

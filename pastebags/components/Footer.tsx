@@ -1,6 +1,7 @@
 "use client";
 
 import BuiltOnBags from "./BuiltOnBags";
+import Image from "next/image";
 
 const TOKEN_MINT = process.env.NEXT_PUBLIC_PASTE_TOKEN_MINT ?? "";
 
@@ -27,19 +28,13 @@ export default function Footer() {
           {/* Brand Column */}
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <span style={{
-                color: "white",
-                background: "var(--accent)",
-                borderRadius: "50%",
-                width: 40,
-                height: 40,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 20
-              }}>
-                📋
-              </span>
+              <Image
+                src="/logo.png"
+                alt="PasteBags Logo"
+                width={40}
+                height={40}
+                style={{ borderRadius: "50%" }}
+              />
               <span style={{ fontSize: 24, fontWeight: 800, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.03em" }}>PasteBags</span>
             </div>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.6, maxWidth: 300 }}>

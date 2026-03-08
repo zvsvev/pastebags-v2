@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type Paste, getExpiryLabel, isPasteExpired } from "@/lib/supabase";
+import { Lock } from "lucide-react";
 
 interface PasteCardProps {
   paste: Paste;
@@ -73,7 +74,7 @@ export default function PasteCard({ paste, showActions = false, onDelete }: Past
                 className="pill"
                 style={{ background: "var(--bg-surface)", color: "var(--text-secondary)", fontSize: 12, padding: "2px 8px" }}
               >
-                🔒 Private
+                <Lock size={12} /> Private
               </span>
             )}
             {expired ? (

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { buildTipTransaction, getConnection } from "@/lib/solana";
 import { Transaction } from "@solana/web3.js";
+import { CheckCircle2, X } from "lucide-react";
 
 const PRESET_AMOUNTS = [0.01, 0.05, 0.1];
 const TREASURY = process.env.NEXT_PUBLIC_PLATFORM_TREASURY_WALLET!;
@@ -91,7 +92,7 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
       >
         {success ? (
           <div style={{ textAlign: "center", display: "flex", flexDirection: "column", gap: 20 }}>
-            <div style={{ fontSize: 64 }}>🎉</div>
+            <div style={{ display: "flex", justifyContent: "center", color: "var(--positive)", marginBottom: 16 }}><CheckCircle2 size={64} /></div>
             <h3 style={{ fontSize: 24, fontWeight: 900, fontFamily: "Nunito, sans-serif" }}>Tip Sent!</h3>
             <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500 }}>
               You sent <strong>{tipAmount} SOL</strong> to the creator.
@@ -115,7 +116,7 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
                 onClick={onClose}
                 style={{ background: "var(--bg-elevated)", border: "1px solid var(--border)", cursor: "pointer", color: "var(--text-secondary)", width: 36, height: 36, borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, transition: "background 0.2s" }}
               >
-                ✕
+                <X size={16} />
               </button>
             </div>
 

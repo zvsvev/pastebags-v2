@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
+import { ClipboardList, Sparkles, Check, FileText, Link as LinkIcon, Coins } from "lucide-react";
 
 const FEATURES_FREE = [
   "Unlimited public pastes",
@@ -119,7 +120,7 @@ export default function LandingPage() {
           {/* Free */}
           <div className="card reveal-up delay-200" style={{ padding: "48px 40px" }}>
             <div style={{ marginBottom: 32 }}>
-              <div style={{ fontSize: 40, marginBottom: 16 }}>📋</div>
+              <div style={{ marginBottom: 16 }}><ClipboardList size={40} color="var(--text-primary)" /></div>
               <h3 style={{ fontSize: 24, marginBottom: 8 }}>Free</h3>
               <p style={{ fontSize: 15, fontWeight: 600, color: "var(--text-secondary)" }}>Connect your wallet and start pasting instantly.</p>
             </div>
@@ -131,7 +132,7 @@ export default function LandingPage() {
                     width: 24, height: 24, borderRadius: 12,
                     background: "var(--positive-muted)", color: "var(--positive)",
                     flexShrink: 0, fontSize: 13
-                  }}>✓</span>
+                  }}><Check size={14} /></span>
                   {f}
                 </li>
               ))}
@@ -147,7 +148,7 @@ export default function LandingPage() {
             }}
           >
             <div style={{ marginBottom: 32 }}>
-              <div style={{ fontSize: 40, marginBottom: 16 }}>✨</div>
+              <div style={{ marginBottom: 16 }}><Sparkles size={40} color="white" /></div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
                 <h3 style={{ fontSize: 24, margin: 0 }}>$PASTE Holder</h3>
               </div>
@@ -161,7 +162,7 @@ export default function LandingPage() {
                     width: 24, height: 24, borderRadius: 12,
                     background: "var(--accent)", color: "white",
                     flexShrink: 0, fontSize: 13
-                  }}>✓</span>
+                  }}><Check size={14} /></span>
                   {f}
                 </li>
               ))}
@@ -177,13 +178,12 @@ export default function LandingPage() {
         gap: 32
       }}>
         {[
-          { icon: "📝", title: "Markdown-first", desc: "Full GFM markdown with live preview and clean beautiful typography." },
-          { icon: "🔗", title: "Custom URLs", desc: "Create memorable slugs for your pastes. Available exclusively for $PASTE holders." },
-          { icon: "💰", title: "Tip Creators", desc: "Send SOL tips directly to paste authors natively. 90% goes straight to the creator." },
+          { icon: <FileText size={32} color="var(--text-secondary)" />, title: "Markdown-first", desc: "Full GFM markdown with live preview and clean beautiful typography." },
+          { icon: <LinkIcon size={32} color="var(--text-secondary)" />, title: "Custom URLs", desc: "Create memorable slugs for your pastes. Available exclusively for $PASTE holders." },
+          { icon: <Coins size={32} color="var(--text-secondary)" />, title: "Tip Creators", desc: "Send SOL tips directly to paste authors natively. 90% goes straight to the creator." },
         ].map((item, index) => (
           <div key={item.title} className={`reveal-up delay-${(index + 2) * 100}`} style={{ padding: "16px 8px" }}>
             <div style={{
-              fontSize: 32,
               marginBottom: 20,
               width: 64, height: 64,
               background: "var(--bg-elevated)",

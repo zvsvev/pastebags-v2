@@ -10,6 +10,7 @@ import PasteCard from "@/components/PasteCard";
 import HolderBadge from "@/components/HolderBadge";
 import BuyPasteWidget from "@/components/BuyPasteWidget";
 import Link from "next/link";
+import { ClipboardList } from "lucide-react";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -120,7 +121,7 @@ export default function DashboardPage() {
               display: "flex", alignItems: "center", justifyContent: "center",
               borderRadius: "50%",
               marginBottom: 8
-            }}>📋</span>
+            }}><ClipboardList size={40} color="var(--text-muted)" /></span>
             <p style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>It&apos;s quiet here</p>
             <p style={{ fontSize: 14, color: "var(--text-secondary)", margin: 0 }}>You haven&apos;t created any pastes yet.</p>
             <Link href="/new" className="btn-primary" style={{ marginTop: 12, height: 40 }}>
