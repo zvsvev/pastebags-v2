@@ -25,6 +25,56 @@ export async function checkPasteTokenBalance(walletAddress: string): Promise<big
   }
 }
 
+export async function verifyTipTransaction(
+  signature: string,
+  fromWallet: string,
+  toWallet: string,
+  treasuryWallet: string,
+  totalSol: number
+): Promise<{ valid: boolean; reason?: string }> {
+  try {
+    const connection = getConnection();
+    const tx = await connection.getParsedTransaction(signature, {
+      commitment: "confirmed",
+      maxSupportedTransactionVersion: 0,
+    });
+
+    if (!tx) return { valid: false, reason: "Transaction not found on-chain" };
+    if (tx.meta?.err) return { valid: false, reason: "Transaction failed on-chain" };
+
+    const accountKeys = tx.transaction.message.accountKeys.map((k) => k.pubkey.toString());
+    const fromIndex = accountKeys.indexOf(fromWallet);
+    const toIndex = accountKeys.indexOf(toWallet);
+    const treasuryIndex = accountKeys.indexOf(treasuryWallet);
+
+    if (fromIndex === -1) return { valid: false, reason: "Sender wallet not found in transaction" };
+    if (toIndex === -1) return { valid: false, reason: "Creator wallet not found in transaction" };
+    if (treasuryIndex === -1) return { valid: false, reason: "Treasury wallet not found in transaction" };
+
+    const preBalances = tx.meta!.preBalances;
+    const postBalances = tx.meta!.postBalances;
+
+    const totalLamports = Math.round(totalSol * LAMPORTS_PER_SOL);
+    const platformFee = Math.round(totalLamports * 0.1);
+    const creatorAmount = totalLamports - platformFee;
+    const tolerance = Math.round(totalLamports * 0.01); // 1% tolerance for rounding
+
+    const creatorReceived = postBalances[toIndex] - preBalances[toIndex];
+    const treasuryReceived = postBalances[treasuryIndex] - preBalances[treasuryIndex];
+
+    if (creatorReceived < creatorAmount - tolerance) {
+      return { valid: false, reason: "Creator received less SOL than expected" };
+    }
+    if (treasuryReceived < platformFee - tolerance) {
+      return { valid: false, reason: "Treasury received less SOL than expected" };
+    }
+
+    return { valid: true };
+  } catch {
+    return { valid: false, reason: "Failed to fetch transaction from chain" };
+  }
+}
+
 export async function buildTipTransaction(
   fromWallet: string,
   toWallet: string,

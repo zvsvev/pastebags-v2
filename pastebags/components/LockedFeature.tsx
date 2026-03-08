@@ -9,7 +9,7 @@ interface LockedFeatureProps {
 
 export default function LockedFeature({
   children,
-  tooltip = "Hold $PASTE to unlock custom slugs",
+  tooltip = "Hold 5M $PASTE to unlock custom slugs",
 }: LockedFeatureProps) {
   const [showTooltip, setShowTooltip] = useState(false);
 

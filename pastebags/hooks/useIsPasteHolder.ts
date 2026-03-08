@@ -19,7 +19,8 @@ export function useIsPasteHolder(walletAddress: string | null) {
     checkPasteTokenBalance(walletAddress)
       .then((amount) => {
         if (!cancelled) {
-          setIsHolder(amount > BigInt(0));
+          // 5M $PASTE required (9 decimals = 5_000_000 * 10^9)
+          setIsHolder(amount >= BigInt(5_000_000) * BigInt(1_000_000_000));
         }
       })
       .catch(() => {
