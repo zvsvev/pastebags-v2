@@ -22,6 +22,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
   const { authenticated } = usePrivy();
   const { walletAddress } = useCurrentUser();
   const [copied, setCopied] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const router = useRouter();
 
   const isOwner = authenticated && walletAddress && creatorWallet === walletAddress;
@@ -52,9 +53,15 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(shareUrl);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
+
   const shareUrl = typeof window !== "undefined"
     ? `${window.location.origin}/${paste.slug}`
-    : `https://pastebags.vercel.app/${paste.slug}`;
+    : `https://pastebags.com/${paste.slug}`;
 
   const xShareHref = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(paste.title)}`;
 
@@ -205,9 +212,31 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
 
           <div style={{ flex: 1 }} />
 
-          <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 14, color: "var(--text-muted)", fontWeight: 500 }}>
-            pastebags.vercel.app/{paste.slug}
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 14, color: "var(--text-muted)", fontWeight: 500 }}>
+              pastebags.com/{paste.slug}
+            </span>
+            <button
+              onClick={handleCopyLink}
+              style={{
+                background: "transparent",
+                border: "none",
+                color: "var(--text-secondary)",
+                cursor: "pointer",
+                padding: "4px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: 4,
+                transition: "background 0.2s"
+              }}
+              title="Copy Link"
+              onMouseEnter={(e) => (e.currentTarget.style.background = "var(--border)")}
+              onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+            >
+              {copiedLink ? "✓" : "📋"}
+            </button>
+          </div>
         </div>
       )}
     </div>

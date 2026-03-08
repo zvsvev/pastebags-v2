@@ -57,7 +57,7 @@ export default function PrintPageClient({ paste, creatorWallet, shortenedCreator
         <div style={{ fontSize: 13, color: "#666", marginBottom: 32, display: "flex", gap: 16 }}>
           {creatorWallet && <span>{shortenedCreator}</span>}
           <span>{formatDate(paste.created_at)}</span>
-          <span style={{ fontFamily: "monospace" }}>pastebags.vercel.app/{paste.slug}</span>
+          <span style={{ fontFamily: "monospace" }}>pastebags.com/{paste.slug}</span>
         </div>
 
         <hr style={{ border: "none", borderTop: "1px solid #ddd", marginBottom: 32 }} />
@@ -65,7 +65,7 @@ export default function PrintPageClient({ paste, creatorWallet, shortenedCreator
         <MarkdownRenderer content={paste.content} />
 
         <div className="print-footer" style={{ marginTop: 48, paddingTop: 16, borderTop: "1px solid #ddd", fontSize: 12, color: "#999" }}>
-          pastebags.vercel.app/{paste.slug}
+          pastebags.com/{paste.slug}
         </div>
       </div>
     </>
