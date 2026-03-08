@@ -94,7 +94,7 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
 
         {/* Meta metadata pill-bar */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-          {creatorWallet && (
+          {creatorWallet ? (
             <>
               <Link
                 href={`/profile/${creatorWallet}`}
@@ -137,6 +137,21 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
                 {copiedAddress ? <><Check size={12} /> Copied</> : <><Wallet size={12} /> Copy Address</>}
               </button>
             </>
+          ) : (
+            <span
+              style={{
+                fontFamily: "JetBrains Mono, monospace",
+                fontSize: 14,
+                fontWeight: 600,
+                color: "var(--text-secondary)",
+                background: "var(--bg-elevated)",
+                padding: "4px 12px",
+                border: "1px solid var(--border)",
+                borderRadius: 3,
+              }}
+            >
+              Guest
+            </span>
           )}
           <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)" }}>·</span>
           <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-secondary)" }}>{formatDate(paste.created_at)}</span>
@@ -167,12 +182,15 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
           marginBottom: 24,
           display: "flex",
           alignItems: "center",
-          gap: 12,
-          flexWrap: "wrap",
+          gap: 8,
+          overflowX: "auto",
+          whiteSpace: "nowrap",
           background: "var(--bg-elevated)",
           border: "1px solid var(--border)",
-          padding: "12px 16px",
-          borderRadius: 3, /* Utilitarian toolbar */
+          padding: "8px 12px",
+          borderRadius: 3,
+          msOverflowStyle: "none",
+          scrollbarWidth: "none",
         }}>
           <Link href={`/raw/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 13, padding: "0 12px", height: 32, background: "transparent", border: "none" }}>
             Raw
@@ -193,9 +211,9 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
             <Share2 size={14} /> Share
           </a>
 
-          <div style={{ flex: 1 }} />
+          <div style={{ flex: 1, minWidth: 16 }} />
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--bg-surface)", padding: "4px 8px", borderRadius: 4, border: "1px solid var(--border)" }}>
             <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 14, color: "var(--text-muted)", fontWeight: 500 }}>
               pastebags.com/{paste.slug}
             </span>
