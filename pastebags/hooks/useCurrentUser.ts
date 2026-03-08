@@ -1,21 +1,18 @@
 "use client";
 
-import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
+import { useWallet } from "@solana/wallet-adapter-react";
 import { useEffect, useState } from "react";
 import { getOrCreateUser, type User } from "@/lib/supabase";
 
 export function useCurrentUser() {
-  const { ready, authenticated, user } = usePrivy();
+  const { publicKey, connected } = useWallet();
   const [dbUser, setDbUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const walletAddress =
-    user?.linkedAccounts?.find((a) => a.type === "wallet")?.address ?? null;
+  const walletAddress = publicKey?.toString() ?? null;
 
   useEffect(() => {
-    if (!ready) return;
-
-    if (!authenticated || !walletAddress) {
+    if (!connected || !walletAddress) {
       setDbUser(null);
       setLoading(false);
       return;
@@ -26,12 +23,12 @@ export function useCurrentUser() {
       .then(setDbUser)
       .catch(console.error)
       .finally(() => setLoading(false));
-  }, [ready, authenticated, walletAddress]);
+  }, [connected, walletAddress]);
 
   return {
     user: dbUser,
     walletAddress,
-    isAuthenticated: authenticated && ready,
-    loading: !ready || loading,
+    isAuthenticated: connected,
+    loading,
   };
 }

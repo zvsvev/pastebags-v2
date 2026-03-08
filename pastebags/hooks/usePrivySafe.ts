@@ -1,25 +1,25 @@
 "use client";
 
-import { usePrivy } from "@privy-io/react-auth";
+import { useWallet } from "@solana/wallet-adapter-react";
+import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+import { Connection } from "@solana/web3.js";
 
-const NOOP = () => {};
-
-const FALLBACK = {
-  ready: true,
-  authenticated: false,
-  user: null,
-  login: NOOP,
-  logout: NOOP,
-  sendTransaction: async () => ({ hash: "" as `0x${string}` }),
-  linkWallet: NOOP,
-};
-
-// Returns real Privy hook values if inside PrivyProvider, otherwise safe no-ops
+// Drop-in replacement for Privy hook — same interface shape used across the app
 export function usePrivySafe() {
-  try {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    return usePrivy();
-  } catch {
-    return FALLBACK as unknown as ReturnType<typeof usePrivy>;
-  }
+  const { publicKey, connected, connecting, disconnect, sendTransaction } = useWallet();
+  const { setVisible } = useWalletModal();
+
+  const walletAddress = publicKey?.toString() ?? null;
+
+  return {
+    ready: !connecting,
+    authenticated: connected,
+    user: walletAddress
+      ? { linkedAccounts: [{ type: "wallet" as const, address: walletAddress }] }
+      : null,
+    login: () => setVisible(true),
+    logout: disconnect,
+    sendTransaction: (tx: Parameters<typeof sendTransaction>[0], connection: Connection) =>
+      sendTransaction(tx, connection),
+  };
 }

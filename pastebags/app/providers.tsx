@@ -1,68 +1,27 @@
 "use client";
 
-import { PrivyProvider } from "@privy-io/react-auth";
+import { useMemo } from "react";
+import { ConnectionProvider, WalletProvider } from "@solana/wallet-adapter-react";
+import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
+import {
+  PhantomWalletAdapter,
+  SolflareWalletAdapter,
+} from "@solana/wallet-adapter-wallets";
+import "@solana/wallet-adapter-react-ui/styles.css";
 
-// Privy app IDs are CUIDs (e.g. cm..., cl...)
-function isValidPrivyAppId(id: string | undefined): boolean {
-  if (!id) return false;
-  return id.length >= 10;
-}
-
-function SetupBanner() {
-  return (
-    <div
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 9999,
-        background: "#7c3aed",
-        color: "#fff",
-        padding: "10px 20px",
-        fontSize: 13,
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        justifyContent: "center",
-      }}
-    >
-      <strong>⚙ Setup required:</strong>
-      Set a valid <code style={{ background: "rgba(255,255,255,0.2)", padding: "1px 6px", borderRadius: 4 }}>NEXT_PUBLIC_PRIVY_APP_ID</code> in{" "}
-      <code style={{ background: "rgba(255,255,255,0.2)", padding: "1px 6px", borderRadius: 4 }}>.env.local</code>
-      {" "}(get one at{" "}
-      <a href="https://privy.io" target="_blank" rel="noopener noreferrer" style={{ color: "#e9d5ff", fontWeight: 600 }}>
-        privy.io
-      </a>
-      )
-    </div>
-  );
-}
+const RPC_URL = process.env.NEXT_PUBLIC_HELIUS_RPC_URL!;
 
 export default function Providers({ children }: { children: React.ReactNode }) {
-  const appId = process.env.NEXT_PUBLIC_PRIVY_APP_ID;
-
-  if (!isValidPrivyAppId(appId)) {
-    return (
-      <>
-        <SetupBanner />
-        <div style={{ paddingTop: 44 }}>{children}</div>
-      </>
-    );
-  }
+  const wallets = useMemo(
+    () => [new PhantomWalletAdapter(), new SolflareWalletAdapter()],
+    []
+  );
 
   return (
-    <PrivyProvider
-      appId={appId!}
-      config={{
-        loginMethods: ["wallet"],
-        appearance: {
-          theme: "dark",
-          accentColor: "#7c5cfc",
-        },
-      }}
-    >
-      {children}
-    </PrivyProvider>
+    <ConnectionProvider endpoint={RPC_URL}>
+      <WalletProvider wallets={wallets} autoConnect>
+        <WalletModalProvider>{children}</WalletModalProvider>
+      </WalletProvider>
+    </ConnectionProvider>
   );
 }
