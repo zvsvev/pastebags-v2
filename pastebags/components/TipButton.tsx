@@ -19,9 +19,9 @@ export default function TipButton({ pasteId, creatorWallet, isOwner }: TipButton
       <button
         className="btn-ghost"
         onClick={() => setOpen(true)}
-        style={{ gap: 6, fontSize: 14 }}
+        style={{ gap: 8, fontSize: 13, padding: "0 16px", height: 36, background: "var(--bg-elevated)", color: "var(--text-primary)", fontWeight: 700 }}
       >
-        <span>💰</span> Tip Creator
+        <span style={{ fontSize: 14 }}>💰</span> Tip Creator
       </button>
       {open && (
         <TipModal

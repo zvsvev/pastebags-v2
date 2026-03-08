@@ -37,92 +37,95 @@ export default async function GuestFeedPage() {
     const pastes = await getGuestPastes();
 
     return (
-        <div style={{ maxWidth: 800, margin: "0 auto", padding: "40px 24px" }}>
+        <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
             {/* Header */}
             <div
                 style={{
                     display: "flex",
-                    alignItems: "flex-start",
+                    alignItems: "center",
                     justifyContent: "space-between",
-                    marginBottom: 32,
+                    marginBottom: 48,
                     flexWrap: "wrap",
-                    gap: 12,
+                    gap: 16,
                 }}
             >
-                <div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                        <h1 style={{ fontSize: 22, fontWeight: 700 }}>Guest Feed</h1>
+                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                        <h1 style={{ fontSize: 32, letterSpacing: "-0.02em", margin: 0 }}>Guest Feed</h1>
                         <span
                             className="pill"
                             style={{
                                 background: "var(--accent-muted)",
                                 color: "var(--accent)",
-                                border: "1px solid var(--accent)",
-                                fontSize: 11,
+                                fontSize: 13,
                             }}
                         >
                             Public
                         </span>
                     </div>
-                    <p style={{ fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.6 }}>
-                        Pastes created by guests — no wallet needed. All pastes here are public.
+                    <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500, margin: 0 }}>
+                        Pastes created by guests — no wallet needed.
                     </p>
                 </div>
                 <Link
                     href="/guest/new"
                     className="btn-primary"
-                    style={{ fontSize: 14, padding: "9px 20px" }}
+                    style={{ height: 48, padding: "0 24px", fontSize: 15 }}
                 >
-                    + Guest Paste
+                    + Create Guest Paste
                 </Link>
             </div>
 
             {/* Feed */}
-            {pastes.length === 0 ? (
-                <div
-                    className="card"
-                    style={{
-                        padding: "48px 24px",
-                        textAlign: "center",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 12,
-                        alignItems: "center",
-                    }}
-                >
-                    <span style={{ fontSize: 40 }}>👤</span>
-                    <p style={{ fontSize: 16, fontWeight: 500 }}>No guest pastes yet</p>
-                    <p style={{ fontSize: 14, color: "var(--text-muted)" }}>
-                        Be the first to create a guest paste!
-                    </p>
-                    <Link
-                        href="/guest/new"
-                        className="btn-primary"
-                        style={{ marginTop: 8 }}
+            <div style={{ background: "var(--bg-surface)", borderRadius: 32, padding: 32, boxShadow: "var(--shadow)" }}>
+                {pastes.length === 0 ? (
+                    <div
+                        style={{
+                            padding: "64px 24px",
+                            textAlign: "center",
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: 16,
+                            alignItems: "center",
+                            background: "var(--bg-elevated)",
+                            borderRadius: 24,
+                        }}
                     >
-                        Create Guest Paste
-                    </Link>
-                </div>
-            ) : (
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                    {pastes.map((paste) => (
-                        <PasteCard key={paste.id} paste={paste} />
-                    ))}
-                </div>
-            )}
+                        <span style={{ fontSize: 48, width: 80, height: 80, background: "var(--bg-surface)", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "50%", marginBottom: 8 }}>👤</span>
+                        <p style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>No guest pastes yet</p>
+                        <p style={{ fontSize: 15, color: "var(--text-secondary)", margin: 0 }}>
+                            Be the first to create one!
+                        </p>
+                        <Link
+                            href="/guest/new"
+                            className="btn-primary"
+                            style={{ marginTop: 16, height: 48 }}
+                        >
+                            Create Guest Paste
+                        </Link>
+                    </div>
+                ) : (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                        {pastes.map((paste) => (
+                            <PasteCard key={paste.id} paste={paste} />
+                        ))}
+                    </div>
+                )}
 
-            {pastes.length > 0 && (
-                <p
-                    style={{
-                        fontSize: 13,
-                        color: "var(--text-muted)",
-                        textAlign: "center",
-                        marginTop: 24,
-                    }}
-                >
-                    {pastes.length} guest paste{pastes.length !== 1 ? "s" : ""}
-                </p>
-            )}
+                {pastes.length > 0 && (
+                    <p
+                        style={{
+                            fontSize: 14,
+                            color: "var(--text-muted)",
+                            textAlign: "center",
+                            marginTop: 32,
+                            fontWeight: 500
+                        }}
+                    >
+                        {pastes.length} guest paste{pastes.length !== 1 ? "s" : ""}
+                    </p>
+                )}
+            </div>
         </div>
     );
 }

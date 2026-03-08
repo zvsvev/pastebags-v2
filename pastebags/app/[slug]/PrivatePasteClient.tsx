@@ -56,8 +56,8 @@ export default function PrivatePasteClient({ slug }: Props) {
   // Loading: auth not resolved or fetch in flight
   if (authLoading || !fetchDone) {
     return (
-      <div style={{ maxWidth: 800, margin: "60px auto", padding: "0 24px" }}>
-        <div className="card pulse" style={{ height: 200 }} />
+      <div style={{ maxWidth: 860, margin: "80px auto", padding: "0 32px" }}>
+        <div className="card pulse" style={{ height: 400, border: "none", background: "var(--bg-elevated)", borderRadius: 32 }} />
       </div>
     );
   }
@@ -65,20 +65,21 @@ export default function PrivatePasteClient({ slug }: Props) {
   // Not owner (403) or not logged in
   if (!pasteData) {
     return (
-      <div style={{ maxWidth: 800, margin: "60px auto", padding: "0 24px", textAlign: "center" }}>
+      <div style={{ maxWidth: 860, margin: "80px auto", padding: "0 32px", textAlign: "center" }}>
         <div
-          className="card"
           style={{
-            padding: "48px 32px",
+            padding: "80px 40px",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 12,
+            gap: 16,
+            background: "var(--bg-elevated)",
+            borderRadius: 32
           }}
         >
-          <span style={{ fontSize: 40 }}>🔒</span>
-          <h1 style={{ fontSize: 20, fontWeight: 700 }}>Private Paste</h1>
-          <p style={{ fontSize: 14, color: "var(--text-muted)" }}>
+          <span style={{ fontSize: 64 }}>🔒</span>
+          <h1 style={{ fontSize: 24, fontWeight: 800, fontFamily: "Nunito, sans-serif" }}>Private Paste</h1>
+          <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500 }}>
             This paste is private. Only the creator can view it.
           </p>
         </div>

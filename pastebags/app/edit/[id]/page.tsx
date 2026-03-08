@@ -120,47 +120,54 @@ export default function EditPastePage() {
 
   if (!ready || userLoading || pageLoading) {
     return (
-      <div style={{ maxWidth: 720, margin: "60px auto", padding: "0 24px" }}>
-        <div className="pulse card" style={{ height: 400 }} />
+      <div style={{ maxWidth: 860, margin: "60px auto", padding: "0 32px" }}>
+        <div className="pulse card" style={{ height: 600, border: "none", background: "var(--bg-elevated)", borderRadius: 32 }} />
       </div>
     );
   }
 
   if (unauthorized || !paste) {
     return (
-      <div style={{ maxWidth: 720, margin: "60px auto", padding: "0 24px", textAlign: "center" }}>
-        <h1 style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>Not Authorized</h1>
-        <p style={{ color: "var(--text-muted)" }}>You do not have permission to edit this paste.</p>
+      <div style={{ maxWidth: 860, margin: "60px auto", padding: "0 32px", textAlign: "center" }}>
+        <div style={{ background: "var(--bg-surface)", padding: "64px 32px", borderRadius: 32 }}>
+          <h1 style={{ fontSize: 24, fontWeight: 900, marginBottom: 12, fontFamily: "Nunito, sans-serif" }}>Not Authorized</h1>
+          <p style={{ color: "var(--text-secondary)", fontSize: 16 }}>You do not have permission to edit this paste.</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div style={{ maxWidth: 720, margin: "0 auto", padding: "40px 24px" }}>
-      <h1 style={{ fontSize: 22, fontWeight: 700, marginBottom: 28 }}>Edit Paste</h1>
-
-      {error && (
-        <div style={{ marginBottom: 20, padding: "10px 14px", background: "var(--negative-muted)", border: "1px solid var(--negative)", borderRadius: 8, color: "var(--negative)", fontSize: 14 }}>
-          {error}
+    <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
+      <div style={{ background: "var(--bg-surface)", borderRadius: 32, padding: 48, boxShadow: "var(--shadow-elevated)" }}>
+        <div style={{ marginBottom: 40 }}>
+          <h1 style={{ fontSize: 32, fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.02em", margin: 0 }}>Edit Paste</h1>
+          <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500, marginTop: 8 }}>Update your snippet details.</p>
         </div>
-      )}
 
-      <PasteEditor
-        title={title}
-        content={content}
-        slug={slug}
-        isPublic={isPublic}
-        expiry={expiry}
-        isHolder={isHolder}
-        isLoading={submitting}
-        onTitleChange={setTitle}
-        onContentChange={setContent}
-        onSlugChange={setSlug}
-        onPublicChange={setIsPublic}
-        onExpiryChange={setExpiry}
-        onSubmit={handleSubmit}
-        submitLabel="Save Changes"
-      />
+        {error && (
+          <div style={{ marginBottom: 32, padding: "16px 20px", background: "var(--negative-muted)", borderRadius: 16, color: "var(--negative)", fontSize: 15, fontWeight: 600 }}>
+            {error}
+          </div>
+        )}
+
+        <PasteEditor
+          title={title}
+          content={content}
+          slug={slug}
+          isPublic={isPublic}
+          expiry={expiry}
+          isHolder={isHolder}
+          isLoading={submitting}
+          onTitleChange={setTitle}
+          onContentChange={setContent}
+          onSlugChange={setSlug}
+          onPublicChange={setIsPublic}
+          onExpiryChange={setExpiry}
+          onSubmit={handleSubmit}
+          submitLabel="Save Changes"
+        />
+      </div>
     </div>
   );
 }

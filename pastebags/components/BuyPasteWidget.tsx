@@ -86,47 +86,45 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
   if (success) {
     return (
       <div
-        className="card"
         style={{
-          padding: "20px",
+          padding: "32px 24px",
           background: "var(--positive-muted)",
-          border: "1px solid var(--positive)",
+          borderRadius: 24,
           display: "flex",
           flexDirection: "column",
-          gap: 8,
+          gap: 12,
           alignItems: "center",
           textAlign: "center",
         }}
       >
-        <span style={{ fontSize: 32 }}>🎉</span>
-        <p style={{ fontWeight: 600, color: "var(--positive)" }}>$PASTE purchased!</p>
-        <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>Refresh to see your holder badge.</p>
+        <span style={{ fontSize: 40 }}>🎉</span>
+        <p style={{ fontWeight: 800, fontSize: 18, color: "var(--positive)" }}>$PASTE purchased!</p>
+        <p style={{ fontSize: 14, color: "var(--text-secondary)", fontWeight: 500 }}>Refresh to see your holder badge.</p>
       </div>
     );
   }
 
   return (
     <div
-      className="card"
       style={{
-        padding: "20px",
+        padding: "32px 24px",
         display: "flex",
         flexDirection: "column",
-        gap: 14,
+        gap: 20,
         background: "var(--accent-muted)",
-        border: "1px solid var(--accent)",
+        borderRadius: 24,
       }}
     >
-      <div>
-        <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 4 }}>
-          Unlock Premium Features
+      <div style={{ textAlign: "center", marginBottom: 8 }}>
+        <h3 style={{ fontSize: 18, fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.01em", margin: "0 0 8px 0" }}>
+          Unlock Premium
         </h3>
-        <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>
+        <p style={{ fontSize: 14, color: "var(--text-secondary)", fontWeight: 500, margin: 0 }}>
           Hold $PASTE to unlock custom slugs and holder badges.
         </p>
       </div>
 
-      <div style={{ display: "flex", gap: 8 }}>
+      <div style={{ display: "flex", gap: 12 }}>
         <input
           className="input"
           type="number"
@@ -137,7 +135,7 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
           placeholder="SOL amount"
           style={{ flex: 1, fontFamily: "JetBrains Mono, monospace" }}
         />
-        <button className="btn-ghost" onClick={fetchQuote} disabled={quoteLoading} style={{ whiteSpace: "nowrap" }}>
+        <button className="btn-ghost" onClick={fetchQuote} disabled={quoteLoading} style={{ whiteSpace: "nowrap", height: 48, padding: "0 20px", background: "var(--bg-surface)", fontWeight: 700 }}>
           {quoteLoading ? "..." : "Get Quote"}
         </button>
       </div>
@@ -145,19 +143,19 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
       {quote && (
         <div
           style={{
-            background: "var(--bg-elevated)",
-            border: "1px solid var(--border)",
-            borderRadius: 8,
-            padding: "10px 14px",
-            fontSize: 13,
+            background: "var(--bg-surface)",
+            borderRadius: 16,
+            padding: "16px 20px",
+            fontSize: 14,
+            fontWeight: 500,
             display: "flex",
             flexDirection: "column",
-            gap: 4,
+            gap: 8,
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <span style={{ color: "var(--text-secondary)" }}>You receive</span>
-            <span style={{ fontWeight: 600, color: "var(--positive)", fontFamily: "JetBrains Mono, monospace" }}>
+            <span style={{ fontWeight: 700, color: "var(--positive)", fontFamily: "JetBrains Mono, monospace" }}>
               ~{quote.outputAmount.toLocaleString()} $PASTE
             </span>
           </div>
@@ -171,7 +169,7 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
       )}
 
       {error && (
-        <p style={{ fontSize: 12, color: "var(--negative)", background: "var(--negative-muted)", padding: "8px 12px", borderRadius: 8 }}>
+        <p style={{ fontSize: 13, color: "var(--negative)", background: "var(--negative-muted)", padding: "12px 16px", borderRadius: 12, fontWeight: 600, margin: 0, textAlign: "center" }}>
           {error}
         </p>
       )}
@@ -180,11 +178,11 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
         className="btn-primary"
         onClick={handleBuy}
         disabled={swapping || !walletAddress || !parseFloat(solAmount)}
-        style={{ width: "100%", fontSize: 14 }}
+        style={{ width: "100%", fontSize: 15, height: 52 }}
       >
         {swapping ? (
           <>
-            <svg className="spin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <circle cx="12" cy="12" r="10" strokeOpacity="0.3" />
               <path d="M12 2a10 10 0 0 1 10 10" />
             </svg>
@@ -197,7 +195,7 @@ export default function BuyPasteWidget({ onSuccess }: BuyPasteWidgetProps) {
         href={TOKEN_PAGE}
         target="_blank"
         rel="noopener noreferrer"
-        style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", textDecoration: "none" }}
+        style={{ fontSize: 13, color: "var(--text-secondary)", textAlign: "center", textDecoration: "none", fontWeight: 700, marginTop: 4 }}
       >
         Or buy on Bags.fm →
       </a>

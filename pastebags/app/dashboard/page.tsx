@@ -34,7 +34,7 @@ export default function DashboardPage() {
   }, [walletAddress]);
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this paste? This cannot be undone.")) return;
+    if (!confirm("Are you sure you want to delete this paste? This action cannot be undone.")) return;
     const res = await fetch("/api/paste/delete", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -47,10 +47,10 @@ export default function DashboardPage() {
 
   if (!ready || userLoading) {
     return (
-      <div style={{ maxWidth: 800, margin: "60px auto", padding: "0 24px" }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ maxWidth: 860, margin: "80px auto", padding: "0 32px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           {[1, 2, 3].map((i) => (
-            <div key={i} className="card pulse" style={{ height: 90, borderRadius: 12 }} />
+            <div key={i} className="card pulse" style={{ height: 120, borderRadius: 24, border: "none", background: "var(--bg-elevated)" }} />
           ))}
         </div>
       </div>
@@ -58,57 +58,88 @@ export default function DashboardPage() {
   }
 
   return (
-    <div style={{ maxWidth: 800, margin: "0 auto", padding: "40px 24px" }}>
-      {/* Header */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 28, flexWrap: "wrap", gap: 12 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <h1 style={{ fontSize: 22, fontWeight: 700 }}>My Pastes</h1>
-          {!holderLoading && isHolder && <HolderBadge />}
+    <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
+      {/* Header - Pivy Minimalist Dashboard style */}
+      <div style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        marginBottom: 48,
+        flexWrap: "wrap", gap: 16
+      }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <h1 style={{ fontSize: 32, letterSpacing: "-0.02em", margin: 0 }}>Dashboard</h1>
+            {!holderLoading && isHolder && <HolderBadge />}
+          </div>
+          <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500, margin: 0 }}>
+            Manage your pastes and settings
+          </p>
         </div>
-        <Link href="/new" className="btn-primary">
-          + New Paste
+
+        <Link href="/new" className="btn-primary" style={{ height: 48, padding: "0 24px", fontSize: 15 }}>
+          + Create Paste
         </Link>
       </div>
 
       {/* Buy widget for non-holders */}
       {!holderLoading && !isHolder && (
-        <div style={{ marginBottom: 28 }}>
+        <div style={{ marginBottom: 40 }}>
           <BuyPasteWidget />
         </div>
       )}
 
       {/* Pastes list */}
-      {pastesLoading ? (
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {[1, 2].map((i) => (
-            <div key={i} className="card pulse" style={{ height: 90 }} />
-          ))}
-        </div>
-      ) : pastes.length === 0 ? (
-        <div
-          className="card"
-          style={{ padding: "48px 24px", textAlign: "center", display: "flex", flexDirection: "column", gap: 12, alignItems: "center" }}
-        >
-          <span style={{ fontSize: 40 }}>📋</span>
-          <p style={{ fontSize: 16, fontWeight: 500 }}>No pastes yet</p>
-          <p style={{ fontSize: 14, color: "var(--text-muted)" }}>Create your first paste to get started.</p>
-          <Link href="/new" className="btn-primary" style={{ marginTop: 8 }}>
-            Create Paste
-          </Link>
-        </div>
-      ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {pastes.map((paste) => (
-            <PasteCard key={paste.id} paste={paste} showActions onDelete={handleDelete} />
-          ))}
-        </div>
-      )}
+      <div style={{ background: "var(--bg-surface)", borderRadius: 32, padding: 32, boxShadow: "var(--shadow)" }}>
+        <h2 style={{ fontSize: 20, marginBottom: 24, paddingBottom: 16, borderBottom: "1px solid var(--border)", letterSpacing: "-0.01em" }}>
+          Your Pastes
+        </h2>
 
-      {pastes.length > 0 && (
-        <p style={{ fontSize: 13, color: "var(--text-muted)", textAlign: "center", marginTop: 24 }}>
-          {pastes.length} paste{pastes.length !== 1 ? "s" : ""}
-        </p>
-      )}
+        {pastesLoading ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {[1, 2].map((i) => (
+              <div key={i} className="card pulse" style={{ height: 100, border: "none", background: "var(--bg-elevated)" }} />
+            ))}
+          </div>
+        ) : pastes.length === 0 ? (
+          <div style={{
+            padding: "64px 24px",
+            textAlign: "center",
+            display: "flex",
+            flexDirection: "column",
+            gap: 16,
+            alignItems: "center",
+            background: "var(--bg-elevated)",
+            borderRadius: 24
+          }}>
+            <span style={{
+              fontSize: 48,
+              width: 80, height: 80,
+              background: "var(--bg-surface)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              borderRadius: "50%",
+              marginBottom: 8
+            }}>📋</span>
+            <p style={{ fontSize: 18, fontWeight: 700, margin: 0 }}>It&apos;s quiet here</p>
+            <p style={{ fontSize: 15, color: "var(--text-secondary)", margin: 0 }}>You haven&apos;t created any pastes yet.</p>
+            <Link href="/new" className="btn-primary" style={{ marginTop: 16, height: 48 }}>
+              Create your first paste
+            </Link>
+          </div>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {pastes.map((paste) => (
+              <PasteCard key={paste.id} paste={paste} showActions onDelete={handleDelete} />
+            ))}
+          </div>
+        )}
+
+        {pastes.length > 0 && (
+          <p style={{ fontSize: 14, color: "var(--text-muted)", textAlign: "center", marginTop: 32, fontWeight: 500 }}>
+            {pastes.length} item{pastes.length !== 1 ? "s" : ""} securely stored
+          </p>
+        )}
+      </div>
     </div>
   );
 }

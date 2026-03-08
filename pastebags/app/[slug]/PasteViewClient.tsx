@@ -54,24 +54,24 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
     new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
   return (
-    <div style={{ maxWidth: 800, margin: "0 auto", padding: "40px 24px" }}>
-      {/* Header */}
-      <div style={{ marginBottom: 24 }}>
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, marginBottom: 12, flexWrap: "wrap" }}>
-          <h1 style={{ fontSize: 26, fontWeight: 800, letterSpacing: "-0.5px", flex: 1, minWidth: 0 }}>
+    <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
+      {/* Header - Pivy Minimalist Style */}
+      <div style={{ marginBottom: 48 }}>
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 24, marginBottom: 16, flexWrap: "wrap" }}>
+          <h1 style={{ fontSize: 40, fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.03em", flex: 1, minWidth: 0, margin: 0, lineHeight: 1.1 }}>
             {paste.title}
           </h1>
 
-          <div style={{ display: "flex", gap: 8, alignItems: "center", flexShrink: 0, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: 12, alignItems: "center", flexShrink: 0, flexWrap: "wrap" }}>
             {!isOwner && creatorWallet && (
               <TipButton pasteId={paste.id} creatorWallet={creatorWallet} isOwner={!!isOwner} />
             )}
             {isOwner && (
               <>
-                <Link href={`/edit/${paste.id}`} className="btn-ghost" style={{ fontSize: 13 }}>
+                <Link href={`/edit/${paste.id}`} className="btn-ghost" style={{ padding: "0 20px", height: 44 }}>
                   Edit
                 </Link>
-                <button className="btn-danger" onClick={handleDelete} style={{ fontSize: 13 }}>
+                <button className="btn-danger" onClick={handleDelete} style={{ padding: "0 20px", height: 44 }}>
                   Delete
                 </button>
               </>
@@ -79,101 +79,119 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
           </div>
         </div>
 
-        {/* Meta */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        {/* Meta metadata pill-bar */}
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           {creatorWallet && (
             <Link
               href={`/profile/${creatorWallet}`}
               style={{
                 fontFamily: "JetBrains Mono, monospace",
-                fontSize: 12,
+                fontSize: 14,
+                fontWeight: 600,
                 color: "var(--accent)",
                 textDecoration: "none",
                 background: "var(--accent-muted)",
-                padding: "2px 8px",
-                borderRadius: 999,
+                padding: "6px 16px",
+                borderRadius: 9999,
               }}
             >
               {shortenedCreator}
             </Link>
           )}
-          <span style={{ fontSize: 13, color: "var(--text-muted)" }}>·</span>
-          <span style={{ fontSize: 13, color: "var(--text-muted)" }}>{formatDate(paste.created_at)}</span>
-          <span style={{ fontSize: 13, color: "var(--text-muted)" }}>·</span>
+          <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)" }}>·</span>
+          <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-secondary)" }}>{formatDate(paste.created_at)}</span>
+          <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)" }}>·</span>
           <span
             style={{
-              fontSize: 12,
+              fontSize: 14,
               color: expired ? "var(--negative)" : paste.expires_at ? "var(--text-muted)" : "var(--positive)",
-              fontWeight: expired ? 600 : 400,
+              fontWeight: 700,
             }}
           >
             {expiryLabel}
           </span>
           {!paste.is_public && (
             <>
-              <span style={{ fontSize: 13, color: "var(--text-muted)" }}>·</span>
-              <span className="pill" style={{ background: "var(--bg-elevated)", color: "var(--text-muted)", fontSize: 11 }}>
-                Private
+              <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)" }}>·</span>
+              <span className="pill" style={{ background: "var(--bg-elevated)", color: "var(--text-muted)", fontSize: 13, padding: "4px 12px" }}>
+                🔒 Private
               </span>
             </>
           )}
         </div>
       </div>
 
-      {/* Content */}
+      {/* Content Area */}
       {expired ? (
         <div
-          className="card"
           style={{
-            padding: "48px 32px",
+            padding: "64px 32px",
             textAlign: "center",
             display: "flex",
             flexDirection: "column",
-            gap: 12,
+            gap: 16,
             alignItems: "center",
             background: "var(--negative-muted)",
+            borderRadius: 32,
             border: "1px solid var(--negative)",
           }}
         >
-          <span style={{ fontSize: 36 }}>⏱</span>
-          <h2 style={{ fontSize: 18, fontWeight: 700, color: "var(--negative)" }}>This paste has expired</h2>
-          <p style={{ fontSize: 14, color: "var(--text-secondary)" }}>
-            The content is no longer available.
+          <span style={{ fontSize: 48 }}>⏱</span>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: "var(--negative)" }}>This paste has expired</h2>
+          <p style={{ fontSize: 16, fontWeight: 500, color: "var(--text-secondary)" }}>
+            The content is no longer available to the public.
           </p>
           {isOwner && (
-            <button className="btn-danger" onClick={handleDelete} style={{ marginTop: 8 }}>
-              Delete
+            <button className="btn-danger" onClick={handleDelete} style={{ marginTop: 12 }}>
+              Delete Paste
             </button>
           )}
         </div>
       ) : (
-        <div className="card" style={{ padding: "28px 32px", minHeight: 200 }}>
+        <div
+          style={{
+            background: "var(--bg-surface)",
+            padding: "48px 40px",
+            minHeight: 200,
+            borderRadius: 32,
+            boxShadow: "var(--shadow-elevated)"
+          }}
+        >
           <MarkdownRenderer content={paste.content} />
         </div>
       )}
 
-      {/* Toolbar */}
+      {/* Floating Toolbar (actions) */}
       {!expired && (
-        <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-          <Link href={`/raw/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 12, padding: "5px 10px" }}>
+        <div style={{
+          marginTop: 32,
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+          flexWrap: "wrap",
+          background: "var(--bg-elevated)",
+          padding: "16px 24px",
+          borderRadius: 9999, /* Pill toolbar */
+        }}>
+          <Link href={`/raw/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 14, padding: "0 16px", height: 40, background: "transparent" }}>
             Raw
           </Link>
-          <Link href={`/print/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 12, padding: "5px 10px" }}>
+          <Link href={`/print/${paste.slug}`} target="_blank" className="btn-ghost" style={{ fontSize: 14, padding: "0 16px", height: 40, background: "transparent" }}>
             Print
           </Link>
-          <button className="btn-ghost" onClick={() => downloadAs("md")} style={{ fontSize: 12, padding: "5px 10px" }}>
-            ↓ .md
+          <button className="btn-ghost" onClick={() => downloadAs("md")} style={{ fontSize: 14, padding: "0 16px", height: 40, background: "transparent" }}>
+            ↓ MD
           </button>
-          <button className="btn-ghost" onClick={() => downloadAs("txt")} style={{ fontSize: 12, padding: "5px 10px" }}>
-            ↓ .txt
+          <button className="btn-ghost" onClick={() => downloadAs("txt")} style={{ fontSize: 14, padding: "0 16px", height: 40, background: "transparent" }}>
+            ↓ TXT
           </button>
-          <a href={xShareHref} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ fontSize: 12, padding: "5px 10px" }}>
+          <a href={xShareHref} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ fontSize: 14, padding: "0 16px", height: 40, background: "transparent" }}>
             𝕏 Share
           </a>
 
           <div style={{ flex: 1 }} />
 
-          <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 12, color: "var(--text-muted)" }}>
+          <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 14, color: "var(--text-muted)", fontWeight: 500 }}>
             pastebags.vercel.app/{paste.slug}
           </span>
         </div>

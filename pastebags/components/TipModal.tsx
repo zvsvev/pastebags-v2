@@ -66,25 +66,34 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
       style={{
         position: "fixed",
         inset: 0,
-        background: "rgba(0,0,0,0.6)",
-        backdropFilter: "blur(4px)",
+        background: "rgba(0,0,0,0.4)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         zIndex: 1000,
-        padding: 16,
+        padding: 24,
       }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
         className="card fade-in"
-        style={{ width: "100%", maxWidth: 420, padding: 28 }}
+        style={{
+          width: "100%",
+          maxWidth: 440,
+          padding: 40,
+          background: "var(--bg-surface)",
+          borderRadius: 36,
+          boxShadow: "0 20px 60px -10px rgba(0,0,0,0.3)",
+          border: "none"
+        }}
       >
         {success ? (
-          <div style={{ textAlign: "center", display: "flex", flexDirection: "column", gap: 16 }}>
-            <div style={{ fontSize: 48 }}>🎉</div>
-            <h3 style={{ fontSize: 18, fontWeight: 700 }}>Tip Sent!</h3>
-            <p style={{ fontSize: 14, color: "var(--text-secondary)" }}>
+          <div style={{ textAlign: "center", display: "flex", flexDirection: "column", gap: 20 }}>
+            <div style={{ fontSize: 64 }}>🎉</div>
+            <h3 style={{ fontSize: 24, fontWeight: 900, fontFamily: "Nunito, sans-serif" }}>Tip Sent!</h3>
+            <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500 }}>
               You sent <strong>{tipAmount} SOL</strong> to the creator.
             </p>
             <a
@@ -92,32 +101,32 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
               target="_blank"
               rel="noopener noreferrer"
               className="btn-ghost"
-              style={{ fontSize: 13 }}
+              style={{ fontSize: 15, padding: "0 20px", height: 48, background: "var(--bg-elevated)", marginTop: 8 }}
             >
               View on Solscan ↗
             </a>
-            <button className="btn-primary" onClick={onClose}>Close</button>
+            <button className="btn-primary" onClick={onClose} style={{ height: 48 }}>Close</button>
           </div>
         ) : (
           <>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-              <h3 style={{ fontSize: 17, fontWeight: 700 }}>Tip the Creator</h3>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 32 }}>
+              <h3 style={{ fontSize: 22, fontWeight: 900, fontFamily: "Nunito, sans-serif", margin: 0 }}>Tip the Creator</h3>
               <button
                 onClick={onClose}
-                style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)", fontSize: 18, lineHeight: 1 }}
+                style={{ background: "var(--bg-elevated)", border: "none", cursor: "pointer", color: "var(--text-secondary)", width: 40, height: 40, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, transition: "background 0.2s" }}
               >
                 ✕
               </button>
             </div>
 
             {/* Preset amounts */}
-            <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+            <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
               {PRESET_AMOUNTS.map((a) => (
                 <button
                   key={a}
                   type="button"
                   className={amount === a && !custom ? "btn-primary" : "btn-ghost"}
-                  style={{ flex: 1, fontSize: 13 }}
+                  style={{ flex: 1, fontSize: 15, height: 48, background: amount === a && !custom ? "var(--accent)" : "var(--bg-elevated)", color: amount === a && !custom ? "white" : "var(--text-primary)" }}
                   onClick={() => { setAmount(a); setCustom(""); }}
                 >
                   {a} SOL
@@ -126,7 +135,7 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
             </div>
 
             {/* Custom amount */}
-            <div style={{ marginBottom: 16 }}>
+            <div style={{ marginBottom: 24 }}>
               <label className="label">Custom amount (SOL)</label>
               <input
                 className="input"
@@ -144,19 +153,20 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
             <div
               style={{
                 background: "var(--bg-elevated)",
-                border: "1px solid var(--border)",
-                borderRadius: 8,
-                padding: "12px 14px",
-                marginBottom: 16,
+                border: "none",
+                borderRadius: 20,
+                padding: "16px 20px",
+                marginBottom: 24,
                 display: "flex",
                 flexDirection: "column",
-                gap: 6,
-                fontSize: 13,
+                gap: 12,
+                fontSize: 14,
+                fontWeight: 600
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <span style={{ color: "var(--text-secondary)" }}>Creator receives</span>
-                <span style={{ fontWeight: 600, color: "var(--positive)" }}>{isNaN(creatorAmount) ? "—" : `${creatorAmount} SOL`}</span>
+                <span style={{ color: "var(--positive)" }}>{isNaN(creatorAmount) ? "—" : `${creatorAmount} SOL`}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <span style={{ color: "var(--text-secondary)" }}>PasteBags fee (10%)</span>
@@ -165,7 +175,7 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
             </div>
 
             {error && (
-              <p style={{ fontSize: 13, color: "var(--negative)", marginBottom: 12, padding: "8px 12px", background: "var(--negative-muted)", borderRadius: 8 }}>
+              <p style={{ fontSize: 14, color: "var(--negative)", marginBottom: 24, padding: "12px 16px", background: "var(--negative-muted)", borderRadius: 12, fontWeight: 600 }}>
                 {error}
               </p>
             )}
@@ -174,11 +184,11 @@ export default function TipModal({ pasteId, creatorWallet, onClose }: TipModalPr
               className="btn-primary"
               onClick={handleTip}
               disabled={loading || !walletAddress || !tipAmount || tipAmount <= 0}
-              style={{ width: "100%", fontSize: 15, padding: "11px 0" }}
+              style={{ width: "100%", fontSize: 16, height: 56 }}
             >
               {loading ? (
                 <>
-                  <svg className="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg className="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <circle cx="12" cy="12" r="10" strokeOpacity="0.3" />
                     <path d="M12 2a10 10 0 0 1 10 10" />
                   </svg>

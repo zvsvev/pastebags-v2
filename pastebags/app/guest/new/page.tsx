@@ -42,125 +42,133 @@ export default function GuestNewPastePage() {
     };
 
     return (
-        <div style={{ maxWidth: 720, margin: "0 auto", padding: "40px 24px" }}>
+        <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
             {/* Header */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 28, flexWrap: "wrap", gap: 12 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 32, flexWrap: "wrap", gap: 16 }}>
                 <div>
-                    <h1 style={{ fontSize: 22, fontWeight: 700 }}>Guest Paste</h1>
-                    <p style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 4 }}>
+                    <h1 style={{ fontSize: 32, fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.02em", margin: 0 }}>Guest Paste</h1>
+                    <p style={{ fontSize: 16, color: "var(--text-secondary)", fontWeight: 500, marginTop: 8 }}>
                         No wallet needed — paste instantly. Always public.
                     </p>
                 </div>
-                <Link href="/guest" className="btn-ghost" style={{ fontSize: 13 }}>
+                <Link href="/guest" className="btn-ghost" style={{ fontSize: 15, padding: "0 20px", height: 48 }}>
                     ← Guest Feed
                 </Link>
             </div>
 
-            {/* Info banner */}
-            <div
-                className="card"
-                style={{
-                    padding: "12px 16px",
-                    marginBottom: 20,
-                    background: "var(--accent-muted)",
-                    border: "1px solid var(--accent)",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 10,
-                    fontSize: 13,
-                    color: "var(--text-secondary)",
-                }}
-            >
-                <span style={{ fontSize: 18 }}>👤</span>
-                <span>
-                    Guest pastes are <strong>always public</strong> and cannot be edited or deleted.{" "}
-                    <Link href="/" style={{ color: "var(--accent)", textDecoration: "underline" }}>
-                        Connect a wallet
-                    </Link>{" "}
-                    for full features.
-                </span>
-            </div>
-
-            {error && (
+            <div style={{ background: "var(--bg-surface)", borderRadius: 32, padding: 48, boxShadow: "var(--shadow-elevated)" }}>
+                {/* Info banner */}
                 <div
                     style={{
-                        marginBottom: 20,
-                        padding: "10px 14px",
-                        background: "var(--negative-muted)",
-                        border: "1px solid var(--negative)",
-                        borderRadius: 8,
-                        color: "var(--negative)",
-                        fontSize: 14,
+                        padding: "20px 24px",
+                        marginBottom: 32,
+                        background: "var(--accent-muted)",
+                        borderRadius: 20,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 16,
+                        fontSize: 15,
+                        color: "var(--text-primary)",
+                        fontWeight: 500
                     }}
                 >
-                    {error}
-                </div>
-            )}
-
-            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-                {/* Title */}
-                <div>
-                    <label className="label">Title *</label>
-                    <input
-                        className="input"
-                        type="text"
-                        placeholder="My awesome paste"
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                        required
-                        maxLength={200}
-                    />
+                    <span style={{ fontSize: 24, display: "flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, background: "var(--bg-surface)", borderRadius: "50%", flexShrink: 0 }}>👤</span>
+                    <span>
+                        Guest pastes are <strong>always public</strong> and cannot be edited or deleted.{" "}
+                        <Link href="/" style={{ color: "var(--accent)", textDecoration: "none", fontWeight: 700 }}>
+                            Connect a wallet
+                        </Link>{" "}
+                        for full features.
+                    </span>
                 </div>
 
-                {/* Content */}
-                <div>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                        <label className="label" style={{ marginBottom: 0 }}>Content *</label>
-                        <button
-                            type="button"
-                            className="btn-ghost"
-                            style={{ fontSize: 12, padding: "4px 10px" }}
-                            onClick={() => setPreview(!preview)}
-                        >
-                            {preview ? "✏ Edit" : "👁 Preview"}
-                        </button>
+                {error && (
+                    <div
+                        style={{
+                            marginBottom: 32,
+                            padding: "16px 20px",
+                            background: "var(--negative-muted)",
+                            borderRadius: 16,
+                            color: "var(--negative)",
+                            fontSize: 15,
+                            fontWeight: 600
+                        }}
+                    >
+                        {error}
                     </div>
-                    {preview ? (
-                        <div className="card" style={{ padding: "16px 20px", minHeight: 300 }}>
-                            {content ? <MarkdownRenderer content={content} /> : (
-                                <p style={{ color: "var(--text-muted)", fontStyle: "italic" }}>Nothing to preview yet.</p>
-                            )}
-                        </div>
-                    ) : (
-                        <textarea
-                            className="textarea"
-                            placeholder={"# Hello World\n\nPaste your content here. Markdown is supported."}
-                            value={content}
-                            onChange={(e) => setContent(e.target.value)}
-                            required
-                            rows={16}
-                        />
-                    )}
-                </div>
+                )}
 
-                {/* Submit */}
-                <button
-                    className="btn-primary"
-                    type="submit"
-                    disabled={submitting}
-                    style={{ alignSelf: "flex-start", fontSize: 15, padding: "10px 24px" }}
-                >
-                    {submitting ? (
-                        <>
-                            <svg className="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <circle cx="12" cy="12" r="10" strokeOpacity="0.3" />
-                                <path d="M12 2a10 10 0 0 1 10 10" />
-                            </svg>
-                            Creating...
-                        </>
-                    ) : "Create Guest Paste"}
-                </button>
-            </form>
+                <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+                    {/* Title */}
+                    <div>
+                        <label className="label">Title *</label>
+                        <input
+                            className="input"
+                            type="text"
+                            placeholder="My awesome paste"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                            required
+                            maxLength={200}
+                        />
+                    </div>
+
+                    {/* Content */}
+                    <div>
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+                            <label className="label" style={{ marginBottom: 0 }}>Content *</label>
+                            <button
+                                type="button"
+                                className="btn-ghost"
+                                style={{ fontSize: 14, padding: "0 16px", height: 36 }}
+                                onClick={() => setPreview(!preview)}
+                            >
+                                {preview ? "✏ Edit" : "👁 Preview"}
+                            </button>
+                        </div>
+                        {preview ? (
+                            <div
+                                style={{
+                                    padding: "32px 40px",
+                                    minHeight: 400,
+                                    background: "var(--bg-elevated)",
+                                    borderRadius: 24
+                                }}>
+                                {content ? <MarkdownRenderer content={content} /> : (
+                                    <p style={{ color: "var(--text-muted)", fontStyle: "italic", fontSize: 15 }}>Nothing to preview yet.</p>
+                                )}
+                            </div>
+                        ) : (
+                            <textarea
+                                className="textarea"
+                                placeholder={"# Hello World\n\nPaste your content here. Markdown is supported."}
+                                value={content}
+                                onChange={(e) => setContent(e.target.value)}
+                                required
+                                rows={16}
+                            />
+                        )}
+                    </div>
+
+                    {/* Submit */}
+                    <button
+                        className="btn-primary"
+                        type="submit"
+                        disabled={submitting}
+                        style={{ alignSelf: "flex-start", fontSize: 16, padding: "0 32px", height: 56, marginTop: 8 }}
+                    >
+                        {submitting ? (
+                            <>
+                                <svg className="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                                    <circle cx="12" cy="12" r="10" strokeOpacity="0.3" />
+                                    <path d="M12 2a10 10 0 0 1 10 10" />
+                                </svg>
+                                Creating...
+                            </>
+                        ) : "Create Guest Paste"}
+                    </button>
+                </form>
+            </div>
         </div>
     );
 }

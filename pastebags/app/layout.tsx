@@ -19,10 +19,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" data-theme="dark">
-      <body style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+      <body style={{ display: "flex", flexDirection: "column", minHeight: "100vh", backgroundColor: "var(--bg-primary)" }}>
         <Providers>
           <Navbar />
-          <main style={{ flex: 1 }}>
+          <main style={{ flex: 1, position: "relative" }}>
             {children}
           </main>
           <Footer />

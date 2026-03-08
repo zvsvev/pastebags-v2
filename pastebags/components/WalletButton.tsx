@@ -12,7 +12,7 @@ export default function WalletButton() {
 
   if (connecting) {
     return (
-      <button className="btn-ghost" disabled style={{ minWidth: 120 }}>
+      <button className="btn-ghost" disabled style={{ minWidth: 120, height: 40, padding: "0 16px" }}>
         <span className="pulse" style={{ display: "inline-block", width: 60, height: 14, background: "var(--border)", borderRadius: 4 }} />
       </button>
     );
@@ -27,12 +27,13 @@ export default function WalletButton() {
             background: "var(--accent-muted)",
             color: "var(--accent)",
             fontFamily: "JetBrains Mono, monospace",
-            fontSize: 12,
+            fontSize: 13,
+            padding: "6px 14px",
           }}
         >
           {shortenAddress(walletAddress)}
         </span>
-        <button className="btn-ghost" onClick={disconnect} style={{ fontSize: 13, padding: "6px 12px" }}>
+        <button className="btn-ghost" onClick={disconnect} style={{ fontSize: 13, padding: "0 16px", height: 36 }}>
           Disconnect
         </button>
       </div>
@@ -40,7 +41,7 @@ export default function WalletButton() {
   }
 
   return (
-    <button className="btn-primary" onClick={() => setVisible(true)}>
+    <button className="btn-primary" onClick={() => setVisible(true)} style={{ fontSize: 14, height: 40, padding: "0 20px" }}>
       Connect Wallet
     </button>
   );

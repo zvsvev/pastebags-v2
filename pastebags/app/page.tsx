@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
-import BuiltOnBags from "@/components/BuiltOnBags";
 
 const FEATURES_FREE = [
   "Unlimited public pastes",
@@ -32,20 +31,17 @@ export default function LandingPage() {
   }, [ready, authenticated, router]);
 
   return (
-    <div style={{ maxWidth: 900, margin: "0 auto", padding: "60px 24px" }}>
-      {/* Hero */}
-      <section style={{ textAlign: "center", marginBottom: 80 }}>
-        <div style={{ marginBottom: 16 }}>
-          <BuiltOnBags />
-        </div>
-
+    <div style={{ maxWidth: 1000, margin: "0 auto", padding: "120px 24px 80px" }}>
+      {/* Hero Section - Pivy Inspired (Center Aligned, Massive Bold Text) */}
+      <section style={{ textAlign: "center", marginBottom: 120 }}>
         <h1
           style={{
-            fontSize: "clamp(2.2rem, 6vw, 3.6rem)",
-            fontWeight: 800,
-            letterSpacing: "-1.5px",
-            lineHeight: 1.1,
-            marginBottom: 20,
+            fontSize: "clamp(3.5rem, 8vw, 6rem)", /* Huge oversized typography */
+            fontFamily: "Nunito, sans-serif",
+            fontWeight: 900,
+            letterSpacing: "-0.04em",
+            lineHeight: 1.05,
+            marginBottom: 24,
             color: "var(--text-primary)",
           }}
         >
@@ -54,49 +50,65 @@ export default function LandingPage() {
           <span style={{ color: "var(--accent)" }}>Share anything.</span>
         </h1>
 
-        <p style={{ fontSize: 17, color: "var(--text-secondary)", maxWidth: 520, margin: "0 auto 36px", lineHeight: 1.65 }}>
+        <p style={{
+          fontSize: "clamp(1.1rem, 2vw, 1.4rem)",
+          fontFamily: "Nunito, sans-serif",
+          fontWeight: 600,
+          color: "var(--text-secondary)",
+          maxWidth: 600,
+          margin: "0 auto 48px",
+          lineHeight: 1.5
+        }}>
           Code snippets, notes, markdown. All tied to your wallet.
-          Hold <strong style={{ color: "var(--accent)" }}>$PASTE</strong> for the good stuff.
+          Everything you need instantly, no setup required.
         </p>
 
         <button
           className="btn-primary"
           onClick={login}
-          style={{ fontSize: 16, padding: "12px 32px" }}
+          style={{ fontSize: 18, height: 64, padding: "0 48px" }} /* Massive CTA button */
         >
           Connect Wallet →
         </button>
 
-        <p style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 12 }}>
+        <p style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", marginTop: 20 }}>
           Supports Phantom, Backpack, Solflare & more
         </p>
       </section>
 
-      {/* Feature comparison */}
-      <section>
-        <h2
-          style={{
-            fontSize: 22,
-            fontWeight: 700,
-            textAlign: "center",
-            marginBottom: 32,
-            color: "var(--text-primary)",
-          }}
-        >
-          Free vs $PASTE Holder
-        </h2>
+      {/* Feature comparison - Soft Floating Layout */}
+      <section style={{ marginBottom: 160 }}>
+        <div style={{ textAlign: "center", marginBottom: 48 }}>
+          <h2 style={{ fontSize: "clamp(2rem, 4vw, 2.5rem)", letterSpacing: "-0.02em" }}>
+            The good stuff.
+          </h2>
+          <p style={{ fontSize: 18, fontWeight: 600, color: "var(--text-secondary)" }}>
+            And even better stuff if you hold <span style={{ color: "var(--accent)" }}>$PASTE</span>.
+          </p>
+        </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gap: 24,
+          alignItems: "stretch"
+        }}>
           {/* Free */}
-          <div className="card" style={{ padding: "24px 28px" }}>
-            <div style={{ marginBottom: 20 }}>
-              <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Free</h3>
-              <p style={{ fontSize: 13, color: "var(--text-muted)" }}>Connect your wallet and start pasting</p>
+          <div className="card" style={{ padding: "48px 40px" }}>
+            <div style={{ marginBottom: 32 }}>
+              <div style={{ fontSize: 40, marginBottom: 16 }}>📋</div>
+              <h3 style={{ fontSize: 24, marginBottom: 8 }}>Free</h3>
+              <p style={{ fontSize: 15, fontWeight: 600, color: "var(--text-secondary)" }}>Connect your wallet and start pasting instantly.</p>
             </div>
-            <ul style={{ display: "flex", flexDirection: "column", gap: 10, listStyle: "none", padding: 0 }}>
+            <ul style={{ display: "flex", flexDirection: "column", gap: 16, listStyle: "none", padding: 0 }}>
               {FEATURES_FREE.map((f) => (
-                <li key={f} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, color: "var(--text-secondary)" }}>
-                  <span style={{ color: "var(--positive)", flexShrink: 0 }}>✓</span>
+                <li key={f} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 16, fontWeight: 600, color: "var(--text-secondary)" }}>
+                  <span style={{
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    width: 24, height: 24, borderRadius: "50%",
+                    background: "var(--positive-muted)", color: "var(--positive)",
+                    flexShrink: 0, fontSize: 14
+                  }}>✓</span>
                   {f}
                 </li>
               ))}
@@ -107,27 +119,28 @@ export default function LandingPage() {
           <div
             className="card"
             style={{
-              padding: "24px 28px",
+              padding: "48px 40px",
               background: "var(--accent-muted)",
-              border: "1px solid var(--accent)",
+              border: "none",
+              boxShadow: "none"
             }}
           >
-            <div style={{ marginBottom: 20 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                <h3 style={{ fontSize: 16, fontWeight: 700 }}>$PASTE Holder</h3>
-                <span
-                  className="pill"
-                  style={{ background: "var(--positive-muted)", color: "var(--positive)", border: "1px solid var(--positive)", fontSize: 11 }}
-                >
-                  ★ Premium
-                </span>
+            <div style={{ marginBottom: 32 }}>
+              <div style={{ fontSize: 40, marginBottom: 16 }}>✨</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
+                <h3 style={{ fontSize: 24, margin: 0 }}>$PASTE Holder</h3>
               </div>
-              <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>Hold 5M $PASTE to unlock</p>
+              <p style={{ fontSize: 15, fontWeight: 600, color: "var(--text-secondary)" }}>Hold 5M $PASTE to unlock full features.</p>
             </div>
-            <ul style={{ display: "flex", flexDirection: "column", gap: 10, listStyle: "none", padding: 0 }}>
+            <ul style={{ display: "flex", flexDirection: "column", gap: 16, listStyle: "none", padding: 0 }}>
               {FEATURES_HOLDER.map((f) => (
-                <li key={f} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, color: "var(--text-secondary)" }}>
-                  <span style={{ color: "var(--accent)", flexShrink: 0 }}>✦</span>
+                <li key={f} style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 16, fontWeight: 600, color: "var(--text-primary)" }}>
+                  <span style={{
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    width: 24, height: 24, borderRadius: "50%",
+                    background: "var(--accent)", color: "white",
+                    flexShrink: 0, fontSize: 14
+                  }}>✓</span>
                   {f}
                 </li>
               ))}
@@ -136,17 +149,28 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Features row */}
-      <section style={{ marginTop: 80, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
+      {/* Features row - Clean minimal icons */}
+      <section style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+        gap: 32
+      }}>
         {[
-          { icon: "📝", title: "Markdown-first", desc: "Full GFM markdown with live preview and clean rendering." },
-          { icon: "🔗", title: "Custom URLs", desc: "Create memorable slugs for your pastes. $PASTE holders only." },
-          { icon: "💰", title: "Tip Creators", desc: "Send SOL tips directly to paste authors, 90% goes to the creator." },
+          { icon: "📝", title: "Markdown-first", desc: "Full GFM markdown with live preview and clean beautiful typography." },
+          { icon: "🔗", title: "Custom URLs", desc: "Create memorable slugs for your pastes. Available exclusively for $PASTE holders." },
+          { icon: "💰", title: "Tip Creators", desc: "Send SOL tips directly to paste authors natively. 90% goes straight to the creator." },
         ].map((item) => (
-          <div key={item.title} className="card" style={{ padding: "20px 22px" }}>
-            <div style={{ fontSize: 28, marginBottom: 10 }}>{item.icon}</div>
-            <h3 style={{ fontSize: 15, fontWeight: 600, marginBottom: 6 }}>{item.title}</h3>
-            <p style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6 }}>{item.desc}</p>
+          <div key={item.title} style={{ padding: "16px 8px" }}>
+            <div style={{
+              fontSize: 32,
+              marginBottom: 20,
+              width: 64, height: 64,
+              background: "var(--bg-elevated)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              borderRadius: 24
+            }}>{item.icon}</div>
+            <h3 style={{ fontSize: 20, marginBottom: 12 }}>{item.title}</h3>
+            <p style={{ fontSize: 15, fontWeight: 500, color: "var(--text-secondary)", lineHeight: 1.7 }}>{item.desc}</p>
           </div>
         ))}
       </section>

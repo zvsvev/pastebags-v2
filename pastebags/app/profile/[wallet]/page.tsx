@@ -21,60 +21,69 @@ export default async function ProfilePage({ params }: Props) {
   const displayName = user?.username ?? shortenAddress(wallet);
 
   return (
-    <div style={{ maxWidth: 800, margin: "0 auto", padding: "40px 24px" }}>
-      {/* Profile header */}
-      <div style={{ marginBottom: 36 }}>
+    <div style={{ maxWidth: 860, margin: "0 auto", padding: "64px 32px" }}>
+      {/* Profile header - Pivy style oversized and minimal */}
+      <div style={{ marginBottom: 48, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div
           style={{
-            width: 56,
-            height: 56,
+            width: 96,
+            height: 96,
             borderRadius: "50%",
             background: "linear-gradient(135deg, var(--accent), var(--positive))",
-            marginBottom: 12,
+            marginBottom: 24,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            fontSize: 22,
+            fontSize: 40,
+            boxShadow: "0 8px 32px var(--accent-muted)"
           }}
         >
           👤
         </div>
-        <h1 style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>{displayName}</h1>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <h1 style={{ fontSize: 40, fontWeight: 900, marginBottom: 8, letterSpacing: "-0.03em", fontFamily: "Nunito, sans-serif" }}>
+          {displayName}
+        </h1>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
           <span
             style={{
               fontFamily: "JetBrains Mono, monospace",
-              fontSize: 12,
-              color: "var(--text-muted)",
+              fontSize: 14,
+              color: "var(--text-secondary)",
               background: "var(--bg-elevated)",
-              padding: "2px 10px",
-              borderRadius: 999,
-              border: "1px solid var(--border)",
+              padding: "4px 16px",
+              borderRadius: 9999,
+              border: "1px solid var(--border-subtle)",
             }}
           >
             {wallet}
           </span>
-          <span style={{ fontSize: 13, color: "var(--text-muted)" }}>
+          <span style={{ fontSize: 16, fontWeight: 600, color: "var(--text-secondary)" }}>
             {pastes.length} public paste{pastes.length !== 1 ? "s" : ""}
           </span>
         </div>
       </div>
 
       {/* Pastes */}
-      {pastes.length === 0 ? (
-        <div
-          className="card"
-          style={{ padding: "48px 24px", textAlign: "center" }}
-        >
-          <p style={{ fontSize: 15, color: "var(--text-muted)" }}>No public pastes yet.</p>
-        </div>
-      ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {pastes.map((paste) => (
-            <PasteCard key={paste.id} paste={paste} />
-          ))}
-        </div>
-      )}
+      <div style={{ background: "var(--bg-surface)", borderRadius: 32, padding: 32 }}>
+        {pastes.length === 0 ? (
+          <div
+            style={{
+              padding: "64px 24px",
+              textAlign: "center",
+              background: "var(--bg-elevated)",
+              borderRadius: 24
+            }}
+          >
+            <p style={{ fontSize: 18, fontWeight: 600, color: "var(--text-secondary)" }}>No public pastes yet.</p>
+          </div>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {pastes.map((paste) => (
+              <PasteCard key={paste.id} paste={paste} />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -45,7 +45,7 @@ export default function PasteEditor({
   };
 
   return (
-    <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+    <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 32 }}>
       {/* Title */}
       <div>
         <label className="label">Title *</label>
@@ -62,12 +62,12 @@ export default function PasteEditor({
 
       {/* Content */}
       <div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
           <label className="label" style={{ marginBottom: 0 }}>Content *</label>
           <button
             type="button"
             className="btn-ghost"
-            style={{ fontSize: 12, padding: "4px 10px" }}
+            style={{ fontSize: 13, padding: "0 16px", height: 36 }}
             onClick={() => setPreview(!preview)}
           >
             {preview ? "✏ Edit" : "👁 Preview"}
@@ -75,11 +75,15 @@ export default function PasteEditor({
         </div>
         {preview ? (
           <div
-            className="card"
-            style={{ padding: "16px 20px", minHeight: 300 }}
+            style={{
+              padding: "32px 40px",
+              minHeight: 400,
+              background: "var(--bg-elevated)",
+              borderRadius: 24
+            }}
           >
             {content ? <MarkdownRenderer content={content} /> : (
-              <p style={{ color: "var(--text-muted)", fontStyle: "italic" }}>Nothing to preview yet.</p>
+              <p style={{ color: "var(--text-muted)", fontStyle: "italic", fontSize: 15 }}>Nothing to preview yet.</p>
             )}
           </div>
         ) : (
@@ -94,12 +98,14 @@ export default function PasteEditor({
         )}
       </div>
 
+      <div style={{ height: 1, background: "var(--border)", margin: "8px 0" }} />
+
       {/* Row: Expiry + Visibility */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 32 }}>
         <div>
           <label className="label">Expiry</label>
           <select className="select" value={expiry} onChange={(e) => onExpiryChange(e.target.value)}>
-            <option value="never">Never</option>
+            <option value="never">Never expire</option>
             <option value="1h">1 hour</option>
             <option value="24h">24 hours</option>
             <option value="7d">7 days</option>
@@ -107,11 +113,11 @@ export default function PasteEditor({
         </div>
         <div>
           <label className="label">Visibility</label>
-          <div style={{ display: "flex", gap: 8, height: 42, alignItems: "center" }}>
+          <div style={{ display: "flex", gap: 8, height: 56, alignItems: "center", background: "var(--bg-elevated)", padding: 6, borderRadius: 24 }}>
             <button
               type="button"
               className={isPublic ? "btn-primary" : "btn-ghost"}
-              style={{ flex: 1, fontSize: 13 }}
+              style={{ flex: 1, fontSize: 14, height: 44, background: isPublic ? "var(--accent)" : "transparent" }}
               onClick={() => onPublicChange(true)}
             >
               Public
@@ -119,7 +125,7 @@ export default function PasteEditor({
             <button
               type="button"
               className={!isPublic ? "btn-primary" : "btn-ghost"}
-              style={{ flex: 1, fontSize: 13 }}
+              style={{ flex: 1, fontSize: 14, height: 44, background: !isPublic ? "var(--accent)" : "transparent" }}
               onClick={() => onPublicChange(false)}
             >
               Private
@@ -130,10 +136,10 @@ export default function PasteEditor({
 
       {/* Custom Slug */}
       <div>
-        <label className="label">
+        <label className="label" style={{ display: "flex", alignItems: "center", gap: 8 }}>
           Custom Slug
           {!isHolder && (
-            <span style={{ marginLeft: 6, fontSize: 11, color: "var(--accent)" }}>$PASTE holders only</span>
+            <span style={{ fontSize: 12, color: "var(--accent)", background: "var(--accent-muted)", padding: "2px 8px", borderRadius: 999 }}>$PASTE holders only</span>
           )}
         </label>
         {isHolder ? (
@@ -157,16 +163,23 @@ export default function PasteEditor({
             />
           </LockedFeature>
         )}
-        <p style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 4 }}>
-          Leave blank to auto-generate a short slug. Lowercase, alphanumeric, hyphens only.
+        <p style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 8, fontWeight: 500 }}>
+          Leave blank to auto-generate a short slug. Lowercase, hyphens only.
         </p>
       </div>
 
+      <div style={{ height: 1, background: "var(--border)", margin: "8px 0" }} />
+
       {/* Submit */}
-      <button className="btn-primary" type="submit" disabled={isLoading} style={{ alignSelf: "flex-start", fontSize: 15, padding: "10px 24px" }}>
+      <button
+        className="btn-primary"
+        type="submit"
+        disabled={isLoading}
+        style={{ alignSelf: "flex-start", fontSize: 16, padding: "0 32px", height: 56 }}
+      >
         {isLoading ? (
           <>
-            <svg className="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <circle cx="12" cy="12" r="10" strokeOpacity="0.3" />
               <path d="M12 2a10 10 0 0 1 10 10" />
             </svg>
