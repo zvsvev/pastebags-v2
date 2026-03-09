@@ -115,7 +115,6 @@ export default function PasteEditor({
             <option value="never">Never expire</option>
             <option value="1h">1 hour</option>
             <option value="24h">24 hours</option>
-            <option value="7d">7 days</option>
           </select>
         </div>
         <div>

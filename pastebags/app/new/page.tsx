@@ -12,7 +12,6 @@ function expiryToTimestamp(expiry: string): string | null {
   const now = new Date();
   if (expiry === "1h") now.setHours(now.getHours() + 1);
   else if (expiry === "24h") now.setHours(now.getHours() + 24);
-  else if (expiry === "7d") now.setDate(now.getDate() + 7);
   return now.toISOString();
 }
 

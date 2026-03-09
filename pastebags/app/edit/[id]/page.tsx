@@ -10,13 +10,11 @@ import PasteEditor from "@/components/PasteEditor";
 
 function timestampToExpiry(expiresAt: string | null): string {
   if (!expiresAt) return "never";
-  const expiry = new Date(expiresAt);
-  const now = new Date();
-  const diffMs = expiry.getTime() - now.getTime();
+  const diffMs = new Date(expiresAt).getTime() - new Date().getTime();
   const diffHours = diffMs / (1000 * 60 * 60);
   if (diffHours <= 1.5) return "1h";
   if (diffHours <= 25) return "24h";
-  return "7d";
+  return "never";
 }
 
 function expiryToTimestamp(expiry: string): string | null {
@@ -24,7 +22,6 @@ function expiryToTimestamp(expiry: string): string | null {
   const now = new Date();
   if (expiry === "1h") now.setHours(now.getHours() + 1);
   else if (expiry === "24h") now.setHours(now.getHours() + 24);
-  else if (expiry === "7d") now.setDate(now.getDate() + 7);
   return now.toISOString();
 }
 
