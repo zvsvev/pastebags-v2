@@ -81,20 +81,6 @@ export default function Navbar() {
 
           {/* Nav links */}
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <Link
-              href="/leaderboard"
-              className="btn-ghost flex-hide-mobile"
-              style={{ fontSize: 14, padding: "0 10px", height: 36 }}
-            >
-              Leaderboard
-            </Link>
-            <Link
-              href="/token"
-              className="btn-ghost flex-hide-mobile"
-              style={{ fontSize: 14, padding: "0 10px", height: 36 }}
-            >
-              $PASTE
-            </Link>
             {authenticated && (
               <>
                 <Link

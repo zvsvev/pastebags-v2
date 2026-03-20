@@ -49,25 +49,22 @@ export default function FeedPage() {
                     <p style={{ fontSize: 14, color: "var(--text-secondary)", margin: "8px 0 0" }}>Be the first to create one!</p>
                 </div>
             ) : (
-                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                    {pastes.filter(p => !isPasteExpired(p)).map((paste, index) => {
-                        const ownerData = paste.users as any;
-                        const ownerWallet = ownerData?.wallet_address || "Unknown";
-                        const ownerUsername = ownerData?.username;
-                        const ownerName = ownerData?.display_name;
-                        const ownerAvatar = ownerData?.avatar_url;
-
+                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                    {pastes.filter(p => !isPasteExpired(p)).map((paste) => {
+                        const creatorWallet = (paste as Paste & { users?: { wallet_address: string } }).users?.wallet_address;
                         return (
                             <div
                                 key={paste.id}
                                 className="card fade-in"
                                 style={{
-                                    padding: "24px",
+                                    padding: "16px 20px",
                                     display: "flex",
                                     flexDirection: "column",
-                                    gap: 16,
+                                    gap: 12,
                                     background: "var(--bg-surface)",
-                                    animationDelay: `${index * 50}ms`
+                                    border: "1px solid var(--border)",
+                                    borderRadius: 3,
+                                    boxShadow: "none",
                                 }}
                             >
                                 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16 }}>
@@ -85,22 +82,12 @@ export default function FeedPage() {
                                                 overflow: "hidden",
                                                 textOverflow: "ellipsis",
                                                 whiteSpace: "nowrap",
-                                                marginBottom: 12,
+                                                marginBottom: 8,
                                             }}
                                         >
                                             {paste.title}
                                         </Link>
-
-                                        <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 13, color: "var(--text-secondary)", fontWeight: 600, flexWrap: "wrap" }}>
-                                            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                                                {ownerAvatar && (
-                                                    <img src={ownerAvatar} alt="" width={20} height={20} style={{ borderRadius: "50%", objectFit: "cover" }} />
-                                                )}
-                                                <span style={{ color: "var(--text-primary)" }}>
-                                                    {ownerName || ownerUsername || shortenWallet(ownerWallet)}
-                                                </span>
-                                            </div>
-                                            <span style={{ fontSize: 13, color: "var(--text-muted)" }}>·</span>
+                                        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", fontWeight: 600 }}>
                                             <span
                                                 style={{
                                                     fontSize: 13,
@@ -119,18 +106,34 @@ export default function FeedPage() {
                                                 <Clock size={12} style={{ marginRight: 4, verticalAlign: "middle" }} />
                                                 {formatDate(paste.created_at)}
                                             </span>
-                                            <span style={{ fontSize: 13, color: "var(--text-muted)" }}>·</span>
-                                            <span style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 13, color: "var(--text-secondary)" }}>
-                                                <Eye size={12} /> {(paste.view_count ?? 0).toLocaleString()}
-                                            </span>
+                                            {creatorWallet && (
+                                                <>
+                                                    <span style={{ fontSize: 13, color: "var(--text-muted)" }}>·</span>
+                                                    <Link
+                                                        href={`/profile/${creatorWallet}`}
+                                                        style={{
+                                                            fontFamily: "JetBrains Mono, monospace",
+                                                            fontSize: 12,
+                                                            color: "var(--accent)",
+                                                            textDecoration: "none",
+                                                            background: "var(--accent-muted)",
+                                                            padding: "2px 8px",
+                                                            border: "1px solid rgba(97, 186, 101, 0.3)",
+                                                            borderRadius: 2,
+                                                        }}
+                                                    >
+                                                        {shortenWallet(creatorWallet)}
+                                                    </Link>
+                                                </>
+                                            )}
                                         </div>
                                     </div>
-                                    
+
                                     <Link href={`/${paste.slug}`} className="btn-ghost" style={{ fontSize: 13, padding: "0 14px", height: 32, background: "var(--bg-elevated)", flexShrink: 0, display: "flex", alignItems: "center", gap: 6 }}>
                                         <Eye size={14} /> View
                                     </Link>
                                 </div>
-                                
+
                                 {paste.content && (
                                     <p
                                         style={{

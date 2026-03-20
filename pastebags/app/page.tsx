@@ -3,22 +3,21 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
-import { ClipboardList, Sparkles, Check, FileText, Link as LinkIcon, Trophy, BarChart3 } from "lucide-react";
+import { ClipboardList, Sparkles, Check, FileText, Link as LinkIcon } from "lucide-react";
 
 const FEATURES_FREE = [
   "Unlimited public pastes",
   "Markdown rendering",
   "Auto-generated short slugs",
-  "View Tracking & Analytics",
+  ".md export",
   "7-day expiry max",
 ];
 
 const FEATURES_HOLDER = [
   "Everything in Free",
   "Custom slug (memorable URLs)",
-  "Earn 25% Revenue Share (Top Authors)",
-  "3x Holder View Multiplier for Score",
   "$PASTE Holder badge",
+  "No feature lock on updates",
 ];
 
 export default function LandingPage() {
@@ -188,8 +187,6 @@ export default function LandingPage() {
         {[
           { icon: <FileText size={32} color="var(--text-secondary)" />, title: "Markdown-first", desc: "Full GFM markdown with live preview and clean beautiful typography." },
           { icon: <LinkIcon size={32} color="var(--text-secondary)" />, title: "Custom URLs", desc: "Create memorable slugs for your pastes. Available exclusively for $PASTE holders." },
-          { icon: <Trophy size={32} color="var(--text-secondary)" />, title: "Author Leaderboard & Rewards", desc: "Write great pastes, climb the leaderboard, and earn a 25% share of real $PASTE trading fees." },
-          { icon: <BarChart3 size={32} color="var(--text-secondary)" />, title: "$PASTE Analytics Dashboard", desc: "Live token analytics, lifetime fee tracking, and creator stats powered by the Bags network API." },
         ].map((item, index) => (
           <div key={item.title} className={`reveal-up delay-${(index + 2) * 100}`} style={{ padding: "16px 8px" }}>
             <div style={{
