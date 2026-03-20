@@ -6,9 +6,9 @@ import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { type Paste } from "@/lib/supabase";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { saveAs } from "file-saver";
-import { Copy, Check, Clock, Lock, Download, Share2, Link as LinkIcon, Wallet } from "lucide-react";
+import { Copy, Check, Clock, Lock, Download, Share2, Link as LinkIcon, Wallet, Eye } from "lucide-react";
 
 interface Props {
   paste: Paste;
@@ -24,7 +24,28 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
   const [copied, setCopied] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedAddress, setCopiedAddress] = useState(false);
+  const [viewCount, setViewCount] = useState(paste.view_count ?? 0);
+  const viewTracked = useRef(false);
   const router = useRouter();
+
+  // Track view on mount (fire-and-forget, once per page load)
+  useEffect(() => {
+    if (viewTracked.current) return;
+    viewTracked.current = true;
+
+    fetch("/api/paste/view", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pasteId: paste.id, viewerWallet: walletAddress || undefined }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.counted) {
+          setViewCount((prev) => prev + 1);
+        }
+      })
+      .catch(() => { /* silent fail */ });
+  }, [paste.id, walletAddress]);
 
   const isOwner = authenticated && walletAddress && creatorWallet === walletAddress;
 
@@ -69,16 +90,30 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
   const formatDate = (d: string) =>
     new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
+  const shortenWallet = (w: string) => w ? `${w.slice(0, 4)}...${w.slice(-4)}` : "Unknown";
+
+  const ownerData = paste.users as any;
+  const ownerWallet = ownerData?.wallet_address || "Unknown";
+
   return (
     <div style={{ maxWidth: 860, margin: "0 auto", padding: "40px 16px" }}>
       {/* Header */}
-      <div style={{ marginBottom: 48 }}>
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 24, marginBottom: 16, flexWrap: "wrap" }}>
-          <h1 style={{ fontSize: 40, fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.03em", flex: 1, minWidth: 0, margin: 0, lineHeight: 1.1 }}>
-            {paste.title}
-          </h1>
-
-          <div style={{ display: "flex", gap: 12, alignItems: "center", flexShrink: 0, flexWrap: "wrap" }}>
+      <div style={{ marginBottom: 32 }}>
+        <h1 style={{ fontSize: 32, marginBottom: 16, letterSpacing: "-0.02em" }}>
+          {paste.title}
+        </h1>
+        <div style={{
+          display: "flex", alignItems: "center", justifyContent: "space-between",
+          flexWrap: "wrap", gap: 16,
+          paddingBottom: 20, borderBottom: "1px solid var(--border)"
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 14, color: "var(--text-secondary)", fontWeight: 600 }}>
+            {ownerData?.avatar_url && (
+              <img src={ownerData.avatar_url} alt="" width={24} height={24} style={{ borderRadius: "50%", objectFit: "cover" }} />
+            )}
+            <span style={{ color: "var(--text-primary)" }}>
+              {ownerData?.display_name || ownerData?.username || shortenWallet(ownerWallet)}
+            </span>
             {isOwner && (
               <>
                 <Link href={`/edit/${paste.id}`} className="btn-ghost" style={{ padding: "0 16px", height: 36 }}>
@@ -173,6 +208,10 @@ export default function PasteViewClient({ paste, expired, expiryLabel, creatorWa
               </span>
             </>
           )}
+          <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)" }}>·</span>
+          <span style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 14, fontWeight: 600, color: "var(--text-secondary)" }}>
+            <Eye size={14} /> {viewCount.toLocaleString()} view{viewCount !== 1 ? "s" : ""}
+          </span>
         </div>
       </div>
 

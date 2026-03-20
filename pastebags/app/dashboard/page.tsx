@@ -10,7 +10,7 @@ import PasteCard from "@/components/PasteCard";
 import HolderBadge from "@/components/HolderBadge";
 import BuyPasteWidget from "@/components/BuyPasteWidget";
 import Link from "next/link";
-import { ClipboardList } from "lucide-react";
+import { ClipboardList, Trophy, TrendingUp, Eye, Twitter, Github, CheckCircle2 } from "lucide-react";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -19,6 +19,18 @@ export default function DashboardPage() {
   const { isHolder, isLoading: holderLoading } = useIsPasteHolder(walletAddress);
   const [pastes, setPastes] = useState<Paste[]>([]);
   const [pastesLoading, setPastesLoading] = useState(true);
+  const [rewardInfo, setRewardInfo] = useState<{
+    rank: number;
+    total_views: number;
+    reputation_score: number;
+    fee_share_bps: number;
+  } | null>(null);
+
+  const [profile, setProfile] = useState<{ username: string | null; display_name: string | null; avatar_url: string | null } | null>(null);
+  const [linkingSocial, setLinkingSocial] = useState(false);
+  const [socialProvider, setSocialProvider] = useState<"twitter" | "github">("twitter");
+  const [socialUsername, setSocialUsername] = useState("");
+  const [socialError, setSocialError] = useState("");
 
   useEffect(() => {
     if (ready && !authenticated) {
@@ -32,6 +44,27 @@ export default function DashboardPage() {
     getPastesByWallet(walletAddress)
       .then(setPastes)
       .finally(() => setPastesLoading(false));
+
+    // Fetch user profile
+    fetch(`/api/user/profile?wallet=${walletAddress}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.user) setProfile(data.user);
+      })
+      .catch(console.error);
+
+    // Fetch leaderboard to check if user is a top author
+    fetch("/api/leaderboard")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.entries) {
+          const entry = data.entries.find(
+            (e: { wallet_address: string }) => e.wallet_address === walletAddress
+          );
+          if (entry) setRewardInfo(entry);
+        }
+      })
+      .catch(() => {});
   }, [walletAddress]);
 
   const handleDelete = async (id: string) => {
@@ -43,6 +76,36 @@ export default function DashboardPage() {
     });
     if (res.ok) {
       setPastes((prev) => prev.filter((p) => p.id !== id));
+    }
+  };
+
+  const handleLinkSocial = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!socialUsername.trim()) return;
+    
+    setLinkingSocial(true);
+    setSocialError("");
+    
+    try {
+      const res = await fetch("/api/user/link-social", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          walletAddress,
+          provider: socialProvider,
+          username: socialUsername.trim().replace(/^@/, "")
+        })
+      });
+      
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to link social account");
+      
+      setProfile(data.profile);
+      setSocialUsername("");
+    } catch (err: any) {
+      setSocialError(err.message);
+    } finally {
+      setLinkingSocial(false);
     }
   };
 
@@ -89,6 +152,120 @@ export default function DashboardPage() {
           <BuyPasteWidget />
         </div>
       )}
+
+      {/* Your Rewards card */}
+      {rewardInfo && (
+        <div style={{
+          marginBottom: 40,
+          padding: "24px",
+          background: rewardInfo.rank <= 5 ? "var(--accent-muted)" : "var(--bg-surface)",
+          border: rewardInfo.rank <= 5 ? "1px solid rgba(97, 186, 101, 0.3)" : "1px solid var(--border)",
+          borderRadius: 3,
+        }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                <Trophy size={20} color="var(--accent)" />
+                <h3 style={{ fontSize: 18, fontWeight: 900, fontFamily: "Nunito, sans-serif", margin: 0 }}>
+                  Your Author Rewards
+                </h3>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 14, fontWeight: 600, color: "var(--text-secondary)" }}>
+                <span>Rank #{rewardInfo.rank}</span>
+                <span style={{ color: "var(--text-muted)" }}>·</span>
+                <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                  <Eye size={14} /> {rewardInfo.total_views.toLocaleString()} views
+                </span>
+                <span style={{ color: "var(--text-muted)" }}>·</span>
+                <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                  <TrendingUp size={14} /> Score: {rewardInfo.reputation_score.toLocaleString()}
+                </span>
+              </div>
+            </div>
+            <div style={{ textAlign: "right" }}>
+              {rewardInfo.fee_share_bps > 0 ? (
+                <>
+                  <p style={{ fontSize: 28, fontWeight: 900, fontFamily: "JetBrains Mono, monospace", color: "var(--accent)", margin: 0 }}>
+                    {(rewardInfo.fee_share_bps / 100).toFixed(1)}%
+                  </p>
+                  <p style={{ fontSize: 13, color: "var(--text-secondary)", fontWeight: 600, margin: 0 }}>
+                    of $PASTE trading fees
+                  </p>
+                </>
+              ) : (
+                <p style={{ fontSize: 13, color: "var(--text-muted)", fontWeight: 600, margin: 0 }}>
+                  Reach top 5 to earn fees
+                </p>
+              )}
+            </div>
+          </div>
+          <Link href="/leaderboard" style={{ display: "inline-block", marginTop: 12, fontSize: 13, fontWeight: 700, color: "var(--accent)", textDecoration: "none" }}>
+            View Leaderboard →
+          </Link>
+        </div>
+      )}
+
+      {/* Social Identity Linking */}
+      <div style={{
+        marginBottom: 40,
+        padding: "24px",
+        background: profile?.username ? "var(--positive-muted)" : "var(--bg-surface)",
+        border: profile?.username ? "1px solid rgba(97, 186, 101, 0.3)" : "1px solid var(--border)",
+        borderRadius: 3,
+      }}>
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 16, flexWrap: "wrap", justifyContent: "space-between" }}>
+          <div style={{ flex: "1 1 auto", minWidth: 300 }}>
+            <h3 style={{ fontSize: 18, fontWeight: 900, fontFamily: "Nunito, sans-serif", margin: "0 0 8px", display: "flex", alignItems: "center", gap: 8 }}>
+              {profile?.username ? <><CheckCircle2 size={20} color="var(--positive)" /> Social Profile Verified</> : "Verify Social Profile"}
+            </h3>
+            <p style={{ fontSize: 14, color: "var(--text-secondary)", margin: "0 0 16px", maxWidth: 460 }}>
+              {profile?.username 
+                ? "Your identity is verified. Your avatar and username will appear on your pastes and the leaderboard."
+                : "Link your Twitter or GitHub using the Bags API to show your avatar and username next to your pastes."}
+            </p>
+            
+            {profile?.username ? (
+              <div style={{ display: "flex", alignItems: "center", gap: 16, background: "var(--bg-elevated)", padding: "12px 16px", borderRadius: 3, border: "1px solid var(--border)", width: "fit-content" }}>
+                {profile.avatar_url && (
+                  <img src={profile.avatar_url} alt="Avatar" width={48} height={48} style={{ borderRadius: "50%" }} />
+                )}
+                <div>
+                  <p style={{ fontSize: 16, fontWeight: 800, margin: 0 }}>{profile.display_name || profile.username}</p>
+                  <p style={{ fontSize: 13, color: "var(--text-muted)", margin: 0, fontFamily: "JetBrains Mono, monospace" }}>@{profile.username}</p>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleLinkSocial} style={{ display: "flex", flexDirection: "column", gap: 12, maxWidth: 360 }}>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <select 
+                    value={socialProvider}
+                    onChange={(e) => setSocialProvider(e.target.value as "twitter"|"github")}
+                    style={{ padding: "0 12px", borderRadius: 3, border: "1px solid var(--border)", background: "var(--bg-elevated)", color: "var(--text-primary)", fontWeight: 600, height: 40 }}
+                  >
+                    <option value="twitter">Twitter</option>
+                    <option value="github">GitHub</option>
+                  </select>
+                  <input
+                    type="text"
+                    placeholder="Username/Handle"
+                    value={socialUsername}
+                    onChange={(e) => setSocialUsername(e.target.value)}
+                    style={{ flex: 1, padding: "0 12px", borderRadius: 3, border: "1px solid var(--border)", background: "var(--bg-elevated)", color: "var(--text-primary)", height: 40 }}
+                    required
+                  />
+                </div>
+                {socialError && <p style={{ color: "var(--negative)", fontSize: 13, margin: 0 }}>{socialError}</p>}
+                <button type="submit" disabled={linkingSocial || !socialUsername.trim()} className="btn-primary" style={{ height: 40 }}>
+                  {linkingSocial ? "Verifying with Bags API..." : "Verify Ownership"}
+                </button>
+                <a href="https://bags.fm/settings" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: "var(--text-muted)", alignSelf: "center", textDecoration: "underline" }}>
+                  Ensure your account is linked to this wallet on bags.fm first
+                </a>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
 
       {/* Pastes list */}
       <div style={{ background: "var(--bg-surface)", borderRadius: 3, border: "1px solid var(--border)", padding: "24px 16px", boxShadow: "var(--shadow-elevated)" }}>

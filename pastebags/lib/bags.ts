@@ -68,3 +68,146 @@ export async function buildSwapTransaction(body: {
   if (!res.ok) throw new Error(`Bags swap API error: ${res.status}`);
   return res.json();
 }
+
+// ─── Analytics APIs ───────────────────────────────────────────────
+
+export async function getLifetimeFees(tokenMint: string): Promise<string> {
+  const url = new URL(`${BAGS_API_BASE}/token-launch/lifetime-fees`);
+  url.searchParams.set("tokenMint", tokenMint);
+  const res = await fetch(url.toString(), {
+    headers: bagsHeaders(),
+    next: { revalidate: 120 },
+  });
+  if (!res.ok) throw new Error(`Bags lifetime-fees API error: ${res.status}`);
+  const data = await res.json();
+  return data.response; // lamports as string
+}
+
+export interface ClaimStat {
+  username: string;
+  pfp: string;
+  royaltyBps: number;
+  isCreator: boolean;
+  wallet: string;
+  totalClaimed: string;
+  provider: string;
+  providerUsername: string;
+  twitterUsername: string;
+  bagsUsername: string;
+  isAdmin: boolean;
+}
+
+export async function getClaimStats(tokenMint: string): Promise<ClaimStat[]> {
+  const url = new URL(`${BAGS_API_BASE}/token-launch/claim-stats`);
+  url.searchParams.set("tokenMint", tokenMint);
+  const res = await fetch(url.toString(), {
+    headers: bagsHeaders(),
+    next: { revalidate: 120 },
+  });
+  if (!res.ok) throw new Error(`Bags claim-stats API error: ${res.status}`);
+  const data = await res.json();
+  return data.response;
+}
+
+export interface ClaimEvent {
+  wallet: string;
+  isCreator: boolean;
+  amount: string;
+  signature: string;
+  timestamp: string;
+}
+
+export async function getClaimEvents(
+  tokenMint: string,
+  limit = 20
+): Promise<ClaimEvent[]> {
+  const url = new URL(`${BAGS_API_BASE}/fee-share/token/claim-events`);
+  url.searchParams.set("tokenMint", tokenMint);
+  url.searchParams.set("mode", "offset");
+  url.searchParams.set("limit", String(limit));
+  url.searchParams.set("offset", "0");
+  const res = await fetch(url.toString(), {
+    headers: bagsHeaders(),
+    next: { revalidate: 120 },
+  });
+  if (!res.ok) throw new Error(`Bags claim-events API error: ${res.status}`);
+  const data = await res.json();
+  return data.response?.events ?? [];
+}
+
+export interface Creator {
+  username: string;
+  pfp: string;
+  royaltyBps: number;
+  isCreator: boolean;
+  wallet: string;
+  provider: string;
+  providerUsername: string;
+  twitterUsername: string;
+  bagsUsername: string;
+  isAdmin: boolean;
+}
+
+export async function getTokenCreators(tokenMint: string): Promise<Creator[]> {
+  const url = new URL(`${BAGS_API_BASE}/token-launch/creator/v3`);
+  url.searchParams.set("tokenMint", tokenMint);
+  const res = await fetch(url.toString(), {
+    headers: bagsHeaders(),
+    next: { revalidate: 300 },
+  });
+  if (!res.ok) throw new Error(`Bags creators API error: ${res.status}`);
+  const data = await res.json();
+  return data.response;
+}
+
+// ─── Fee Sharing APIs ─────────────────────────────────────────────
+
+export interface FeeShareTransaction {
+  blockhash: { blockhash: string; lastValidBlockHeight: number };
+  transaction: string;
+}
+
+export async function updateFeeShareConfig(body: {
+  baseMint: string;
+  basisPointsArray: number[];
+  claimersArray: string[];
+  payer: string;
+}): Promise<{ transactions: FeeShareTransaction[] }> {
+  const res = await fetch(`${BAGS_API_BASE}/fee-share/admin/update-config`, {
+    method: "POST",
+    headers: bagsHeaders(),
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`Bags update-config API error: ${res.status}`);
+  const data = await res.json();
+  return data.response;
+}
+
+// ─── Social Identity API ──────────────────────────────────────────
+
+export interface FeeShareWallet {
+  provider: string;
+  platformData: {
+    id: string;
+    username: string;
+    display_name: string;
+    avatar_url: string;
+  };
+  wallet: string;
+}
+
+export async function getFeeShareWallet(
+  provider: string,
+  username: string
+): Promise<FeeShareWallet> {
+  const url = new URL(`${BAGS_API_BASE}/token-launch/fee-share/wallet/v2`);
+  url.searchParams.set("provider", provider);
+  url.searchParams.set("username", username);
+  const res = await fetch(url.toString(), {
+    headers: bagsHeaders(),
+    next: { revalidate: 600 },
+  });
+  if (!res.ok) throw new Error(`Bags fee-share wallet API error: ${res.status}`);
+  const data = await res.json();
+  return data.response;
+}

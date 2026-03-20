@@ -10,6 +10,8 @@ export interface User {
   id: string;
   wallet_address: string;
   username: string | null;
+  display_name: string | null;
+  avatar_url: string | null;
   created_at: string;
 }
 
@@ -23,6 +25,7 @@ export interface Paste {
   expires_at: string | null;
   created_at: string;
   updated_at: string;
+  view_count: number;
   users?: User;
 }
 
@@ -62,7 +65,7 @@ export async function getUserByWallet(walletAddress: string): Promise<User | nul
 export async function getPasteBySlug(slug: string): Promise<Paste | null> {
   const { data } = await supabase
     .from("pastes")
-    .select("*, users(wallet_address, username)")
+    .select("*, users(wallet_address, username, display_name, avatar_url)")
     .eq("slug", slug)
     .single();
   return data;
@@ -89,7 +92,7 @@ export async function getPastesByWallet(walletAddress: string): Promise<Paste[]>
 export async function getAllPublicPastes(limit = 50): Promise<Paste[]> {
   const { data } = await supabase
     .from("pastes")
-    .select("*, users(wallet_address)")
+    .select("*, users(wallet_address, username, display_name, avatar_url)")
     .eq("is_public", true)
     .order("created_at", { ascending: false })
     .limit(limit);
