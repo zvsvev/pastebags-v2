@@ -30,8 +30,8 @@ export default function TokenClient({ token, initialUpvotes }: { token: Token, i
       
       if (data.action === "added") setUpvotes(u => u + 1);
       if (data.action === "removed") setUpvotes(u => u - 1);
-    } catch (err: any) {
-      alert(err.message);
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "An error occurred");
     } finally {
       setUpvoting(false);
     }
@@ -75,8 +75,8 @@ export default function TokenClient({ token, initialUpvotes }: { token: Token, i
       alert("Premium feature unlocked successfully!");
       window.location.reload();
       
-    } catch (err: any) {
-      alert(err.message || "Transaction failed");
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Transaction failed");
     } finally {
       setLoading(false);
     }
@@ -152,7 +152,7 @@ export default function TokenClient({ token, initialUpvotes }: { token: Token, i
             <h3 className="text-xl font-bold">Unlock Ticker Slug</h3>
           </div>
           <p className="text-gray-400 mb-6">
-            Burn 1M $PASTE to unlock the token's ticker as the URL (e.g. degen.pastebags.com/PEPE) instead of the custom 6-character slug.
+            Burn 1M $PASTE to unlock the token&apos;s ticker as the URL (e.g. degen.pastebags.com/PEPE) instead of the custom 6-character slug.
           </p>
           <button 
             onClick={() => handleBurn("ticker")}

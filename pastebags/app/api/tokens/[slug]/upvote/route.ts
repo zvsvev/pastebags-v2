@@ -31,7 +31,7 @@ export async function POST(req: Request, { params }: { params: { slug: string } 
       if (error) throw error;
       return NextResponse.json({ action: "added" });
     }
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Upvote error:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }

@@ -74,7 +74,7 @@ export async function POST(req: Request, { params }: { params: { slug: string } 
 
     return NextResponse.json({ success: true });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Burn verification error:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
