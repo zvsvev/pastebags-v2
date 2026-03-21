@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import TokenClient from "./TokenClient";
-import Navbar from "@/components/Navbar";
 
 export default async function TokenPage({ params }: { params: { slug: string } }) {
   // Use either the slug or the ticker_slug
@@ -22,11 +21,8 @@ export default async function TokenPage({ params }: { params: { slug: string } }
     .eq("token_id", token.id);
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col">
-      <Navbar />
-      <main className="flex-1 max-w-5xl mx-auto w-full p-6">
-        <TokenClient token={token} initialUpvotes={upvotes || 0} />
-      </main>
+    <div style={{ maxWidth: 1000, margin: "0 auto", padding: "40px 24px 80px" }}>
+      <TokenClient token={token} initialUpvotes={upvotes || 0} />
     </div>
   );
 }

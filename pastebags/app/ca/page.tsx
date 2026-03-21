@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Sparkles, ArrowRight, Loader2 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 
 export default function PasteTokenCAPage() {
   const [ca, setCa] = useState("");
@@ -33,11 +32,11 @@ export default function PasteTokenCAPage() {
       const domainParts = window.location.hostname.split(".");
       const isLocalhost = domainParts[domainParts.length - 1] === "localhost";
       const baseDomain = isLocalhost ? "localhost:3000" : "pastebags.com";
-      
-      const dexDomain = `degen.${baseDomain}`;
+
+      const degenDomain = `degen.${baseDomain}`;
       const scheme = isLocalhost ? "http" : "https";
-      
-      window.location.href = `${scheme}://${dexDomain}/${data.slug}`;
+
+      window.location.href = `${scheme}://${degenDomain}/${data.slug}`;
 
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "An error occurred");
@@ -47,57 +46,124 @@ export default function PasteTokenCAPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white relative flex flex-col">
-      {/* Background gradients */}
-      <div className="absolute top-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-purple-600/20 blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-600/20 blur-[120px] rounded-full"></div>
-      </div>
+    <div style={{ maxWidth: 1000, margin: "0 auto", padding: "120px 24px 80px" }}>
+      {/* Hero */}
+      <section style={{ textAlign: "center", marginBottom: 64 }}>
+        <h1
+          className="reveal-up"
+          style={{
+            fontSize: "clamp(3rem, 7vw, 5rem)",
+            fontFamily: "Nunito, sans-serif",
+            fontWeight: 900,
+            letterSpacing: "-0.04em",
+            lineHeight: 1.05,
+            marginBottom: 24,
+            color: "var(--text-primary)",
+          }}
+        >
+          Shill Your{" "}
+          <span style={{ color: "var(--accent)" }}>Bags.</span>
+        </h1>
 
-      <Navbar />
+        <p
+          className="reveal-up delay-100"
+          style={{
+            fontSize: "clamp(1.1rem, 2vw, 1.3rem)",
+            fontFamily: "Nunito, sans-serif",
+            fontWeight: 600,
+            color: "var(--text-secondary)",
+            maxWidth: 600,
+            margin: "0 auto 48px",
+            lineHeight: 1.5,
+          }}
+        >
+          Paste any Solana Token CA and create a dedicated, upvotable dashboard
+          to share with the community. Let the best bags win.
+        </p>
+      </section>
 
-      <main className="flex-1 flex flex-col items-center justify-center p-4 relative z-10">
-        <div className="w-full max-w-2xl text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-blue-500 mb-6">
-            Shill Your Bags
-          </h1>
-          <p className="text-gray-400 text-lg md:text-xl">
-            Paste any Solana Token CA and create a dedicated, upvotable dashboard to share with the community. Let the best bags win.
-          </p>
-        </div>
-
-        <div className="w-full max-w-xl mx-auto">
-          <form onSubmit={handleSubmit} className="relative group">
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-            <div className="relative bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-2 flex items-center">
-              <input
-                type="text"
-                placeholder="Paste Token Contract Address..."
-                value={ca}
-                onChange={(e) => setCa(e.target.value)}
-                className="w-full bg-transparent border-none outline-none text-white px-4 py-3 text-lg placeholder:text-gray-500"
-                autoFocus
-              />
-              <button
-                type="submit"
-                disabled={loading || !ca.trim()}
-                className="p-3 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shrink-0"
-              >
-                {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : <ArrowRight className="w-6 h-6" />}
-              </button>
-            </div>
-            
-            {error && (
-              <p className="text-red-400 mt-4 text-center text-sm">{error}</p>
-            )}
-          </form>
-          
-          <div className="mt-8 flex justify-center text-sm text-gray-500 items-center gap-2">
-            <Sparkles className="w-4 h-4 text-purple-400" />
-            <span>Premium vanity URL feature unlocks by burning $PASTE</span>
+      {/* CA Input */}
+      <div style={{ maxWidth: 640, margin: "0 auto" }}>
+        <form onSubmit={handleSubmit}>
+          <div
+            className="card"
+            style={{
+              padding: 8,
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+            }}
+          >
+            <input
+              type="text"
+              placeholder="Paste Token Contract Address..."
+              value={ca}
+              onChange={(e) => setCa(e.target.value)}
+              style={{
+                flex: 1,
+                border: "none",
+                background: "transparent",
+                fontSize: 16,
+                padding: "12px 16px",
+                outline: "none",
+                color: "var(--text-primary)",
+                fontFamily: "inherit",
+              }}
+              autoFocus
+            />
+            <button
+              type="submit"
+              disabled={loading || !ca.trim()}
+              className="btn-primary"
+              style={{
+                height: 48,
+                padding: "0 20px",
+                fontSize: 16,
+                flexShrink: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              {loading ? (
+                <Loader2 size={20} className="animate-spin" />
+              ) : (
+                <ArrowRight size={20} />
+              )}
+            </button>
           </div>
+
+          {error && (
+            <p
+              style={{
+                color: "var(--negative)",
+                marginTop: 16,
+                textAlign: "center",
+                fontSize: 14,
+                fontWeight: 600,
+              }}
+            >
+              {error}
+            </p>
+          )}
+        </form>
+
+        <div
+          style={{
+            marginTop: 32,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: 8,
+            fontSize: 14,
+            fontWeight: 600,
+            color: "var(--text-muted)",
+          }}
+        >
+          <Sparkles size={16} color="var(--accent)" />
+          <span>Premium vanity URL feature unlocks by burning $PASTE</span>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
