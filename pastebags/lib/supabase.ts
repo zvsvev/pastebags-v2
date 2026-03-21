@@ -26,6 +26,25 @@ export interface Paste {
   users?: User;
 }
 
+export interface Token {
+  id: string;
+  ca: string;
+  slug: string;
+  name: string | null;
+  price: string | null;
+  description: string | null;
+  is_featured: boolean;
+  featured_until: string | null;
+  ticker_slug_unlocked: boolean;
+  created_at: string;
+}
+
+export interface TokenUpvote {
+  id: string;
+  token_id: string;
+  user_wallet: string;
+  created_at: string;
+}
 
 
 
