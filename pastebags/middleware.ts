@@ -23,6 +23,33 @@ export function middleware(req: NextRequest) {
       // Rewrite /AbCdEf to /token/AbCdEf
       return NextResponse.rewrite(new URL(`/token${url.pathname}`, req.url));
     }
+    return NextResponse.next();
+  }
+
+  // Support win.pastebags.com or win.localhost:xxxx for local development
+  const isWinSubdomain = hostname.startsWith("win.pastebags.com") || hostname.startsWith("win.localhost");
+
+  if (isWinSubdomain) {
+    // Rewrite / to /win
+    if (url.pathname === "/") {
+      return NextResponse.rewrite(new URL("/win", req.url));
+    }
+    
+    // Rewrite /admin to /win/admin
+    if (url.pathname === "/admin") {
+      return NextResponse.rewrite(new URL("/win/admin", req.url));
+    }
+
+    // Ignore static files, API routes, and predefined roots
+    if (
+      !url.pathname.startsWith("/api") &&
+      !url.pathname.startsWith("/_next") &&
+      !url.pathname.startsWith("/win")
+    ) {
+      // Optional: Rewrite anything else to /win/...
+      return NextResponse.rewrite(new URL(`/win${url.pathname}`, req.url));
+    }
+    return NextResponse.next();
   }
 
   return NextResponse.next();

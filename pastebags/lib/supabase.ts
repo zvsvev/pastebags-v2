@@ -46,6 +46,53 @@ export interface TokenUpvote {
   created_at: string;
 }
 
+export interface EventParticipant {
+  id: string;
+  wallet_address: string;
+  x_username: string | null;
+  referral_code: string;
+  referred_by: string | null;
+  created_at: string;
+}
+
+export interface EventPoint {
+  id: string;
+  participant_id: string;
+  task_type: string;
+  points: number;
+  metadata: any;
+  created_at: string;
+}
+
+export interface EventSnapshot {
+  id: string;
+  participant_id: string;
+  balance_millions: number;
+  points_awarded: number;
+  snapshot_date: string;
+  created_at: string;
+}
+
+export interface EventTaskSubmission {
+  id: string;
+  participant_id: string;
+  task_type: string;
+  proof_link: string;
+  has_blue_check: boolean;
+  status: "pending" | "approved" | "rejected";
+  reviewed_at: string | null;
+  created_at: string;
+}
+
+export interface EventReferral {
+  id: string;
+  referrer_id: string;
+  invitee_id: string;
+  base_points_awarded: boolean;
+  holder_bonus_awarded: boolean;
+  created_at: string;
+}
+
 
 
 // ─── User helpers ─────────────────────────────────────────────────
