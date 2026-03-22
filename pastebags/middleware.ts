@@ -52,6 +52,24 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
+  // Support tools.pastebags.com or tools.localhost:xxxx
+  const isToolsSubdomain = hostname.startsWith("tools.pastebags.com") || hostname.startsWith("tools.localhost");
+
+  if (isToolsSubdomain) {
+    if (url.pathname === "/") {
+      return NextResponse.rewrite(new URL("/tools", req.url));
+    }
+    
+    if (
+      !url.pathname.startsWith("/api") &&
+      !url.pathname.startsWith("/_next") &&
+      !url.pathname.startsWith("/tools")
+    ) {
+      return NextResponse.rewrite(new URL(`/tools${url.pathname}`, req.url));
+    }
+    return NextResponse.next();
+  }
+
   return NextResponse.next();
 }
 
