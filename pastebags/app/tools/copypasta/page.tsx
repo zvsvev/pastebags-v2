@@ -93,7 +93,7 @@ export default function CopypastaPage() {
                         value={text}
                         onChange={(e) => setText(e.target.value)}
                         placeholder="e.g., $PASTE"
-                        className="input-field"
+                        className="input"
                         style={{ fontSize: 16 }}
                         maxLength={40}
                     />

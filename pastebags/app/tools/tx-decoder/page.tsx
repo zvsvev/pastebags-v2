@@ -76,7 +76,7 @@ Time: ${new Date(result.timestamp * 1000).toLocaleString()}`;
                             value={txId}
                             onChange={(e) => setTxId(e.target.value)}
                             placeholder="e.g., 5PASTE..."
-                            className="input-field"
+                            className="input"
                             style={{ fontFamily: "monospace", fontSize: 15 }}
                         />
                         <button 

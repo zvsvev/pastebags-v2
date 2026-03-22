@@ -71,7 +71,7 @@ export default function RaidMessagePage() {
                         value={ca}
                         onChange={(e) => setCa(e.target.value)}
                         placeholder="e.g., 5PASTE...pump"
-                        className="input-field"
+                        className="input"
                         style={{ fontFamily: "monospace", fontSize: 15 }}
                     />
                 </div>
@@ -85,7 +85,7 @@ export default function RaidMessagePage() {
                         value={link}
                         onChange={(e) => setLink(e.target.value)}
                         placeholder="https://x.com/PasteBags/status/..."
-                        className="input-field"
+                        className="input"
                     />
                 </div>
 
@@ -97,7 +97,7 @@ export default function RaidMessagePage() {
                         value={msg}
                         onChange={(e) => setMsg(e.target.value)}
                         placeholder="e.g., Big influencers just followed us, don't ignore this raid!"
-                        className="input-field"
+                        className="textarea"
                         style={{ minHeight: 80, resize: "vertical" }}
                     />
                 </div>

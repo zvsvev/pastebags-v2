@@ -85,7 +85,7 @@ export default function MemeFontPage() {
                         value={text}
                         onChange={(e) => setText(e.target.value)}
                         placeholder="I am yielding 100% APY on my stablecoins"
-                        className="input-field"
+                        className="textarea"
                         style={{ minHeight: 100, fontSize: 16, resize: "vertical" }}
                     />
                 </div>

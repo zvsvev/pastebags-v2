@@ -95,7 +95,7 @@ const data = await response.json();`;
                     <select
                         value={method}
                         onChange={(e) => handleMethodChange(e.target.value as RpcMethod)}
-                        className="input-field"
+                        className="select"
                         style={{ fontSize: 16, cursor: "pointer", appearance: "auto" }}
                     >
                         {Object.keys(METHODS).map((m) => (
@@ -117,7 +117,7 @@ const data = await response.json();`;
                             value={inputs[idx] || ""}
                             onChange={(e) => handleInputChange(idx, e.target.value)}
                             placeholder={inputSchema.placeholder}
-                            className="input-field"
+                            className="input"
                             style={{ fontFamily: "monospace", fontSize: 15 }}
                         />
                     </div>

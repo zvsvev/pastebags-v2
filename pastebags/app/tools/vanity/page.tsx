@@ -152,7 +152,7 @@ export default function VanityAddressPage() {
                             value={prefix}
                             onChange={handlePrefixChange}
                             placeholder="e.g., PST"
-                            className="input-field"
+                            className="input"
                             disabled={isGenerating}
                             style={{ fontFamily: "monospace", fontSize: 16 }}
                         />
@@ -166,7 +166,7 @@ export default function VanityAddressPage() {
                             value={suffix}
                             onChange={handleSuffixChange}
                             placeholder="e.g., BAG"
-                            className="input-field"
+                            className="input"
                             disabled={isGenerating}
                             style={{ fontFamily: "monospace", fontSize: 16 }}
                         />
