@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
-import { Copy, Clock, Award, Users, Search, Loader2, Link as LinkIcon, ExternalLink, CheckCircle } from "lucide-react";
+import { Copy, Clock, Award, Loader2, CheckCircle } from "lucide-react";
 import { shortenAddress } from "@/lib/solana";
 
 const TASKS = [
@@ -25,8 +25,8 @@ export default function WinTogetherPage() {
   const [myReferralCode, setMyReferralCode] = useState("");
   const [loadingReg, setLoadingReg] = useState(false);
   
-  const [leaderboard, setLeaderboard] = useState<any[]>([]);
-  const [myRank, setMyRank] = useState<any>(null);
+  const [leaderboard, setLeaderboard] = useState<(Record<string, unknown> & { rank: number, wallet: string, xUsername: string, points: number })[]>([]);
+  const [myRank, setMyRank] = useState<(Record<string, unknown> & { rank: number, wallet: string, xUsername: string, points: number }) | null>(null);
   const [totalParticipants, setTotalParticipants] = useState(0);
   
   const [submittingTask, setSubmittingTask] = useState<string | null>(null);
@@ -58,6 +58,7 @@ export default function WinTogetherPage() {
 
   useEffect(() => {
       fetchLeaderboard();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [publicKey]);
 
   const fetchLeaderboard = async () => {
@@ -77,7 +78,7 @@ export default function WinTogetherPage() {
               // To get actual referral code, we'd need a separate endpoint or include it in userPosition. 
               // Assuming userPosition just gives rank info for now.
           }
-      } catch (e) {}
+      } catch {}
   };
 
   const handleRegister = async (e: React.FormEvent) => {
@@ -104,7 +105,7 @@ export default function WinTogetherPage() {
           } else {
               alert(data.error);
           }
-      } catch (e) {
+      } catch {
           alert("Registration failed");
       }
       setLoadingReg(false);
@@ -142,7 +143,7 @@ export default function WinTogetherPage() {
           } else {
               alert(data.error || "Failed to submit task");
           }
-      } catch (e) {
+      } catch {
           alert("An error occurred");
       }
       setSubmittingTask(null);
@@ -269,7 +270,7 @@ export default function WinTogetherPage() {
                       <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 16 }}>Connect Wallet to Participate</h2>
                       <p style={{ color: "var(--text-secondary)", marginBottom: 32 }}>You must connect a Solana wallet to register for the hackathon event.</p>
                       {/* Note: In a real implementation we'd use WalletMultiButton here, but we rely on Navbar for now */}
-                      <p style={{ fontWeight: 700, color: "var(--text-primary)" }}>Use the "Connect Wallet" button in the top right.</p>
+                      <p style={{ fontWeight: 700, color: "var(--text-primary)" }}>Use the &quot;Connect Wallet&quot; button in the top right.</p>
                    </div>
               ) : !registered ? (
                   <div className="card" style={{ padding: 40, maxWidth: 600, margin: "0 auto" }}>

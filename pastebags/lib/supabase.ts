@@ -60,7 +60,7 @@ export interface EventPoint {
   participant_id: string;
   task_type: string;
   points: number;
-  metadata: any;
+  metadata: Record<string, unknown>;
   created_at: string;
 }
 

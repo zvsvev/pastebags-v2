@@ -7,7 +7,7 @@ import { shortenAddress } from "@/lib/solana";
 
 export default function WinAdminPage() {
     const { publicKey } = useWallet();
-    const [submissions, setSubmissions] = useState<any[]>([]);
+    const [submissions, setSubmissions] = useState<(Record<string, unknown> & { id: string, task_type: string, created_at: string, proof_link: string })[]>([]);
     const [loading, setLoading] = useState(true);
     const [processingId, setProcessingId] = useState<string | null>(null);
 
@@ -17,6 +17,7 @@ export default function WinAdminPage() {
         if (isAdmin) {
             fetchSubmissions();
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAdmin, publicKey]);
 
     const fetchSubmissions = async () => {
@@ -28,7 +29,7 @@ export default function WinAdminPage() {
                 const data = await res.json();
                 setSubmissions(data);
             }
-        } catch (e) {}
+        } catch {}
         setLoading(false);
     };
 
@@ -54,7 +55,7 @@ export default function WinAdminPage() {
                 const data = await res.json();
                 alert(data.error || "Failed to process");
             }
-        } catch (e) {
+        } catch {
             alert("An error occurred");
         }
         setProcessingId(null);
@@ -98,7 +99,7 @@ export default function WinAdminPage() {
                 </div>
             ) : submissions.length === 0 ? (
                 <div className="card" style={{ padding: 64, textAlign: "center", color: "var(--text-muted)", fontWeight: 600 }}>
-                    No pending submissions to review. You're all caught up!
+                    No pending submissions to review. You&apos;re all caught up!
                 </div>
             ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -108,9 +109,9 @@ export default function WinAdminPage() {
                                 <div>
                                     <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 4 }}>Task: {sub.task_type}</h3>
                                     <div style={{ fontSize: 14, color: "var(--text-secondary)", display: "flex", gap: 8, alignItems: "center" }}>
-                                        <span style={{ fontWeight: 700, color: "var(--text-primary)" }}>@{sub.event_participants.x_username}</span>
+                                        <span style={{ fontWeight: 700, color: "var(--text-primary)" }}>@{(sub.event_participants as Record<string, unknown>).x_username as string}</span>
                                         <span style={{ color: "var(--border-subtle)" }}>|</span>
-                                        <span style={{ fontFamily: "monospace" }}>{shortenAddress(sub.event_participants.wallet_address)}</span>
+                                        <span style={{ fontFamily: "monospace" }}>{shortenAddress((sub.event_participants as Record<string, unknown>).wallet_address as string)}</span>
                                     </div>
                                 </div>
                                 <div style={{ fontSize: 13, color: "var(--text-muted)", fontWeight: 600 }}>
