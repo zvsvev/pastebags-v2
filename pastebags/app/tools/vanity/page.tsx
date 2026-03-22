@@ -18,6 +18,26 @@ export default function VanityAddressPage() {
     const stopRef = useRef(false);
     const attemptsRef = useRef(0);
 
+    const getEstimate = () => {
+        const totalChars = prefix.length + suffix.length;
+        if (totalChars === 0) return null;
+        
+        // Base58 matches 1 in 58 chance per character
+        // Expected hashes = 58^N
+        const expectedHashes = Math.pow(58, totalChars);
+        const hashesPerSec = 3000; // Conservative browser JS estimate
+        const seconds = expectedHashes / hashesPerSec;
+
+        if (seconds < 1) return "< 1 second";
+        if (seconds < 60) return `~${Math.round(seconds)} seconds`;
+        if (seconds < 3600) return `~${Math.round(seconds / 60)} minutes`;
+        if (seconds < 86400) return `~${Math.round(seconds / 3600)} hours`;
+        if (seconds < 31536000) return `~${Math.round(seconds / 86400)} days`;
+        return "> 1 year (Try a shorter string)";
+    };
+
+    const estimate = getEstimate();
+
     // Filter invalid Base58 characters
     const handlePrefixChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const val = e.target.value.replace(/[^1-9A-HJ-NP-Za-km-z]/g, "");
@@ -173,6 +193,13 @@ export default function VanityAddressPage() {
                         </button>
                     )}
                 </div>
+
+                {estimate && !isGenerating && (
+                    <div style={{ padding: "12px 16px", background: "var(--bg-elevated)", borderRadius: 8, fontSize: 14, color: "var(--text-secondary)", textAlign: "center", border: "1px dashed var(--border-subtle)", animation: "fadeIn 0.3s ease" }}>
+                        Estimated generation time: <strong style={{ color: "var(--text-primary)" }}>{estimate}</strong>
+                        <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 4 }}>Assumes a standard rate of ~3k hashes/sec in the browser</div>
+                    </div>
+                )}
 
                 {isGenerating && (
                     <div style={{ textAlign: "center", padding: "16px", color: "var(--text-secondary)", fontSize: 14, display: "flex", flexDirection: "column", gap: 8, alignItems: "center" }}>
