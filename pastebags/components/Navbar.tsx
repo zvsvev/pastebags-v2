@@ -81,6 +81,13 @@ export default function Navbar() {
 
           {/* Nav links */}
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Link
+              href="/docs"
+              className="btn-ghost flex-hide-mobile"
+              style={{ fontSize: 14, padding: "0 10px", height: 36 }}
+            >
+              Docs
+            </Link>
             {authenticated && (
               <>
                 <Link
