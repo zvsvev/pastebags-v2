@@ -66,8 +66,8 @@ export default function Footer() {
             {/* Resources Column */}
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <h4 style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)", letterSpacing: "0.05em", textTransform: "uppercase" }}>Resources</h4>
-              <a href="/docs" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: 15, fontWeight: 500, transition: "color 0.2s" }}>
-                Documentation
+              <a href="/about" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: 15, fontWeight: 500, transition: "color 0.2s" }}>
+                About PasteBags
               </a>
               <a href="https://bags.fm" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: 15, fontWeight: 500, transition: "color 0.2s" }}>
                 Bags.fm
