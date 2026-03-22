@@ -88,6 +88,15 @@ export default function Navbar() {
             >
               Docs
             </Link>
+            <a
+              href="https://tools.pastebags.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost flex-hide-mobile"
+              style={{ fontSize: 14, padding: "0 10px", height: 36, color: "var(--accent)", fontWeight: 800 }}
+            >
+              Tools
+            </a>
             {authenticated && (
               <>
                 <Link

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
-import { ClipboardList, Sparkles, Check, FileText, Link as LinkIcon } from "lucide-react";
+import { ClipboardList, Sparkles, Check, FileText, Link as LinkIcon, Wrench } from "lucide-react";
 
 const FEATURES_FREE = [
   "Unlimited public pastes",
@@ -105,6 +105,36 @@ export default function LandingPage() {
             Browse Public Feed →
           </button>
         </div>
+      </section>
+
+      {/* Tools Banner */}
+      <section style={{ marginBottom: 160, display: "flex", justifyContent: "center" }}>
+        <a 
+          href="https://tools.pastebags.com" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="card reveal-up delay-300" 
+          style={{ 
+            display: "flex", alignItems: "center", gap: 24, padding: "32px 48px", 
+            textDecoration: "none", color: "inherit",
+            background: "linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-elevated) 100%)",
+            border: "1px solid var(--accent-muted)",
+            transition: "all 0.3s ease"
+          }}
+        >
+          <div style={{ padding: 16, background: "var(--accent-muted)", borderRadius: 16 }}>
+             <Wrench size={32} color="var(--accent)" />
+          </div>
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
+                <h3 style={{ fontSize: 24, margin: 0, fontWeight: 900 }}>PasteBags Tools</h3>
+                <span style={{ fontSize: 11, fontWeight: 800, padding: "4px 8px", background: "var(--accent)", color: "white", borderRadius: 12, textTransform: "uppercase" }}>New</span>
+            </div>
+            <p style={{ margin: 0, fontSize: 16, color: "var(--text-secondary)", fontWeight: 600 }}>
+              Zero-cost utilities for Crypto Degens, Creators, and Vibecoders.
+            </p>
+          </div>
+        </a>
       </section>
 
       {/* Feature comparison - Soft Floating Layout */}
