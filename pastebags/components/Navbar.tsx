@@ -81,13 +81,13 @@ export default function Navbar() {
 
           {/* Nav links */}
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <Link
-              href="/about"
+            <a
+              href="https://pastebags.com/about"
               className="btn-ghost flex-hide-mobile"
               style={{ fontSize: 14, padding: "0 10px", height: 36 }}
             >
               About
-            </Link>
+            </a>
             <a
               href="https://tools.pastebags.com"
               target="_blank"

@@ -1,10 +1,16 @@
-export default function DocsPage() {
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About | PasteBags",
+};
+
+export default function AboutPage() {
     return (
       <div style={{ maxWidth: 900, margin: "0 auto", padding: "100px 24px 120px" }}>
         {/* Header */}
         <div style={{ marginBottom: 64 }}>
             <h1 style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.04em", lineHeight: 1.1, marginBottom: 16 }}>
-                PasteBags <span style={{ color: "var(--accent)" }}>Documentation</span>
+                What is <span style={{ color: "var(--accent)" }}>PasteBags</span>?
             </h1>
             <p style={{ fontSize: 18, color: "var(--text-secondary)", fontWeight: 600, maxWidth: 600 }}>
                 Learn about the decentralized clipboard, wallet-gated pastes, the token CA dashboard, and our ongoing hackathon events.
@@ -62,12 +68,12 @@ export default function DocsPage() {
                 </h2>
                 <div style={{ padding: 32, background: "var(--bg-elevated)", borderRadius: 16, border: "1px solid var(--border-subtle)" }}>
                     <p style={{ fontSize: 16, color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: 24 }}>
-                        Hosted on <a href="https://win.pastebags.com" style={{ color: "var(--accent)" }}>win.pastebags.com</a>, the <strong>WIN TOGETHER</strong> event is an interactive point-based challenge where participants compete for a massive <strong>50% share</strong> of our hackathon prize winnings.
+                        View <a href="https://win.pastebags.com" style={{ color: "var(--accent)" }}>win.pastebags.com</a> to learn more about the <strong>WIN TOGETHER</strong> point-based challenge where participants compete for a massive <strong>50% share</strong> of our hackathon prize winnings.
                     </p>
                     
                     <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 12, color: "var(--text-primary)" }}>How to Earn Points</h3>
                     <ul style={{ display: "flex", flexDirection: "column", gap: 12, marginLeft: 20, color: "var(--text-secondary)", lineHeight: 1.6, marginBottom: 32 }}>
-                        <li><strong>Hold $PASTE (Passive)</strong>: Our daily Vercel Cron jobs take a snapshot of your wallet balance at 23:59 UTC. You earn 1,000 pts for every 1 Million $PASTE held.</li>
+                        <li><strong>Hold $PASTE (Passive)</strong>: We will take a daily snapshot of your wallet balance at 23:59 UTC. You earn 1,000 pts for every 1 Million $PASTE held.</li>
                         <li><strong>Social Tasks (Active)</strong>: Complete social tasks on X (Follow, Like, Retweet) and securely link proof. X Premium users earn double points (2K) on creative posts.</li>
                         <li><strong>Referrals (Network)</strong>: Invite friends using your unique 6-character referral code. Earn 1K pts when they complete a task, and an extra 2K pts if they hold 1M+ $PASTE themselves.</li>
                     </ul>

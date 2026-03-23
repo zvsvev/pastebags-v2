@@ -37,15 +37,15 @@ const TEMPLATES = [
   {
     name: "Brain Expanding",
     render: (text: string) => 
-`🧠 Tiny Brain
+`[ Tiny Brain ]
   ├─ Sell for 10% profit
   └─ Fade ${text}
   
-🤯 Galaxy Brain
+[ Galaxy Brain ]
   ├─ Diamond hand ${text}
   └─ Never sell
   
-🌋 Universe Brain
+[ Universe Brain ]
   ├─ Buy the dip
   ├─ Raid every post
   └─ Reinvest into ${text}`
@@ -58,6 +58,62 @@ const TEMPLATES = [
 │    ${text.substring(0, 25).padEnd(25, " ")}    │
 │                                 │
 └─────────────────────────────────┘`
+  },
+  {
+    name: "Sign Guy",
+    render: (text: string) => 
+` ______________________
+|                      |
+| ${text.substring(0, 20).padEnd(20, " ")} |
+|______________________|
+    \\ (•-•) / 
+     \\     /`
+  },
+  {
+    name: "Cat Typing",
+    render: (text: string) => 
+`  \\    /\\ 
+   )  ( ')   Me researching
+  (  /  )    ${text}
+   \\(__)|`
+  },
+  {
+    name: "Sword of Truth",
+    render: (text: string) => 
+`       /| ________________
+O|===|* > ________________>
+       \\|  Protect ${text}`
+  },
+  {
+    name: "Chad Yes",
+    render: (text: string) => 
+`- You're still holding ${text}?
+  
+      Yes.
+     _ 
+   /   \\
+  |     |
+   \\___/`
+  },
+  {
+    name: "Spider-Man Pointing",
+    render: (text: string) => 
+`You should buy ${text}
+        --> <--
+No, YOU should buy ${text}`
+  },
+  {
+    name: "Is this a pigeon",
+    render: (text: string) => 
+`    /\\ 
+    
+    [?]  Is this ${text}?`
+  },
+  {
+    name: "Drake Reaction",
+    render: (text: string) => 
+`[X] Selling for peanuts
+[V] Holding ${text} to Valhalla`
   }
 ];
 

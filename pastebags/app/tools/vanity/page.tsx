@@ -213,7 +213,7 @@ export default function VanityAddressPage() {
             {/* Results Output */}
             {result && !isGenerating && (
                 <div style={{ animation: "fadeIn 0.5s ease" }}>
-                    <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 16, color: "var(--text-primary)" }}>Generation Success 🎉</h3>
+                    <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 16, color: "var(--text-primary)" }}>Generation Success</h3>
                     
                     <div className="card" style={{ padding: 24, border: "1px dashed var(--accent)" }}>
                         <div style={{ marginBottom: 24 }}>
@@ -232,7 +232,7 @@ export default function VanityAddressPage() {
 
                         <div>
                             <label style={{ display: "block", fontSize: 13, fontWeight: 700, color: "var(--negative)", textTransform: "uppercase", marginBottom: 8 }}>
-                                Secret Key (Base58) — KEEP THIS SAFE
+                                Private Key (Base58) — KEEP THIS SAFE
                             </label>
                             <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
                                 <div style={{ flex: 1, background: "var(--bg-primary)", padding: "12px 16px", borderRadius: 8, fontFamily: "monospace", fontSize: 15, wordBreak: "break-all", color: "var(--negative)" }}>

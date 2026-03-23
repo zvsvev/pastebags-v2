@@ -5,34 +5,97 @@ import { MessageSquare, Copy, Check } from "lucide-react";
 
 const TEMPLATES = [
   (ca: string, link: string, msg: string) => 
-`🚨 MASSIVE MOVEMENT DETECTED 🚨
+`[ MASSIVE MOVEMENT DETECTED ]
 ${msg ? `\n> ${msg}\n` : ""}
 WE ARE TAKING OVER THE TIMELINE. 
-DONT FADE THIS. SMASH THE LIKE & RT IMMEDIATELY! 👇👇
+DONT FADE THIS. SMASH THE LIKE & RT IMMEDIATELY!
 
-🔗 RAiD: ${link}
+RAID: ${link}
 CA: \`${ca}\`
 
-🚀 LFG 🚀`,
+LFG`,
 
   (ca: string, link: string, msg: string) => 
-`🔥 ATTENTION RAIDERS 🔥
-${msg ? `\n💬 "${msg}"\n` : ""}
+`[ ATTENTION RAIDERS ]
+${msg ? `\n> "${msg}"\n` : ""}
 THE ALGORITHM IS STARTING TO PUSH US. 
-WAKE UP AND ENGAGE BEFORE WE SEND IT HIGHER! 📈📈
+WAKE UP AND ENGAGE BEFORE WE SEND IT HIGHER!
 
-🎯 TARGET: ${link}
-⚡ CA: \`${ca}\``,
+TARGET: ${link}
+CA: \`${ca}\``,
 
   (ca: string, link: string, msg: string) => 
-`💎 REAL ONES ONLY 💎
+`[ REAL ONES ONLY ]
 ${msg ? `\n=> ${msg}\n` : ""}
 WE ARE BUILDING A CULT.
 SHOW THEM OUR STRENGTH. 
-DROP A COMMENT & REPOST NOW! 🤝👇
+DROP A COMMENT & REPOST NOW!
 
-🐦 LINK: ${link}
-📄 CONTRACT: \`${ca}\``
+LINK: ${link}
+CONTRACT: \`${ca}\``,
+
+  (ca: string, link: string, msg: string) => 
+`[ YOU ARE EARLY ]
+${msg ? `\n> ${msg}\n` : ""}
+WHALES ARE WATCHING. 
+SHOW UP, BE SEEN, AND RAID THIS TWEET HARD!
+
+TARGET: ${link}
+CA: \`${ca}\``,
+
+  (ca: string, link: string, msg: string) => 
+`[ THE THREADOOOR HAS SPOKEN ]
+${msg ? `\n> ${msg}\n` : ""}
+MASSIVE ALPHA JUST DROPPED.
+DON'T BE SIDELINED. GO LIKE, BOOKMARK, AND REPOST!
+
+LINK: ${link}
+CA: \`${ca}\``,
+
+  (ca: string, link: string, msg: string) => 
+`[ WIF HAT ON ]
+${msg ? `\n> ${msg}\n` : ""}
+WE ARE NOT LEAVING.
+KEEP RAIDING. KEEP ENGAGING. THE TREND IS OURS!
+
+T-LINK: ${link}
+CA: \`${ca}\``,
+
+  (ca: string, link: string, msg: string) => 
+`[ GREEN CANDLES FOREVER ]
+${msg ? `\n=> ${msg}\n` : ""}
+THE CHART IS PRIMED.
+WE NEED EVERYONE ON THIS POST RIGHT NOW. SEND IT!
+
+LINK: ${link}
+CA: \`${ca}\``,
+
+  (ca: string, link: string, msg: string) => 
+`[ DEFEND THE BAG ]
+${msg ? `\n> "${msg}"\n` : ""}
+FUDDERS ARE IN DISBELIEF.
+RAID THIS PROOF, SHOW WE DON'T CAPITULATE.
+
+RAID: ${link}
+CA: \`${ca}\``,
+
+  (ca: string, link: string, msg: string) => 
+`[ WE ARE INEVITABLE ]
+${msg ? `\n> ${msg}\n` : ""}
+THE NETWORK EFFECT IS GROWING.
+PLAY YOUR PART, ENGAGE BELOW.
+
+POST: ${link}
+CA: \`${ca}\``,
+
+  (ca: string, link: string, msg: string) => 
+`[ GHOST NO MORE ]
+${msg ? `\n> ${msg}\n` : ""}
+THE LURKERS NEED TO WAKE UP.
+RAID REQUIRED. NO EXCUSES.
+
+TARGET: ${link}
+CA: \`${ca}\``
 ];
 
 export default function RaidMessagePage() {

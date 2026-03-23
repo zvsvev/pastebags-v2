@@ -131,7 +131,7 @@ export default function LandingPage() {
                 <span style={{ fontSize: 11, fontWeight: 800, padding: "4px 8px", background: "var(--accent)", color: "white", borderRadius: 12, textTransform: "uppercase" }}>New</span>
             </div>
             <p style={{ margin: 0, fontSize: 16, color: "var(--text-secondary)", fontWeight: 600 }}>
-              Zero-cost utilities for Crypto Degens, Creators, and Vibecoders.
+              Tools for everything, just copy and paste.
             </p>
           </div>
         </a>

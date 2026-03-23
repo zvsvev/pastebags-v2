@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Guest Mode" };
+
 import { createClient } from "@supabase/supabase-js";
 import { type Paste } from "@/lib/supabase";
 import PasteCard from "@/components/PasteCard";
