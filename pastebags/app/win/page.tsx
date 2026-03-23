@@ -203,7 +203,7 @@ export default function WinTogetherPage() {
           </button>
           
           {isAdmin && (
-            <a href="/win/admin" className="btn-ghost" style={{ marginLeft: "auto", padding: "0 24px", height: 40, borderRadius: 100, display: "flex", alignItems: "center" }}>
+            <a href="/admin" className="btn-ghost" style={{ marginLeft: "auto", padding: "0 24px", height: 40, borderRadius: 100, display: "flex", alignItems: "center" }}>
                 Admin Panel
             </a>
           )}
