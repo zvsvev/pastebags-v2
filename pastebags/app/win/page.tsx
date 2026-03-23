@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
+import { PublicKey } from "@solana/web3.js";
 import { Copy, Clock, Award, Loader2 } from "lucide-react";
 import { shortenAddress } from "@/lib/solana";
 
@@ -15,6 +16,7 @@ const TASKS = [
 ];
 
 export default function WinTogetherPage() {
+  const { connection } = useConnection();
   const { publicKey } = useWallet();
   const [activeTab, setActiveTab] = useState<"leaderboard" | "tasks" | "completed">("leaderboard");
   
@@ -35,6 +37,7 @@ export default function WinTogetherPage() {
   const [completedTasks, setCompletedTasks] = useState<{type: string, completedAt: string, status?: string}[]>([]);
   const [pointsHistory, setPointsHistory] = useState<{taskType: string, points: number, createdAt: string}[]>([]);
   const [timeLeft, setTimeLeft] = useState("");
+  const [pasteBalance, setPasteBalance] = useState<number | null>(null);
 
   const isAdmin = publicKey?.toString() === process.env.NEXT_PUBLIC_ADMIN_WALLET;
 
@@ -70,6 +73,25 @@ export default function WinTogetherPage() {
       fetchLeaderboard();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [publicKey]);
+
+  useEffect(() => {
+      if (!publicKey) return;
+      const getBalance = async () => {
+          try {
+              const PASTE_MINT = new PublicKey(process.env.NEXT_PUBLIC_PASTE_MINT || "G1B77Bq3sV85kS241T2CMeiFfveV8P3GgN2t2y8ypump");
+              const tokenAccounts = await connection.getParsedTokenAccountsByOwner(publicKey, { mint: PASTE_MINT });
+              if (tokenAccounts.value.length > 0) {
+                  const amount = tokenAccounts.value[0].account.data.parsed.info.tokenAmount.uiAmountString;
+                  setPasteBalance(Number(amount));
+              } else {
+                  setPasteBalance(0);
+              }
+          } catch (e) {
+              console.error("Balance fetch error:", e);
+          }
+      };
+      getBalance();
+  }, [publicKey, connection]);
 
   const fetchLeaderboard = async () => {
       let url = "/api/event/leaderboard";
@@ -349,6 +371,13 @@ export default function WinTogetherPage() {
                                   <p style={{ color: "var(--text-secondary)", maxWidth: 500, lineHeight: 1.6, marginBottom: 16 }}>
                                       You earn 1,000 pts for every 1M $PASTE you hold at the 23:59 UTC daily snapshot. Multipliers apply (e.g. 2M $PASTE = 2,000 pts).
                                   </p>
+                                  {pasteBalance !== null && (
+                                      <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--bg-primary)", padding: "8px 16px", borderRadius: 8, border: "1px solid var(--border-subtle)" }}>
+                                          <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text-muted)" }}>Your Balance:</span>
+                                          <span style={{ fontSize: 16, fontWeight: 900, color: "var(--text-primary)" }}>{pasteBalance.toLocaleString(undefined, { maximumFractionDigits: 0 })} <span style={{ color: "var(--accent)" }}>$PASTE</span></span>
+                                          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text-secondary)", marginLeft: 8 }}>(est. +{Math.floor(pasteBalance / 1000000) * 1000} pts today)</span>
+                                      </div>
+                                  )}
                               </div>
                               <div style={{ textAlign: "right" }}>
                                   <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", marginBottom: 4 }}>Time until next snapshot</div>
