@@ -47,10 +47,43 @@ const toMathBold = (text: string) => {
     }).join('');
 };
 
+const toMathBoldItalic = (text: string) => {
+    const diffU = 0x1D468 - 65; // A
+    const diffL = 0x1D482 - 97; // a
+    return text.split('').map(char => {
+        const code = char.charCodeAt(0);
+        if (code >= 65 && code <= 90) return String.fromCodePoint(code + diffU);
+        if (code >= 97 && code <= 122) return String.fromCodePoint(code + diffL);
+        return char;
+    }).join('');
+};
+
+const toBubbles = (text: string) => {
+    return text.split('').map(char => {
+        const code = char.charCodeAt(0);
+        if (code >= 65 && code <= 90) return String.fromCodePoint(code + (0x24B6 - 65));
+        if (code >= 97 && code <= 122) return String.fromCodePoint(code + (0x24D0 - 97));
+        if (code >= 49 && code <= 57) return String.fromCodePoint(code + (0x2460 - 49));
+        if (code === 48) return '⓪';
+        return char;
+    }).join('');
+};
+
+const toStrikethrough = (text: string) => text.split('').map(char => char + '\u0336').join('');
+
+const toClap = (text: string) => text.trim().split(/\s+/).join(' 👏 ') + (text.length > 0 ? ' 👏' : '');
+
+const toSpaced = (text: string) => text.split('').join(' ');
+
 const FONTS = [
     { name: "SpongeBob (Mocking)", fn: toSpongeBob },
     { name: "Vaporwave (Wide)", fn: toVaporwave },
     { name: "Unicode Bold", fn: toMathBold },
+    { name: "Bold Italic", fn: toMathBoldItalic },
+    { name: "Bubbles / Circled", fn: toBubbles },
+    { name: "Strikethrough", fn: toStrikethrough },
+    { name: "Clap Emphasis 👏", fn: toClap },
+    { name: "A E S T H E T I C", fn: toSpaced },
     { name: "Zalgo (Cursed)", fn: toZalgo },
 ];
 

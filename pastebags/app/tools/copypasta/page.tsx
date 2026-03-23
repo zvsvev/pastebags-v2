@@ -37,15 +37,15 @@ const TEMPLATES = [
   {
     name: "Brain Expanding",
     render: (text: string) => 
-`[ Tiny Brain ]
+`🧠 Tiny Brain
   ├─ Sell for 10% profit
   └─ Fade ${text}
   
-[ Galaxy Brain ]
+🤯 Galaxy Brain
   ├─ Diamond hand ${text}
   └─ Never sell
   
-[ Universe Brain ]
+🌋 Universe Brain
   ├─ Buy the dip
   ├─ Raid every post
   └─ Reinvest into ${text}`
@@ -66,7 +66,7 @@ const TEMPLATES = [
 |                      |
 | ${text.substring(0, 20).padEnd(20, " ")} |
 |______________________|
-    \\ (•-•) / 
+    \\ (•◡•) / 
      \\     /`
   },
   {
@@ -90,35 +90,34 @@ O|===|* > ________________>
 `- You're still holding ${text}?
   
       Yes.
-     _ 
-   /   \\
-  |     |
-   \\___/`
+    🗿 
+  💪👔🤝
+   👖`
   },
   {
     name: "Spider-Man Pointing",
     render: (text: string) => 
 `You should buy ${text}
-        --> <--
+        👉 👈
 No, YOU should buy ${text}`
   },
   {
     name: "Is this a pigeon",
     render: (text: string) => 
-`    /\\ 
+`    🦋 
     
-    [?]  Is this ${text}?`
+    🧑🤚  Is this ${text}?`
   },
   {
     name: "Drake Reaction",
     render: (text: string) => 
-`[X] Selling for peanuts
-[V] Holding ${text} to Valhalla`
+`🙅‍♂️ Selling for peanuts
+🙋‍♂️ Holding ${text} to Valhalla`
   }
 ];
 
 export default function CopypastaPage() {
-    const [text, setText] = useState("PEPE");
+    const [text, setText] = useState("PASTE");
     const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
     const copyToClipboard = (output: string, index: number) => {
