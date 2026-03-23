@@ -50,10 +50,26 @@ export async function GET(req: Request) {
       userPosition = ranked.find((u) => u.wallet === wallet) || null;
     }
 
+    let completedTasks: { type: string, completedAt: string }[] = [];
+    if (userPosition) {
+        const { data: pData } = await supabase.from("event_participants").select("referral_code").eq("id", userPosition.id).single();
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        if (pData) (userPosition as any).referralCode = pData.referral_code;
+
+        const { data: subs } = await supabase.from("event_task_submissions").select("task_type, created_at").eq("participant_id", userPosition.id);
+        if (subs) {
+            completedTasks = subs.map(s => ({
+                type: s.task_type,
+                completedAt: s.created_at
+            }));
+        }
+    }
+
     return NextResponse.json({
       top10,
       userPosition,
       totalParticipants: ranked.length,
+      completedTasks
     });
 
   } catch (error: unknown) {

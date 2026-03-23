@@ -99,20 +99,20 @@ export default function Navbar() {
             </a>
             {authenticated && (
               <>
-                <Link
-                  href="/dashboard"
+                <a
+                  href="https://pastebags.com/dashboard"
                   className="btn-ghost"
                   style={{ fontSize: 14, padding: "0 10px", height: 36 }}
                 >
                   Dashboard
-                </Link>
-                <Link
-                  href="/new"
+                </a>
+                <a
+                  href="https://pastebags.com/new"
                   className="btn-primary flex-hide-mobile"
                   style={{ fontSize: 14, padding: "0 16px", height: 40, whiteSpace: "nowrap" }}
                 >
                   + Create
-                </Link>
+                </a>
               </>
             )}
           </div>

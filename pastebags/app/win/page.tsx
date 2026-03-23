@@ -32,9 +32,18 @@ export default function WinTogetherPage() {
   const [submittingTask, setSubmittingTask] = useState<string | null>(null);
   const [taskLinks, setTaskLinks] = useState<Record<string, string>>({});
   
+  const [completedTasks, setCompletedTasks] = useState<{type: string, completedAt: string}[]>([]);
   const [timeLeft, setTimeLeft] = useState("");
 
   const isAdmin = publicKey?.toString() === process.env.NEXT_PUBLIC_ADMIN_WALLET;
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const ref = new URLSearchParams(window.location.search).get("ref");
+      if (ref) setRefCodeInput(ref);
+    }
+  }, []);
+
 
   useEffect(() => {
     // 23:59 UTC Countdown
@@ -75,8 +84,10 @@ export default function WinTogetherPage() {
           if (data.userPosition) {
               setRegistered(true);
               setXUsername(data.userPosition.xUsername || "");
-              // To get actual referral code, we'd need a separate endpoint or include it in userPosition. 
-              // Assuming userPosition just gives rank info for now.
+              if (data.userPosition.referralCode) setMyReferralCode(data.userPosition.referralCode);
+          }
+          if (data.completedTasks) {
+              setCompletedTasks(data.completedTasks);
           }
       } catch {}
   };
@@ -140,6 +151,7 @@ export default function WinTogetherPage() {
           if (res.ok) {
               alert("Task submitted successfully! Pending review.");
               if (isSubmit) setTaskLinks(prev => ({ ...prev, [task.id]: "" }));
+              fetchLeaderboard(); // refresh completion state
           } else {
               alert(data.error || "Failed to submit task");
           }
@@ -313,7 +325,7 @@ export default function WinTogetherPage() {
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 24 }}>
                               <div>
                                   <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-                                      <h3 style={{ fontSize: 20, fontWeight: 800 }}>1. Hold $PASTE</h3>
+                                      <h3 style={{ fontSize: 20, fontWeight: 800 }}>Hold $PASTE</h3>
                                       <span style={{ fontSize: 12, fontWeight: 700, background: "var(--accent)", color: "white", padding: "4px 8px", borderRadius: 100 }}>DAILY AUTO</span>
                                   </div>
                                   <p style={{ color: "var(--text-secondary)", maxWidth: 500, lineHeight: 1.6, marginBottom: 16 }}>
@@ -329,7 +341,7 @@ export default function WinTogetherPage() {
 
                       {/* Referral Banner */}
                       <div className="card" style={{ padding: 32, border: "1px dashed var(--border-subtle)" }}>
-                          <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 12 }}>7. Invite Friends</h3>
+                          <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 12 }}>Invite Friends</h3>
                           <p style={{ color: "var(--text-secondary)", marginBottom: 24 }}>
                               Share your referral code. Get 1,000 pts when they complete a task, and a 2,000 pt bonus if they hold $PASTE!
                           </p>
@@ -338,67 +350,82 @@ export default function WinTogetherPage() {
                                   {myReferralCode || "ABCDEF"}
                               </div>
                               <button onClick={() => {
-                                  navigator.clipboard.writeText(`Join the PasteBags Hackathon Event and win! Use my code: ${myReferralCode || ""}\n\nhttps://win.pastebags.com`);
-                                  alert("Copied invite link!");
+                                  navigator.clipboard.writeText(`Join the PasteBags Win Together Event! Use my code: (${myReferralCode || "ABCDEF"}) https://win.pastebags.com`);
+                                  alert("Copied invite text!");
                               }} className="btn-ghost" style={{ padding: "0 20px", height: 48, borderRadius: 8, display: "flex", gap: 8, alignItems: "center" }}>
                                   <Copy size={18} /> Copy Invite
                               </button>
+                              <a href={`https://x.com/intent/tweet?text=${encodeURIComponent(`Join the PasteBags Win Together Event! Use my code: (${myReferralCode || "ABCDEF"})\n\nhttps://win.pastebags.com/?ref=${myReferralCode || "ABCDEF"}`)}`} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "0 20px", height: 48, borderRadius: 8, display: "flex", gap: 8, alignItems: "center" }}>
+                                  Share on X
+                              </a>
                           </div>
                       </div>
 
                       {/* Manual Tasks List */}
-                      <h3 style={{ fontSize: 20, fontWeight: 800, marginTop: 16, marginBottom: 8 }}>Social Tasks</h3>
+                      <h3 style={{ fontSize: 20, fontWeight: 800, marginTop: 16, marginBottom: 8 }}>Tasks</h3>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 24 }}>
-                          {TASKS.map(task => (
-                              <div key={task.id} className="card" style={{ padding: 24, display: "flex", flexDirection: "column" }}>
-                                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
-                                      <h4 style={{ fontSize: 18, fontWeight: 800, paddingRight: 16 }}>{task.title}</h4>
-                                      <span style={{ fontSize: 13, fontWeight: 700, color: "var(--accent)", background: "var(--accent-muted)", padding: "4px 8px", borderRadius: 100, whiteSpace: "nowrap" }}>
-                                          +{task.points} pts
-                                      </span>
-                                  </div>
-                                  
-                                  <p style={{ fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.6, marginBottom: 24, flex: 1 }}>
-                                      {task.desc}
-                                  </p>
+                          {TASKS.map(task => {
+                              const today = new Date().toISOString().split("T")[0];
+                              const sub = completedTasks.find(c => c.type === task.id);
+                              const isCompleted = sub && (task.frequency === "Once" || sub.completedAt.startsWith(today));
 
-                                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginTop: "auto" }}>
-                                      <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text-muted)", background: "var(--bg-primary)", padding: "4px 8px", borderRadius: 4 }}>
-                                          {task.frequency}
-                                      </span>
+                              if (task.frequency === "Once" && isCompleted) return null;
 
-                                      {task.type === "claim" ? (
-                                          <button 
-                                              onClick={() => handleTaskAction(task)}
-                                              disabled={submittingTask === task.id}
-                                              className="btn-primary" 
-                                              style={{ height: 36, padding: "0 16px", fontSize: 14 }}
-                                          >
-                                              {submittingTask === task.id ? <Loader2 size={16} className="animate-spin" /> : "I've done this"}
-                                          </button>
-                                      ) : (
-                                          <div style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, maxWidth: 200 }}>
-                                              <input 
-                                                  type="text" 
-                                                  placeholder="https://x.com/..."
-                                                  value={taskLinks[task.id] || ""}
-                                                  onChange={e => setTaskLinks(prev => ({ ...prev, [task.id]: e.target.value }))}
-                                                  className="input"
-                                                  style={{ flex: 1, padding: "8px 12px", fontSize: 13 }}
-                                              />
+                              return (
+                                  <div key={task.id} className="card" style={{ padding: 24, display: "flex", flexDirection: "column" }}>
+                                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
+                                          <h4 style={{ fontSize: 18, fontWeight: 800, paddingRight: 16 }}>{task.title}</h4>
+                                          <span style={{ fontSize: 13, fontWeight: 700, color: "var(--accent)", background: "var(--accent-muted)", padding: "4px 8px", borderRadius: 100, whiteSpace: "nowrap" }}>
+                                              +{task.points} pts
+                                          </span>
+                                      </div>
+                                      
+                                      <p style={{ fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.6, marginBottom: 24, flex: 1 }}>
+                                          {task.desc}
+                                      </p>
+
+                                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginTop: "auto" }}>
+                                          <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text-muted)", background: "var(--bg-primary)", padding: "4px 8px", borderRadius: 4 }}>
+                                              {task.frequency}
+                                          </span>
+
+                                          {isCompleted ? (
+                                              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-muted)", background: "var(--bg-primary)", padding: "8px 12px", borderRadius: 8 }}>
+                                                  Resets in <span style={{ fontFamily: "monospace", color: "var(--text-primary)" }}>{timeLeft}</span>
+                                              </div>
+                                          ) : task.type === "claim" ? (
                                               <button 
                                                   onClick={() => handleTaskAction(task)}
-                                                  disabled={submittingTask === task.id || !taskLinks[task.id]}
-                                                  className="btn-ghost"
-                                                  style={{ padding: "8px" }}
+                                                  disabled={submittingTask === task.id}
+                                                  className="btn-primary" 
+                                                  style={{ height: 36, padding: "0 16px", fontSize: 14 }}
                                               >
-                                                  {submittingTask === task.id ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle size={18} color="var(--accent)" />}
+                                                  {submittingTask === task.id ? <Loader2 size={16} className="animate-spin" /> : "I've done this"}
                                               </button>
-                                          </div>
-                                      )}
+                                          ) : (
+                                              <div style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, maxWidth: 200 }}>
+                                                  <input 
+                                                      type="text" 
+                                                      placeholder="https://x.com/..."
+                                                      value={taskLinks[task.id] || ""}
+                                                      onChange={e => setTaskLinks(prev => ({ ...prev, [task.id]: e.target.value }))}
+                                                      className="input"
+                                                      style={{ flex: 1, padding: "8px 12px", fontSize: 13 }}
+                                                  />
+                                                  <button 
+                                                      onClick={() => handleTaskAction(task)}
+                                                      disabled={submittingTask === task.id || !taskLinks[task.id]}
+                                                      className="btn-ghost"
+                                                      style={{ padding: "8px" }}
+                                                  >
+                                                      {submittingTask === task.id ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle size={18} color="var(--accent)" />}
+                                                  </button>
+                                              </div>
+                                          )}
+                                      </div>
                                   </div>
-                              </div>
-                          ))}
+                              );
+                          })}
                       </div>
                   </>
               )}

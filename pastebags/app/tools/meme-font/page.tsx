@@ -73,6 +73,47 @@ const toStrikethrough = (text: string) => text.split('').map(char => char + '\u0
 
 const toClap = (text: string) => text.trim().split(/\s+/).join(' 👏 ') + (text.length > 0 ? ' 👏' : '');
 
+const toMonospace = (text: string) => {
+    return text.split('').map(char => {
+        const code = char.charCodeAt(0);
+        if (code >= 65 && code <= 90) return String.fromCodePoint(code + (0x1D670 - 65));
+        if (code >= 97 && code <= 122) return String.fromCodePoint(code + (0x1D68A - 97));
+        if (code >= 48 && code <= 57) return String.fromCodePoint(code + (0x1D7F6 - 48));
+        return char;
+    }).join('');
+};
+
+const toSquare = (text: string) => {
+    return text.split('').map(char => {
+        const code = char.toUpperCase().charCodeAt(0);
+        if (code >= 65 && code <= 90) return String.fromCodePoint(code + (0x1F130 - 65));
+        return char;
+    }).join('');
+};
+
+const toUpsideDown = (text: string) => {
+    const map: Record<string, string> = {
+        a: 'ɐ', b: 'q', c: 'ɔ', d: 'p', e: 'ǝ', f: 'ɟ', g: 'ƃ', h: 'ɥ', i: 'ᴉ', j: 'ɾ', 
+        k: 'ʞ', l: 'l', m: 'ɯ', n: 'u', o: 'o', p: 'd', q: 'b', r: 'ɹ', s: 's', t: 'ʇ', 
+        u: 'n', v: 'ʌ', w: 'ʍ', x: 'x', y: 'ʎ', z: 'z',
+        A: '∀', B: '𐐒', C: 'Ɔ', D: 'p', E: 'Ǝ', F: 'Ⅎ', G: 'פ', H: 'H', I: 'I', J: 'ſ',
+        K: 'ʞ', L: '˥', M: 'W', N: 'N', O: 'O', P: 'd', Q: 'Ὁ', R: 'ᴚ', S: 'S', T: '⊥',
+        U: '∩', V: 'Λ', W: 'M', X: 'X', Y: '⅄', Z: 'Z',
+        '1': 'Ɩ', '2': 'ᄅ', '3': 'Ɛ', '4': 'ㄣ', '5': 'ϛ', '6': '9', '7': 'ㄥ', '8': '8', '9': '6', '0': '0',
+        '.': '˙', ',': '\'', '\'': ',', '"': '„', '!': '¡', '?': '¿', '<': '>', '>': '<', '&': '⅋', '_': '‾'
+    };
+    return text.split('').reverse().map(char => map[char] || char).join('');
+};
+
+const toUnderline = (text: string) => text.split('').map(char => char + '\u0332').join('');
+
+const toUwu = (text: string) => {
+    return text.replace(/[rl]/g, 'w').replace(/[RL]/g, 'W')
+               .replace(/n([aeiou])/g, 'ny$1').replace(/N([aeiou])/g, 'Ny$1')
+               .replace(/N([AEIOU])/g, 'NY$1')
+               .replace(/ove/g, 'uv').replace(/OVE/g, 'UV');
+};
+
 const toSpaced = (text: string) => text.split('').join(' ');
 
 const FONTS = [
@@ -80,10 +121,15 @@ const FONTS = [
     { name: "Vaporwave (Wide)", fn: toVaporwave },
     { name: "Unicode Bold", fn: toMathBold },
     { name: "Bold Italic", fn: toMathBoldItalic },
+    { name: "Monospace (Typewriter)", fn: toMonospace },
     { name: "Bubbles / Circled", fn: toBubbles },
+    { name: "Square / Boxed", fn: toSquare },
     { name: "Strikethrough", fn: toStrikethrough },
+    { name: "Underline", fn: toUnderline },
+    { name: "Upside Down", fn: toUpsideDown },
     { name: "Clap Emphasis 👏", fn: toClap },
     { name: "A E S T H E T I C", fn: toSpaced },
+    { name: "UwU Speak", fn: toUwu },
     { name: "Zalgo (Cursed)", fn: toZalgo },
 ];
 

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePrivySafe as usePrivy } from "@/hooks/usePrivySafe";
-import { ClipboardList, Sparkles, Check, FileText, Link as LinkIcon, Wrench } from "lucide-react";
+import { ClipboardList, Sparkles, Check, FileText, Link as LinkIcon, Wrench, Award } from "lucide-react";
 
 const FEATURES_FREE = [
   "Unlimited public pastes",
@@ -107,31 +107,59 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Tools Banner */}
-      <section style={{ marginBottom: 160, display: "flex", justifyContent: "center" }}>
+      {/* Sub-products Banner Row */}
+      <section className="reveal-up delay-300" style={{ marginBottom: 160, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 24 }}>
         <a 
           href="https://tools.pastebags.com" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="card reveal-up delay-300" 
+          className="card paste-card-hover" 
           style={{ 
-            display: "flex", alignItems: "center", gap: 24, padding: "32px 48px", 
+            display: "flex", alignItems: "center", gap: 24, padding: "32px 40px", 
             textDecoration: "none", color: "inherit",
             background: "linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-elevated) 100%)",
-            border: "1px solid var(--accent-muted)",
-            transition: "all 0.3s ease"
+            border: "1px solid var(--border-subtle)",
+            transition: "all 0.3s ease",
+            cursor: "pointer"
           }}
         >
-          <div style={{ padding: 16, background: "var(--accent-muted)", borderRadius: 16 }}>
-             <Wrench size={32} color="var(--accent)" />
+          <div style={{ padding: 16, background: "var(--bg-elevated)", border: "1px solid var(--border-subtle)", borderRadius: 16 }}>
+             <Wrench size={32} color="var(--text-primary)" />
           </div>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
-                <h3 style={{ fontSize: 24, margin: 0, fontWeight: 900 }}>PasteBags Tools</h3>
-                <span style={{ fontSize: 11, fontWeight: 800, padding: "4px 8px", background: "var(--accent)", color: "white", borderRadius: 12, textTransform: "uppercase" }}>New</span>
+                <h3 style={{ fontSize: 22, margin: 0, fontWeight: 900 }}>PasteBags Tools</h3>
             </div>
-            <p style={{ margin: 0, fontSize: 16, color: "var(--text-secondary)", fontWeight: 600 }}>
+            <p style={{ margin: 0, fontSize: 15, color: "var(--text-secondary)", fontWeight: 600 }}>
               Tools for everything, just copy and paste.
+            </p>
+          </div>
+        </a>
+
+        <a 
+          href="https://win.pastebags.com" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="card paste-card-hover" 
+          style={{ 
+            display: "flex", alignItems: "center", gap: 24, padding: "32px 40px", 
+            textDecoration: "none", color: "inherit",
+            background: "linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-elevated) 100%)",
+            border: "1px solid var(--accent-muted)",
+            transition: "all 0.3s ease",
+            cursor: "pointer"
+          }}
+        >
+          <div style={{ padding: 16, background: "var(--accent-muted)", borderRadius: 16 }}>
+             <Award size={32} color="var(--accent)" />
+          </div>
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
+                <h3 style={{ fontSize: 22, margin: 0, fontWeight: 900 }}>WIN TOGETHER</h3>
+                <span style={{ fontSize: 11, fontWeight: 800, padding: "4px 8px", background: "var(--accent)", color: "white", borderRadius: 12, textTransform: "uppercase" }}>Event</span>
+            </div>
+            <p style={{ margin: 0, fontSize: 15, color: "var(--text-secondary)", fontWeight: 600 }}>
+              Hold $PASTE & complete daily tasks to share 50% of the prize!
             </p>
           </div>
         </a>
