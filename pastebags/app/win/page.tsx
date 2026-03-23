@@ -12,7 +12,8 @@ const TASKS = [
   { id: "follow_cpcxrypto", type: "claim", title: "Follow @cpcxrypto", points: 500, desc: "Follow @cpcxrypto on X.", frequency: "Once" },
   { id: "quote_rt_latest", type: "submit", title: "Like & Quote RT Latest Post", points: 1000, desc: "Like and quote RT the latest daily post from @PasteBags.", frequency: "Daily" },
   { id: "creative_post", type: "submit", title: "Creative X Post", points: "1K-2K", desc: "Create a creative post including $PASTE and @PasteBags. 1K points normal, 2K points if you have X Premium (Blue Check).", frequency: "Daily" },
-  { id: "create_paste", type: "submit", title: "Create Paste & Share", points: 1000, desc: "Create a paste on pastebags.com and share the link on X.", frequency: "Daily" }
+  { id: "create_paste", type: "submit", title: "Create Paste & Share", points: 1000, desc: "Create a paste on pastebags.com and share the link on X.", frequency: "Daily" },
+  { id: "provide_feedback", type: "submit", title: "Provide Honest Feedback", points: 500, desc: "Experience PasteBags and tell us what you think! We welcome all honest feedback—both the good and the bad—to help us improve. (Min. 100 chars)", frequency: "Once" }
 ];
 
 export default function WinTogetherPage() {
@@ -454,6 +455,27 @@ export default function WinTogetherPage() {
                                               >
                                                   {submittingTask === task.id ? <Loader2 size={16} className="animate-spin" /> : "I've done this"}
                                               </button>
+                                          ) : task.id === "provide_feedback" ? (
+                                              <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, marginTop: 8 }}>
+                                                  <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-secondary)" }}>Write your feedback below (min. 100 chars):</div>
+                                                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                                                      <textarea 
+                                                          placeholder="I tried PasteBags and here are my thoughts..."
+                                                          value={taskLinks[task.id] || ""}
+                                                          onChange={e => setTaskLinks(prev => ({ ...prev, [task.id]: e.target.value }))}
+                                                          className="input"
+                                                          style={{ flex: 1, padding: "12px", fontSize: 13, minHeight: 80, resize: "vertical", fontFamily: "inherit" }}
+                                                      />
+                                                      <button 
+                                                          onClick={() => handleTaskAction(task)}
+                                                          disabled={submittingTask === task.id || (taskLinks[task.id] || "").length < 100}
+                                                          className="btn-primary"
+                                                          style={{ height: 38, width: "100%" }}
+                                                      >
+                                                          {submittingTask === task.id ? <Loader2 size={16} className="animate-spin" /> : "Submit Feedback"}
+                                                      </button>
+                                                  </div>
+                                              </div>
                                           ) : (
                                               <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, marginTop: 8 }}>
                                                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-secondary)" }}>Submit your X post link below to claim points:</div>
