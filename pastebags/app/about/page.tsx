@@ -13,7 +13,7 @@ export default function AboutPage() {
                 What is <span style={{ color: "var(--accent)" }}>PasteBags</span>?
             </h1>
             <p style={{ fontSize: 18, color: "var(--text-secondary)", fontWeight: 600, maxWidth: 600 }}>
-                Learn about the decentralized clipboard, wallet-gated pastes, the token CA dashboard, and our ongoing hackathon events.
+                Learn about the decentralized clipboard, wallet-gated pastes, our suite of viral creator tools, and ongoing hackathon events.
             </p>
         </div>
   
@@ -41,21 +41,21 @@ export default function AboutPage() {
                 </div>
             </section>
   
-            {/* Section 2: Token CA Dashboard (Degen Subdomain) */}
+            {/* Section 2: PasteBags Tools (Tools Subdomain) */}
             <section>
                 <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 16, display: "flex", alignItems: "center", gap: 12 }}>
                     <div style={{ width: 8, height: 24, background: "var(--accent)", borderRadius: 4 }} />
-                    Token CA Dashboard (degen.pastebags.com)
+                    PasteBags Tools (tools.pastebags.com)
                 </h2>
                 <div style={{ padding: 32, background: "var(--bg-elevated)", borderRadius: 16, border: "1px solid var(--border-subtle)" }}>
                     <p style={{ fontSize: 16, color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: 24 }}>
-                        We host a dedicated subdomain designed specifically for memecoin communities, developers, and degens to securely host and verify their Token Contract Addresses (CA) before they are launched.
+                        We host a dedicated suite of zero-cost, highly viral utilities designed specifically for Crypto Degens, Creators, and Vibecoders. Tools for everything, just copy and paste.
                     </p>
                     <ul style={{ display: "flex", flexDirection: "column", gap: 12, marginLeft: 20, color: "var(--text-secondary)", lineHeight: 1.6 }}>
-                        <li><strong>Secure CA Hosting</strong>: Generate a clean, verifiable shortlink for your CA (e.g., <code>degen.pastebags.com/PEPE</code>).</li>
-                        <li><strong>DexScreener Integration</strong>: Live price and chart tracking for launched tokens right on the paste page.</li>
-                        <li><strong>Community Upvotes</strong>: Let your community vote on the reliability of the CA link by connecting their wallets.</li>
-                        <li><strong>Premium Utility (Burn $PASTE)</strong>: Token creators can permanently burn <strong>10M $PASTE</strong> to unlock custom ticker slugs instead of random generated IDs.</li>
+                        <li><strong>Discord/TG Raid Generator</strong>: Generate massive hype text blocks formatted perfectly with viral emojis and arrows for social engagement.</li>
+                        <li><strong>Meme Font & Copypasta Maker</strong>: Inject your ticker seamlessly into ascii-art templates (like Galaxy Brain or Chad) or convert standard text into A E S T H E T I C or C̷o̷r̷r̷u̷p̷t̷e̷d̷ fonts.</li>
+                        <li><strong>Solana Vanity Wallets</strong>: Run a completely local browser web-worker to brute-force and secure an aesthetic Solana public key prefix (e.g. <code>PST...</code>).</li>
+                        <li><strong>Transaction Decoder & RPC Builder</strong>: Instantly translate raw Helius transaction IDs into clear, plain-English summaries, or build perfectly formatted JSON-RPC payloads without reading documentation.</li>
                     </ul>
                 </div>
             </section>
