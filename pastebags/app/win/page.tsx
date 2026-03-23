@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
-import { Copy, Clock, Award, Loader2, CheckCircle } from "lucide-react";
+import { Copy, Clock, Award, Loader2 } from "lucide-react";
 import { shortenAddress } from "@/lib/solana";
 
 const TASKS = [
@@ -16,7 +16,7 @@ const TASKS = [
 
 export default function WinTogetherPage() {
   const { publicKey } = useWallet();
-  const [activeTab, setActiveTab] = useState<"leaderboard" | "tasks">("leaderboard");
+  const [activeTab, setActiveTab] = useState<"leaderboard" | "tasks" | "completed">("leaderboard");
   
   // State
   const [registered, setRegistered] = useState(false);
@@ -32,7 +32,8 @@ export default function WinTogetherPage() {
   const [submittingTask, setSubmittingTask] = useState<string | null>(null);
   const [taskLinks, setTaskLinks] = useState<Record<string, string>>({});
   
-  const [completedTasks, setCompletedTasks] = useState<{type: string, completedAt: string}[]>([]);
+  const [completedTasks, setCompletedTasks] = useState<{type: string, completedAt: string, status?: string}[]>([]);
+  const [pointsHistory, setPointsHistory] = useState<{taskType: string, points: number, createdAt: string}[]>([]);
   const [timeLeft, setTimeLeft] = useState("");
 
   const isAdmin = publicKey?.toString() === process.env.NEXT_PUBLIC_ADMIN_WALLET;
@@ -88,6 +89,9 @@ export default function WinTogetherPage() {
           }
           if (data.completedTasks) {
               setCompletedTasks(data.completedTasks);
+          }
+          if (data.userPointsHistory) {
+              setPointsHistory(data.userPointsHistory);
           }
       } catch {}
   };
@@ -162,7 +166,7 @@ export default function WinTogetherPage() {
   };
 
   return (
-    <div style={{ maxWidth: 1000, margin: "0 auto", padding: "60px 24px 80px" }}>
+    <div className="win-layout" style={{ maxWidth: 1000, margin: "0 auto", padding: "60px 24px 80px" }}>
       {/* Hero */}
       <div style={{ textAlign: "center", marginBottom: 64 }}>
         <h1 style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", fontWeight: 900, fontFamily: "Nunito, sans-serif", letterSpacing: "-0.04em", lineHeight: 1.1, marginBottom: 16 }}>
@@ -181,21 +185,7 @@ export default function WinTogetherPage() {
         </div>
       </div>
 
-      {/* Prize Breakdown */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16, marginBottom: 64 }}>
-          {[
-              { label: "1st Place", value: "15%" },
-              { label: "2nd Place", value: "7%" },
-              { label: "3rd Place", value: "4%" },
-              { label: "4th - 10th", value: "2% each" },
-              { label: "10 Random", value: "1% each" }
-          ].map(p => (
-              <div key={p.label} className="card" style={{ padding: 20, textAlign: "center", background: p.label === "1st Place" ? "var(--accent-muted)" : "var(--bg-elevated)" }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-muted)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>{p.label}</div>
-                  <div style={{ fontSize: 28, fontWeight: 900, color: p.label.includes("1st") ? "var(--accent)" : "var(--text-primary)" }}>{p.value}</div>
-              </div>
-          ))}
-      </div>
+
 
       {/* Main Content Tabs */}
       <div style={{ display: "flex", gap: 8, marginBottom: 32, borderBottom: "1px solid var(--border-subtle)", paddingBottom: 16 }}>
@@ -213,6 +203,13 @@ export default function WinTogetherPage() {
           >
             Earn Points
           </button>
+          <button 
+            onClick={() => setActiveTab("completed")}
+            className={activeTab === "completed" ? "btn-primary" : "btn-ghost"}
+            style={{ padding: "0 24px", height: 40, borderRadius: 100 }}
+          >
+            Completed
+          </button>
           
           {isAdmin && (
             <a href="/admin" className="btn-ghost" style={{ marginLeft: "auto", padding: "0 24px", height: 40, borderRadius: 100, display: "flex", alignItems: "center" }}>
@@ -222,6 +219,7 @@ export default function WinTogetherPage() {
       </div>
 
       {activeTab === "leaderboard" && (
+        <>
           <div className="card" style={{ padding: 32 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
                   <h2 style={{ fontSize: 24, fontWeight: 800 }}>Top Hunters</h2>
@@ -271,6 +269,26 @@ export default function WinTogetherPage() {
                   </div>
               )}
           </div>
+          
+          {/* Moved Prize Distribution */}
+          <div style={{ marginTop: 64 }}>
+              <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 24, textAlign: "center" }}>Prize Distribution</h2>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 16 }}>
+                  {[
+                      { label: "1st Place", value: "15%" },
+                      { label: "2nd Place", value: "7%" },
+                      { label: "3rd Place", value: "4%" },
+                      { label: "4th - 10th", value: "2% each" },
+                      { label: "10 Random", value: "1% each" }
+                  ].map(p => (
+                      <div key={p.label} className="card" style={{ padding: 20, textAlign: "center", background: p.label === "1st Place" ? "var(--accent-muted)" : "var(--bg-elevated)" }}>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-muted)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>{p.label}</div>
+                          <div style={{ fontSize: 24, fontWeight: 900, color: p.label.includes("1st") ? "var(--accent)" : "var(--text-primary)" }}>{p.value}</div>
+                      </div>
+                  ))}
+              </div>
+          </div>
+        </>
       )}
 
       {activeTab === "tasks" && (
@@ -362,7 +380,12 @@ export default function WinTogetherPage() {
                       </div>
 
                       {/* Manual Tasks List */}
-                      <h3 style={{ fontSize: 20, fontWeight: 800, marginTop: 16, marginBottom: 8 }}>Tasks</h3>
+                      <div>
+                          <h3 style={{ fontSize: 20, fontWeight: 800, marginTop: 16, marginBottom: 8 }}>Tasks</h3>
+                          <div style={{ fontSize: 13, fontWeight: 600, color: "var(--accent)", background: "var(--accent-muted)", padding: "8px 16px", borderRadius: 8, marginBottom: 24, display: "inline-block" }}>
+                              All manual submissions are reviewed and points are awarded within 24 hours.
+                          </div>
+                      </div>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 24 }}>
                           {TASKS.map(task => {
                               const today = new Date().toISOString().split("T")[0];
@@ -403,23 +426,26 @@ export default function WinTogetherPage() {
                                                   {submittingTask === task.id ? <Loader2 size={16} className="animate-spin" /> : "I've done this"}
                                               </button>
                                           ) : (
-                                              <div style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, maxWidth: 200 }}>
-                                                  <input 
-                                                      type="text" 
-                                                      placeholder="https://x.com/..."
-                                                      value={taskLinks[task.id] || ""}
-                                                      onChange={e => setTaskLinks(prev => ({ ...prev, [task.id]: e.target.value }))}
-                                                      className="input"
-                                                      style={{ flex: 1, padding: "8px 12px", fontSize: 13 }}
-                                                  />
-                                                  <button 
-                                                      onClick={() => handleTaskAction(task)}
-                                                      disabled={submittingTask === task.id || !taskLinks[task.id]}
-                                                      className="btn-ghost"
-                                                      style={{ padding: "8px" }}
-                                                  >
-                                                      {submittingTask === task.id ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle size={18} color="var(--accent)" />}
-                                                  </button>
+                                              <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, marginTop: 8 }}>
+                                                  <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-secondary)" }}>Submit your X post link below to claim points:</div>
+                                                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                                                      <input 
+                                                          type="text" 
+                                                          placeholder="https://x.com/..."
+                                                          value={taskLinks[task.id] || ""}
+                                                          onChange={e => setTaskLinks(prev => ({ ...prev, [task.id]: e.target.value }))}
+                                                          className="input"
+                                                          style={{ flex: 1, padding: "8px 12px", fontSize: 13, height: 38 }}
+                                                      />
+                                                      <button 
+                                                          onClick={() => handleTaskAction(task)}
+                                                          disabled={submittingTask === task.id || !taskLinks[task.id]}
+                                                          className="btn-primary"
+                                                          style={{ padding: "0 16px", height: 38 }}
+                                                      >
+                                                          {submittingTask === task.id ? <Loader2 size={16} className="animate-spin" /> : "Submit"}
+                                                      </button>
+                                                  </div>
                                               </div>
                                           )}
                                       </div>
@@ -431,6 +457,56 @@ export default function WinTogetherPage() {
               )}
           </div>
       )}
+
+      {activeTab === "completed" && (
+          <div className="card" style={{ padding: 32 }}>
+              <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 24 }}>Your Earning History</h2>
+              
+              {!publicKey || !registered ? (
+                  <div style={{ padding: 48, textAlign: "center", color: "var(--text-muted)", fontWeight: 600 }}>
+                      Register and complete tasks to start earning!
+                  </div>
+              ) : pointsHistory.length === 0 ? (
+                  <div style={{ padding: 48, textAlign: "center", color: "var(--text-muted)", fontWeight: 600 }}>
+                      No points awarded yet. Check back after your submissions are reviewed!
+                  </div>
+              ) : (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                      {pointsHistory.map((pt, i) => {
+                          const taskMeta = TASKS.find(t => t.id === pt.taskType) || { title: pt.taskType };
+                          let niceTitle = taskMeta.title;
+                          if (pt.taskType === "daily_hold_snapshot") niceTitle = "Daily $PASTE Holder Snapshot";
+                          if (pt.taskType === "referral_bonus") niceTitle = "Referral Bonus";
+
+                          return (
+                              <div key={i} style={{ 
+                                  display: "flex", justifyContent: "space-between", alignItems: "center", 
+                                  padding: "16px 20px", background: "var(--bg-primary)",
+                                  borderRadius: 12, border: "1px solid var(--border-subtle)"
+                              }}>
+                                  <div>
+                                      <div style={{ fontWeight: 700, fontSize: 16 }}>{niceTitle}</div>
+                                      <div style={{ fontSize: 13, color: "var(--text-muted)" }}>
+                                          {new Date(pt.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}
+                                      </div>
+                                  </div>
+                                  <div style={{ fontSize: 18, fontWeight: 800, color: "var(--accent)" }}>
+                                      +{pt.points.toLocaleString()} pts
+                                  </div>
+                              </div>
+                          );
+                      })}
+                  </div>
+              )}
+          </div>
+      )}
+
+      {/* Footer T&C Link */}
+      <div style={{ textAlign: "center", marginTop: 64, paddingTop: 32, borderTop: "1px dashed var(--border-subtle)" }}>
+          <a href="https://win.pastebags.com/tnc" style={{ fontSize: 14, fontWeight: 600, color: "var(--text-muted)", textDecoration: "none" }} className="paste-card-hover">
+              Read the Event Terms and Conditions
+          </a>
+      </div>
     </div>
   );
 }

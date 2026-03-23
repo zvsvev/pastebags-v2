@@ -531,7 +531,7 @@ h6 {
 }
 
 /* ─── Mobile Utilities ─── */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .flex-hide-mobile {
     display: none !important;
   }
@@ -543,9 +543,32 @@ h6 {
   .mobile-only-block {
     display: block !important;
   }
+
+  .tools-layout {
+    flex-direction: column !important;
+    padding: 24px 16px !important;
+    gap: 24px !important;
+  }
+  
+  .tools-sidebar {
+    width: 100% !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    padding-bottom: 8px;
+    gap: 16px !important;
+  }
+  
+  .tools-sidebar > div {
+    flex: 0 0 auto;
+  }
+
+  .win-layout {
+    padding: 32px 16px 64px !important;
+  }
 }
 
-@media (min-width: 641px) {
+@media (min-width: 769px) {
 
   .mobile-only-flex,
   .mobile-only-block {

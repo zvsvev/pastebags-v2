@@ -32,7 +32,7 @@ export default function ToolsSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside style={{ width: 280, flexShrink: 0, display: "flex", flexDirection: "column", gap: 32 }}>
+    <aside className="tools-sidebar" style={{ width: 280, flexShrink: 0, display: "flex", flexDirection: "column", gap: 32 }}>
         
         <div style={{ marginBottom: 8 }}>
             <a href="https://pastebags.com" style={{ textDecoration: "none" }}>
