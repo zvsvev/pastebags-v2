@@ -18,9 +18,9 @@ export default function WinTncPage() {
       </div>
 
       <div className="card markdown-content" style={{ padding: "40px 32px" }}>
-        <h3>1. Hackathon Contingency</h3>
+        <h3>1. The Bags Hackathon Contingency</h3>
         <p>
-            The WIN TOGETHER event is explicitly tied to the success of PasteBags in the official Hackathon. <strong>Prize pools and point-to-token conversions will only be distributed if PasteBags secures a winning placement or grant from the hackathon judges.</strong> If the project does not win, the event points will remain on record for future utility but no immediate liquid prize pool will be distributed from the hackathon tranche.
+            The WIN TOGETHER event is explicitly tied to the success of PasteBags in <strong>The Bags Hackathon</strong> (hosted by Bags.fm). The hackathon judges distribute grants based strictly on <em>Real Traction</em>, measuring holistic on-chain performance and verified application usage. <strong>Prize pools and point-to-token conversions will only be distributed if PasteBags secures a winning placement or grant from the hackathon&apos;s $1M distribution tranche.</strong> If the project does not win, the event points will remain on record for future utility but no immediate liquid prize pool will be distributed.
         </p>
 
         <h3>2. Not Financial Advice</h3>
@@ -33,9 +33,9 @@ export default function WinTncPage() {
             Points are awarded via two primary avenues: Daily Tasks and Holding $PASTE. The automatic $PASTE holding snapshot occurs daily at exactly 23:59 UTC. You must hold your tokens in the exact Solana wallet connected to your registered profile at the precise time of the snapshot to receive points. Moving tokens immediately before or after the snapshot may result in points failing to register. PasteBags is not responsible for delayed on-chain indexing resulting in missed snapshots.
         </p>
 
-        <h3>4. Fair Play & Anti-Sybil Policy</h3>
+        <h3>4. Fair Play, Verification & Anti-Sybil Policy</h3>
         <p>
-            Any user found leveraging bot farms, Sybil networks, fake X (Twitter) accounts, or automated scripts to interact with the event tasks will be permanently banned and their points voided without warning. Manual reviews are periodically enacted to verify the legitimacy of submitted tasks and referral networks.
+            The Bags Hackathon strictly mandates that all winning projects are publicly verified on-chain, and actively penalizes artificial growth. Therefore, malicious manipulation jeopardizes the entire PasteBags application. Any user found leveraging bot farms, Sybil networks, fake X (Twitter) accounts, or automated scripts to interact with the event tasks will be permanently banned and their points voided without warning. Rigorous manual reviews are enacted daily to verify the legitimacy of submitted tasks and referral networks.
         </p>
 
         <h3>5. Modifications</h3>
